@@ -1,258 +1,154 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hub de Projetos - Sumário</title>
-    <!-- Tailwind CSS para um design ultra-moderno e limpo -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        body {
-            background-color: #0f172a;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hub de Projetos - Sumário</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body{background:#0f172a}
+  </style>
 </head>
 <body class="text-slate-200 min-h-screen flex flex-col font-sans">
-
-    <!-- Header -->
-    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div class="bg-indigo-600/10 p-2 rounded-lg border border-indigo-500/20">
-                    <i data-lucide="layout-grid" class="text-indigo-400 w-6 h-6"></i>
-                </div>
-                <div>
-                    <h1 class="text-xl font-bold tracking-tight text-white">Hub de Projetos</h1>
-                    <p class="text-xs text-slate-400">Índice completo de arquivos e ferramentas</p>
-                </div>
-            </div>
-            <a href="README.md" class="flex items-center gap-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 px-3.5 py-2 rounded-lg border border-slate-700 transition-all">
-                <i data-lucide="file-text" class="w-4 h-4"></i> Ver README.md
-            </a>
+  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-indigo-600/10 p-2 rounded-lg border border-indigo-500/20">
+          <i data-lucide="layout-grid" class="text-indigo-400 w-6 h-6"></i>
         </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-10 space-y-12">
-
-        <!-- Grid de Categorias -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-            <!-- Categoria: Automação -->
-            <section class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 hover:border-slate-750 transition-all flex flex-col gap-4">
-                <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
-                    <div class="bg-amber-500/10 p-2 rounded-lg border border-amber-500/20 text-amber-400">
-                        <i data-lucide="cpu" class="w-5 h-5"></i>
-                    </div>
-                    <h2 class="font-bold text-lg text-white">Automação</h2>
-                </div>
-                <ul class="space-y-2 flex-1">
-                    <li>
-                        <a href="automacao/evo_api_vps.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Evo API VPS</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="automacao/modelo_crm_moderno.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Modelo CRM Moderno</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="automacao/modo_oracao.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Modo Oração</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                </ul>
-            </section>
-
-            <!-- Categoria: Desenvolvimento -->
-            <section class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 hover:border-slate-750 transition-all flex flex-col gap-4">
-                <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
-                    <div class="bg-indigo-500/10 p-2 rounded-lg border border-indigo-500/20 text-indigo-400">
-                        <i data-lucide="code-2" class="w-5 h-5"></i>
-                    </div>
-                    <h2 class="font-bold text-lg text-white">Desenvolvimento</h2>
-                </div>
-                <ul class="space-y-2 flex-1">
-                    <li>
-                        <a href="desenvolvimento/agentes.md" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Agentes (Markdown)</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="desenvolvimento/contextualizacao_chat_temporario.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Contextualização Chat Temp.</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="desenvolvimento/editor.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Editor de Código</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="desenvolvimento/modo_de_desenvolver.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Modo de Desenvolver</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="desenvolvimento/processo_migracao.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Processo de Migração</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="desenvolvimento/qrpix.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Gerador QRPix</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                </ul>
-            </section>
-
-            <!-- Categoria: Educação -->
-            <section class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 hover:border-slate-750 transition-all flex flex-col gap-4">
-                <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
-                    <div class="bg-emerald-500/10 p-2 rounded-lg border border-emerald-500/20 text-emerald-400">
-                        <i data-lucide="graduation-cap" class="w-5 h-5"></i>
-                    </div>
-                    <h2 class="font-bold text-lg text-white">Educação</h2>
-                </div>
-                <ul class="space-y-2 flex-1">
-                    <li>
-                        <a href="educacao/alfabetizacao_01.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Alfabetização Infantil</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="educacao/dabeleza_home_page.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">DaBeleza Home Page</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="educacao/fases_idades_conhecimento.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Fases e Idades do Conhecimento</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                </ul>
-            </section>
-
-            <!-- Categoria: Finanças -->
-            <section class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 hover:border-slate-750 transition-all flex flex-col gap-4">
-                <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
-                    <div class="bg-teal-500/10 p-2 rounded-lg border border-teal-500/20 text-teal-400">
-                        <i data-lucide="coins" class="w-5 h-5"></i>
-                    </div>
-                    <h2 class="font-bold text-lg text-white">Finanças</h2>
-                </div>
-                <ul class="space-y-2 flex-1">
-                    <li>
-                        <a href="financas/balancete.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Balancete</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="financas/dabeleza_composicao_precos_cursos.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Composição Preços Cursos (DaBeleza)</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="financas/explicando_fisco.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Explicando o Fisco</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="financas/ferramenta_custos_fixos.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Ferramenta de Custos Fixos</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="financas/pretacao_contas.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Prestação de Contas</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                </ul>
-            </section>
-
-            <!-- Categoria: Segurança -->
-            <section class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 hover:border-slate-750 transition-all flex flex-col gap-4">
-                <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
-                    <div class="bg-rose-500/10 p-2 rounded-lg border border-rose-500/20 text-rose-400">
-                        <i data-lucide="shield-check" class="w-5 h-5"></i>
-                    </div>
-                    <h2 class="font-bold text-lg text-white">Segurança</h2>
-                </div>
-                <ul class="space-y-2 flex-1">
-                    <li>
-                        <a href="seguranca/gerenciador_senhas_seguras.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Gerenciador de Senhas Seguras</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="seguranca/ia_rodando_localmente.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">IA Rodando Localmente</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="seguranca/navega%C3%A7%C3%A3o_em_RAM_PSD.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Navegação em RAM PSD</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="seguranca/seguranca_email.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Segurança de E-mail</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="seguranca/sem_meta_dados.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Sem Meta Dados</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="seguranca/trilha_aprendizado_seguranca_dados.html" class="group flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-800/50 transition-all">
-                            <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Trilha Segurança de Dados</span>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-indigo-400 transition-all"></i>
-                        </a>
-                    </li>
-                </ul>
-            </section>
-
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-white">Hub de Projetos</h1>
+          <p class="text-xs text-slate-400">Índice completo de arquivos e ferramentas</p>
         </div>
-    </main>
+      </div>
+      <a href="README.md" class="flex items-center gap-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 px-3.5 py-2 rounded-lg border border-slate-700 transition-all">
+        <i data-lucide="file-text" class="w-4 h-4"></i> README.md
+      </a>
+    </div>
+  </header>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-800/80 bg-slate-950/40 py-6 mt-12">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-            <p>&copy; Sumário de Projetos Organizado.</p>
-            <div class="flex gap-4">
-                <a href="README.md" class="hover:underline">README.md</a>
-            </div>
+  <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Automação -->
+      <section class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 flex flex-col gap-4">
+        <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
+          <div class="bg-amber-500/10 p-2 rounded-lg border border-amber-500/20 text-amber-400"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+          <h2 class="font-bold text-lg text-white">Automação</h2>
         </div>
-    </footer>
+        <ul class="space-y-2">
+          <li><a href="automacao/evo_api_vps.html" class="item">Evo API VPS</a></li>
+          <li><a href="automacao/modelo_crm_moderno.html" class="item">Modelo CRM Moderno</a></li>
+          <li><a href="automacao/modo_oracao.html" class="item">Modo Oração</a></li>
+        </ul>
+      </section>
 
-    <!-- Inicialização dos ícones Lucide -->
-    <script>
-        lucide.createIcons();
-    </script>
+      <!-- Desenvolvimento -->
+      <section class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 flex flex-col gap-4">
+        <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
+          <div class="bg-indigo-500/10 p-2 rounded-lg border border-indigo-500/20 text-indigo-400"><i data-lucide="code-2" class="w-5 h-5"></i></div>
+          <h2 class="font-bold text-lg text-white">Desenvolvimento</h2>
+        </div>
+        <ul class="space-y-2">
+          <li><a href="desenvolvimento/agentes.md" class="item">Agentes</a></li>
+          <li><a href="desenvolvimento/contextualizacao_chat_temporario.html" class="item">Contextualização Chat Temporário</a></li>
+          <li><a href="desenvolvimento/editor.html" class="item">Editor</a></li>
+          <li><a href="desenvolvimento/modo_de_desenvolver.html" class="item">Modo de Desenvolver</a></li>
+          <li><a href="desenvolvimento/processo_migracao.html" class="item">Processo de Migração</a></li>
+          <li><a href="desenvolvimento/qrpix.html" class="item">QRPix</a></li>
+        </ul>
+      </section>
+
+      <!-- Educação -->
+      <section class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 flex flex-col gap-4">
+        <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
+          <div class="bg-emerald-500/10 p-2 rounded-lg border border-emerald-500/20 text-emerald-400"><i data-lucide="graduation-cap" class="w-5 h-5"></i></div>
+          <h2 class="font-bold text-lg text-white">Educação</h2>
+        </div>
+        <ul class="space-y-2">
+          <li><a href="educacao/alfabetizacao_01.html" class="item">Alfabetização 01</a></li>
+          <li><a href="educacao/dabeleza_home_page.html" class="item">DaBeleza Home Page</a></li>
+          <li><a href="educacao/fases_idades_conhecimento.html" class="item">Fases, Idades e Conhecimento</a></li>
+        </ul>
+      </section>
+
+      <!-- Finanças -->
+      <section class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 flex flex-col gap-4">
+        <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
+          <div class="bg-teal-500/10 p-2 rounded-lg border border-teal-500/20 text-teal-400"><i data-lucide="coins" class="w-5 h-5"></i></div>
+          <h2 class="font-bold text-lg text-white">Finanças</h2>
+        </div>
+        <ul class="space-y-2">
+          <li><a href="financas/balancete.html" class="item">Balancete</a></li>
+          <li><a href="financas/dabeleza_composicao_precos_cursos.html" class="item">Composição de Preços dos Cursos</a></li>
+          <li><a href="financas/explicando_fisco.html" class="item">Explicando o Fisco</a></li>
+          <li><a href="financas/ferramenta_custos_fixos.html" class="item">Ferramenta de Custos Fixos</a></li>
+          <li><a href="financas/pretacao_contas.html" class="item">Prestação de Contas</a></li>
+        </ul>
+      </section>
+
+      <!-- Negócios -->
+      <section class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 flex flex-col gap-4">
+        <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
+          <div class="bg-fuchsia-500/10 p-2 rounded-lg border border-fuchsia-500/20 text-fuchsia-400"><i data-lucide="briefcase-business" class="w-5 h-5"></i></div>
+          <h2 class="font-bold text-lg text-white">Negócios</h2>
+        </div>
+        <ul class="space-y-2">
+          <li><a href="negocios/campanhas_meta.html" class="item">Campanhas Meta</a></li>
+          <li><a href="negocios/termo_responsabilidade_coperagro.html" class="item">Termo de Responsabilidade COPERAGRO</a></li>
+        </ul>
+      </section>
+
+      <!-- Segurança -->
+      <section class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 flex flex-col gap-4">
+        <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
+          <div class="bg-rose-500/10 p-2 rounded-lg border border-rose-500/20 text-rose-400"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+          <h2 class="font-bold text-lg text-white">Segurança</h2>
+        </div>
+        <p class="text-sm text-slate-500 italic">Nenhum arquivo listado nesta pasta.</p>
+      </section>
+
+      <!-- Arquivos na raiz -->
+      <section class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 flex flex-col gap-4 md:col-span-2 lg:col-span-3">
+        <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
+          <div class="bg-sky-500/10 p-2 rounded-lg border border-sky-500/20 text-sky-400"><i data-lucide="folder-root" class="w-5 h-5"></i></div>
+          <h2 class="font-bold text-lg text-white">Arquivos da Raiz</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <a href="automacaogarantia_relogio.html" class="item">Automação Garantia Relógio</a>
+          <a href="ferramenta_oficina.html" class="item">Ferramenta Oficina</a>
+          <a href="README.md" class="item">README.md</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-800/80 bg-slate-950/40 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-6 text-xs text-slate-500 flex justify-between items-center gap-4 flex-wrap">
+      <p>&copy; Hub de Projetos.</p>
+      <span>Organizado por categorias</span>
+    </div>
+  </footer>
+
+  <style>
+    .item{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:.75rem;
+      padding:.625rem;
+      border-radius:.5rem;
+      font-size:.875rem;
+      font-weight:500;
+      color:#cbd5e1;
+      transition:.2s ease;
+    }
+    .item:hover{background:rgba(30,41,59,.55);color:#fff;transform:translateX(2px)}
+    .item::after{content:'›';color:#475569;font-size:1.1rem}
+    .item:hover::after{color:#818cf8}
+  </style>
+
+  <script>lucide.createIcons();</script>
 </body>
 </html>
