@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gerador de Termo de Responsabilidade - COPERAGRO-NSB</title>
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--text:#111827;--muted:#6b7280;--primary:#163b2c;--border:#d1d5db}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--text)}
+.app{max-width:1100px;margin:24px auto;padding:0 16px}.panel{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.06);margin-bottom:18px}
+h1{font-size:22px;margin:0 0 5px}.sub{color:var(--muted);font-size:14px;margin-bottom:18px}.grid{display:grid;grid-template-columns:2fr 1.2fr 1fr 1.4fr 1.1fr;gap:12px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;text-transform:uppercase}.field input{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:8px;font-size:15px;outline:none}.field input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(22,59,44,.12)}
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.btn{border:0;border-radius:8px;padding:12px 16px;font-weight:700;cursor:pointer;font-size:14px}.primary{background:var(--primary);color:#fff}.secondary{background:#e5e7eb;color:#111827}
+.paper{width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:14mm 16mm;box-shadow:0 4px 25px rgba(0,0,0,.08);font-family:"Times New Roman",Times,serif;font-size:11.3pt;line-height:1.28}.paper h2{text-align:center;font-size:14pt;margin:0 0 16px;text-transform:uppercase}.paper h3{font-size:11.5pt;margin:14px 0 7px;text-transform:uppercase}.paper p{margin:0 0 7px;text-align:justify}.paper .party{margin:8px 0}.paper .rule{border-top:1px solid #aaa;margin:13px 0}.paper .roman{margin-left:18px}.sign-date{text-align:center!important;margin:20px 0 18px!important}.sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:16px}.sign{text-align:center}.line{border-top:1px solid #111;margin-top:45px;padding-top:5px}.filled{font-weight:700;text-transform:uppercase}.money{font-weight:700}.notice{font-size:12px;color:#6b7280;margin-top:8px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.paper{width:100%;min-height:auto;padding:24px}.sign-grid{grid-template-columns:1fr}.app{padding:0 8px}}
+@media print{@page{size:A4;margin:12mm 14mm}body{background:#fff}.app{max-width:none;margin:0;padding:0}.panel{display:none!important}.paper{width:auto;min-height:auto;margin:0;padding:0;box-shadow:none;font-size:10.5pt;line-height:1.22}.paper h2{font-size:13pt;margin-bottom:12px}.paper h3{margin:10px 0 5px}.paper p{margin-bottom:5px}.rule{margin:9px 0!important}.sign-grid{break-inside:avoid}.sign-date{margin:15px 0!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<section class="panel">
+<h1>Gerador de Termo de Responsabilidade</h1>
+<div class="sub">Preencha os dados abaixo. Cidade e data já vêm preenchidas com o padrão e podem ser alteradas.</div>
+<div class="grid">
+<div class="field"><label>Nome completo</label><input id="nome" autocomplete="name" placeholder="Ex.: João da Silva"></div>
+<div class="field"><label>CPF</label><input id="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"></div>
+<div class="field"><label>Valor do vale</label><input id="valor" inputmode="decimal" placeholder="R$ 0,00"></div>
+<div class="field"><label>Cidade</label><input id="cidade" value="Juazeiro do Norte - CE" placeholder="Cidade - UF"></div>
+<div class="field"><label>Data de referência</label><input id="data" type="date"></div>
+</div>
+<div class="actions"><button class="btn primary" id="download">Baixar / Salvar em PDF</button><button class="btn secondary" id="limpar">Limpar</button></div>
+<div class="notice">Ao clicar em “Baixar / Salvar em PDF”, será aberta a janela de impressão do navegador. Selecione “Salvar como PDF”.</div>
+</section>
+
+<article class="paper" id="documento">
+<h2>TERMO DE RESPONSABILIDADE, RECEBIMENTO DE MERCADORIAS, VALORES E PRESTAÇÃO DE CONTAS</h2>
+<p>Pelo presente instrumento particular, de um lado:</p>
+<p class="party"><strong>COMERCIAL COPERAGRO-NSB LTDA</strong>, pessoa jurídica de direito privado, inscrita no CNPJ sob nº <strong>58.452.096/0001-09</strong>, nome fantasia <strong>COPERAGRO-NSB</strong>, doravante denominada simplesmente <strong>CONTRATANTE</strong>;</p>
+<p>e, de outro:</p>
+<p class="party"><strong>RESPONSÁVEL:</strong> <span class="filled js-nome">________________________________________</span><br><strong>CPF:</strong> <span class="filled js-cpf">____________________________</span></p>
+<p>doravante denominado simplesmente <strong>RESPONSÁVEL</strong>;</p>
+<p>firmam o presente <strong>TERMO DE RESPONSABILIDADE, RECEBIMENTO DE MERCADORIAS, VALORES E PRESTAÇÃO DE CONTAS</strong>, mediante as condições seguintes.</p>
+<div class="rule"></div>
+<h3>1. DO OBJETO</h3>
+<p><strong>1.1.</strong> O presente Termo tem por objeto estabelecer a responsabilidade do RESPONSÁVEL sobre os valores, mercadorias, recursos e demais bens que lhe forem confiados pela CONTRATANTE para realização das atividades de venda externa de <strong>suplemento mineral para gado</strong>.</p>
+<p><strong>1.2.</strong> O RESPONSÁVEL declara estar ciente de que ficará responsável pela guarda, controle, utilização, comercialização e prestação de contas de todos os valores e mercadorias que receber durante o respectivo ciclo de vendas.</p>
+<div class="rule"></div>
+<h3>2. DO VALE DE ADIANTAMENTO</h3>
+<p><strong>2.1.</strong> O RESPONSÁVEL declara receber da CONTRATANTE, neste ato, a título de <strong>vale de adiantamento</strong>, o valor de: <span class="money js-valor">R$ ____________________</span>.</p>
+<p><strong>2.2.</strong> O valor recebido possui natureza de <strong>adiantamento por conta das comissões futuras</strong>, não constituindo remuneração definitiva no momento de sua entrega.</p>
+<p><strong>2.3.</strong> O RESPONSÁVEL reconhece expressamente que o valor do vale permanecerá como crédito da CONTRATANTE enquanto não for integralmente compensado pelas comissões efetivamente apuradas em seu favor.</p>
+<p><strong>2.4.</strong> As comissões apuradas serão utilizadas prioritariamente para amortização e quitação do vale recebido.</p>
+<p><strong>2.5.</strong> Enquanto as comissões acumuladas não forem suficientes para compensar integralmente o valor do vale, o RESPONSÁVEL permanecerá responsável pelo respectivo saldo perante a CONTRATANTE.</p>
+<p><strong>2.6.</strong> O RESPONSÁVEL assume responsabilidade pela guarda, utilização e prestação de contas dos valores que lhe forem adiantados.</p>
+<div class="rule"></div>
+<h3>3. DA RESPONSABILIDADE PELAS MERCADORIAS</h3>
+<p><strong>3.1.</strong> O RESPONSÁVEL será responsável por todas as mercadorias que lhe forem entregues ou atribuídas pela CONTRATANTE para comercialização.</p>
+<p><strong>3.2.</strong> A quantidade e os valores das mercadorias poderão ser comprovados por romaneios, relatórios, recibos, sistema eletrônico ou outros documentos e meios de controle utilizados pela CONTRATANTE.</p>
+<p><strong>3.3.</strong> Compete ao RESPONSÁVEL realizar o controle das mercadorias <strong>recebidas, vendidas, devolvidas e remanescentes</strong>, mantendo a correta contabilização da movimentação dos produtos sob sua responsabilidade.</p>
+<p><strong>3.4.</strong> O RESPONSÁVEL deverá devolver à CONTRATANTE, ao final do ciclo, todas as mercadorias não comercializadas que permanecerem sob sua responsabilidade.</p>
+<p><strong>3.5.</strong> Eventuais diferenças ou faltas de mercadoria serão apuradas na prestação de contas, respondendo o RESPONSÁVEL pelas diferenças decorrentes de sua ação ou omissão, ressalvadas situações comprovadamente não imputáveis a ele.</p>
+<div class="rule"></div>
+<h3>4. DAS VENDAS E DOS VALORES RECEBIDOS</h3>
+<p><strong>4.1.</strong> O RESPONSÁVEL deverá prestar contas de todas as vendas realizadas durante o respectivo ciclo.</p>
+<p><strong>4.2.</strong> Todos os valores provenientes da comercialização das mercadorias pertencem à CONTRATANTE, ressalvadas as comissões efetivamente apuradas e as despesas operacionais expressamente autorizadas.</p>
+<p><strong>4.3.</strong> Os valores provenientes das <strong>vendas à vista</strong> serão destinados prioritariamente ao custeio das despesas necessárias à continuidade da operação de venda externa.</p>
+<p><strong>4.4.</strong> Enquanto o RESPONSÁVEL possuir saldo devedor referente ao vale inicial, adiantamentos adicionais ou qualquer outro valor regularmente apurado perante a CONTRATANTE, fica expressamente vedado:</p>
+<p class="roman">I – apropriar-se dos valores provenientes das vendas à vista;<br>II – considerar unilateralmente tais valores como comissão;<br>III – utilizar os valores para despesas pessoais;<br>IV – reter valores pertencentes à CONTRATANTE; ou<br>V – dar aos valores recebidos destinação diferente daquela prevista neste Termo ou expressamente autorizada pela CONTRATANTE.</p>
+<p><strong>4.5.</strong> Qualquer utilização excepcional dos recursos dependerá de autorização expressa da CONTRATANTE.</p>
+<div class="rule"></div>
+<h3>5. DAS DESPESAS DA OPERAÇÃO</h3>
+<p><strong>5.1.</strong> Os valores provenientes das vendas à vista poderão ser utilizados para custeio das despesas necessárias à operação comercial, incluindo, quando aplicáveis, <strong>combustível, alimentação, hospedagem, pedágios, deslocamentos e demais despesas diretamente relacionadas à viagem e às vendas</strong>.</p>
+<p><strong>5.2.</strong> A utilização desses recursos para despesas da operação não transfere ao RESPONSÁVEL a propriedade dos valores, permanecendo obrigatória sua contabilização na prestação de contas.</p>
+<p><strong>5.3.</strong> Caso os valores provenientes das vendas à vista sejam insuficientes para manutenção das despesas necessárias à operação, a CONTRATANTE poderá enviar recursos adicionais ao RESPONSÁVEL.</p>
+<p><strong>5.4.</strong> Os recursos adicionais enviados pela CONTRATANTE também permanecerão sujeitos à prestação de contas.</p>
+<p><strong>5.5.</strong> O RESPONSÁVEL deverá apresentar, quando solicitado, comprovantes, recibos ou justificativas das despesas realizadas.</p>
+<div class="rule"></div>
+<h3>6. DA PRESTAÇÃO DE CONTAS</h3>
+<p><strong>6.1.</strong> O RESPONSÁVEL obriga-se a prestar contas de todos os recursos, mercadorias e valores que estiverem ou tenham estado sob sua responsabilidade.</p>
+<p><strong>6.2.</strong> A prestação de contas deverá considerar, conforme aplicável:</p>
+<p class="roman">I – mercadorias recebidas; II – mercadorias vendidas; III – mercadorias devolvidas; IV – mercadorias remanescentes; V – vendas realizadas à vista; VI – vendas realizadas a prazo; VII – valores recebidos; VIII – despesas realizadas; IX – recursos adicionais enviados pela CONTRATANTE; X – comissões apuradas; XI – valor do vale de adiantamento; XII – saldo do vale ainda não compensado; e XIII – eventuais diferenças financeiras ou de estoque.</p>
+<p><strong>6.3.</strong> A simples devolução das mercadorias, retorno da viagem ou interrupção das atividades não implica quitação automática das responsabilidades assumidas pelo RESPONSÁVEL.</p>
+<div class="rule"></div>
+<h3>7. DA QUITAÇÃO DO VALE E ENCERRAMENTO DO CICLO</h3>
+<p><strong>7.1.</strong> As comissões efetivamente apuradas em favor do RESPONSÁVEL serão compensadas prioritariamente com o valor do vale de adiantamento.</p>
+<p><strong>7.2.</strong> Para que o ciclo seja considerado integralmente encerrado, deverá ser realizada a prestação de contas final e quitado eventual saldo devedor existente perante a CONTRATANTE.</p>
+<p><strong>7.3.</strong> Caso as comissões apuradas sejam inferiores ao valor do vale recebido, o RESPONSÁVEL continuará obrigado pela diferença existente.</p>
+<p><strong>7.4.</strong> O RESPONSÁVEL deverá quitar integralmente o saldo remanescente do vale para que seja concluído o respectivo ciclo e concedida a correspondente quitação financeira, ressalvadas outras obrigações eventualmente pendentes.</p>
+<p><strong>7.5.</strong> A interrupção das atividades, desistência, retorno da viagem ou encerramento das vendas não extingue eventual saldo devedor.</p>
+<div class="rule"></div>
+<h3>8. DA DESISTÊNCIA E MULTA</h3>
+<p><strong>8.1.</strong> Caso o RESPONSÁVEL desista, abandone ou interrompa voluntariamente o ciclo antes de sua regular conclusão e permaneça saldo devedor referente ao vale recebido, deverá restituir o respectivo saldo à CONTRATANTE.</p>
+<p><strong>8.2.</strong> Na hipótese prevista acima, será acrescida <strong>multa de 20% (vinte por cento) sobre o saldo devedor a ser restituído</strong>.</p>
+<p><strong>8.3.</strong> A multa não substitui a obrigação principal, sendo devidos o saldo pendente e a multa correspondente.</p>
+<p><strong>8.4.</strong> A multa não será aplicada quando o encerramento decorrer de iniciativa da CONTRATANTE sem falta imputável ao RESPONSÁVEL, caso fortuito ou força maior devidamente comprovados ou mediante acordo expresso entre as partes.</p>
+<div class="rule"></div>
+<h3>9. DA RESPONSABILIDADE POR VALORES E BENS</h3>
+<p><strong>9.1.</strong> O RESPONSÁVEL reconhece que todos os valores, mercadorias e demais recursos recebidos da CONTRATANTE permanecerão sujeitos à prestação de contas até sua regular destinação, devolução ou compensação.</p>
+<p><strong>9.2.</strong> Nenhum adiantamento financeiro poderá ser considerado automaticamente como remuneração, comissão ou patrimônio definitivo do RESPONSÁVEL.</p>
+<p><strong>9.3.</strong> O RESPONSÁVEL deverá zelar pelas mercadorias, valores e demais bens que estiverem sob sua guarda.</p>
+<p><strong>9.4.</strong> Eventuais prejuízos decorrentes de dolo, culpa, negligência, imprudência ou descumprimento das obrigações assumidas neste Termo serão devidamente apurados.</p>
+
+<p>
+<strong>9.5.</strong> 
+O RESPONSÁVEL assume responsabilidade pela qualidade e regularidade das vendas por ele realizadas, devendo observar os critérios, preços, prazos e condições comerciais estabelecidos pela CONTRATANTE. Nas vendas realizadas a prazo, caberá ao RESPONSÁVEL orientar corretamente o cliente acerca das condições de pagamento e realizar o acompanhamento e a cobrança dos valores nos respectivos vencimentos, comunicando à CONTRATANTE eventuais atrasos, dificuldades de recebimento ou outras ocorrências relevantes.
+<br>
+<br>
+O RESPONSÁVEL deverá ainda realizar a coleta, conferência e registro correto dos dados do cliente necessários à identificação, faturamento, controle e posterior cobrança, incluindo nome completo ou razão social, CPF ou CNPJ, endereço, telefone e demais informações solicitadas pela CONTRATANTE, responsabilizando-se pela exatidão das informações por ele fornecidas ou cadastradas.
+<br>
+<br>
+A realização da venda sem a observância desses procedimentos, inclusive com dados incorretos, incompletos ou insuficientes para identificação e cobrança do cliente, será objeto de apuração na prestação de contas, especialmente quando resultar em prejuízo ou impossibilidade de cobrança para a CONTRATANTE.
+</p>
+<div class="rule"></div>
+<h3>10. DA CIÊNCIA E ACEITAÇÃO</h3>
+<p><strong>10.1.</strong> O RESPONSÁVEL declara ter lido, compreendido e aceitado integralmente as condições estabelecidas neste Termo, especialmente quanto:</p>
+<p class="roman">I – à natureza do vale recebido; II – à obrigação de compensação ou devolução do saldo; III – à responsabilidade pelas mercadorias recebidas; IV – à obrigação de prestação de contas; V – à destinação dos valores provenientes das vendas à vista; VI – à responsabilidade pelos recursos adicionais recebidos; VII – à necessidade de quitação das pendências para encerramento do ciclo; e VIII – à multa de 20% aplicável em caso de desistência nas condições previstas neste Termo.</p>
+<p><strong>10.2.</strong> A prestação de contas somente será considerada concluída após a conferência e apuração dos valores, mercadorias e demais obrigações relacionadas ao respectivo ciclo.</p>
+<p>E, por estar de acordo com todas as condições acima, o RESPONSÁVEL firma o presente <strong>Termo de Responsabilidade</strong>.</p>
+<p class="sign-date"><span class="js-cidade">Juazeiro do Norte - CE</span>, <span class="js-data">____ de __________ de ____</span>.</p>
+<div class="sign-grid">
+<div class="sign"><strong>CONTRATANTE</strong><div class="line">COMERCIAL COPERAGRO-NSB LTDA<br>CNPJ: 58.452.096/0001-09<br>Assinatura</div></div>
+<div class="sign"><strong>RESPONSÁVEL</strong><div class="line"><span class="filled js-nome">________________________________</span><br>CPF: <span class="js-cpf">________________</span><br>Valor do vale: <span class="money js-valor">R$ __________</span><br>Assinatura</div></div>
+</div>
+</article>
+</div>
+<script>
+const nome=document.getElementById('nome'), cpf=document.getElementById('cpf'), valor=document.getElementById('valor'), cidade=document.getElementById('cidade'), data=document.getElementById('data');
+const hoje=new Date(); data.value=[hoje.getFullYear(),String(hoje.getMonth()+1).padStart(2,'0'),String(hoje.getDate()).padStart(2,'0')].join('-');
+function dataExtenso(v){if(!v)return '____ de __________ de ____';const [a,m,d]=v.split('-');const meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];return `${Number(d)} de ${meses[Number(m)-1]} de ${a}`;}
+function update(){document.querySelectorAll('.js-nome').forEach(e=>e.textContent=nome.value.trim()||'________________________________________');document.querySelectorAll('.js-cpf').forEach(e=>e.textContent=cpf.value.trim()||'____________________________');document.querySelectorAll('.js-valor').forEach(e=>e.textContent=valor.value.trim()||'R$ ____________________');document.querySelectorAll('.js-cidade').forEach(e=>e.textContent=cidade.value.trim()||'Juazeiro do Norte - CE');document.querySelectorAll('.js-data').forEach(e=>e.textContent=dataExtenso(data.value));}
+nome.addEventListener('input',update);
+cpf.addEventListener('input',()=>{let v=cpf.value.replace(/\D/g,'').slice(0,11);v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');cpf.value=v;update()});
+valor.addEventListener('input',()=>{let n=valor.value.replace(/\D/g,'');if(!n){valor.value='';update();return}valor.value=(Number(n)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});update()});
+cidade.addEventListener('input',update); data.addEventListener('change',update);
+document.getElementById('download').addEventListener('click',()=>{if(!nome.value.trim()||cpf.value.replace(/\D/g,'').length!==11||!valor.value.trim()){alert('Preencha nome completo, CPF válido com 11 dígitos e valor do vale.');return}update();document.title='Termo de Responsabilidade - '+nome.value.trim();window.print()});
+document.getElementById('limpar').addEventListener('click',()=>{nome.value='';cpf.value='';valor.value='';cidade.value='Juazeiro do Norte - CE';data.value=[hoje.getFullYear(),String(hoje.getMonth()+1).padStart(2,'0'),String(hoje.getDate()).padStart(2,'0')].join('-');update();nome.focus()});
+update();
+</script>
+</body>
+</html>
