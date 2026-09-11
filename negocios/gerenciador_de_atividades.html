@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster - Gerenciador de Atividades</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            200: '#bccadc',
+                            300: '#9fb3c8',
+                            400: '#829ab1',
+                            500: '#627d98',
+                            600: '#486581',
+                            700: '#334e68',
+                            800: '#243b53',
+                            900: '#102a43',
+                        },
+                        azure: {
+                            50: '#ebf8ff',
+                            100: '#eee0ff',
+                            200: '#bee3f8',
+                            300: '#90cdf4',
+                            400: '#63b3ed',
+                            500: '#4299e1',
+                            600: '#3182ce',
+                            700: '#2b6cb0',
+                            800: '#2c5282',
+                            900: '#2a4365',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Custom styles & animations */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .task-card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .task-card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.15), 0 8px 10px -6px rgba(59, 130, 246, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-50 min-h-screen font-sans text-slate-800 flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2.5 bg-blue-600/30 rounded-xl border border-blue-400/30 backdrop-blur-sm shadow-inner">
+                        <i class="fa-solid font-bold fa-list-check text-2xl text-blue-400"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight bg-gradient-to-r from-white via-blue-100 to-blue-300 bg-clip-text text-transparent">
+                            TaskMaster Pro
+                        </h1>
+                        <p class="text-xs text-blue-200 hidden sm:block">Gerenciador Inteligente com Persistência Local</p>
+                    </div>
+                </div>
+
+                <!-- Ações de Importação / Exportação -->
+                <div class="flex items-center space-x-2 sm:space-x-3">
+                    <button onclick="exportData()" title="Exportar Tarefas em JSON" class="flex items-center space-x-2 px-3 py-2 bg-blue-800/60 hover:bg-blue-700/80 border border-blue-500/30 rounded-lg text-sm text-blue-100 hover:text-white transition-all shadow-sm">
+                        <i class="fa-solid fa-download text-xs sm:text-sm"></i>
+                        <span class="hidden md:inline font-medium">Exportar</span>
+                    </button>
+                    
+                    <label title="Importar Tarefas de arquivo JSON" class="flex items-center space-x-2 px-3 py-2 bg-slate-800/60 hover:bg-slate-700/80 border border-slate-600/40 rounded-lg text-sm text-slate-200 hover:text-white transition-all cursor-pointer shadow-sm">
+                        <i class="fa-solid fa-upload text-xs sm:text-sm"></i>
+                        <span class="hidden md:inline font-medium">Importar</span>
+                        <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importData(event)">
+                    </label>
+
+                    <button onclick="openModal()" class="flex items-center space-x-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-semibold shadow-md hover:shadow-blue-500/20 transition-all">
+                        <i class="fa-solid fa-plus"></i>
+                        <span class="hidden sm:inline">Nova Atividade</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+        <!-- Métricas Rápidas / Resumo -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="glass-card p-4 rounded-xl border border-blue-100 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total de Tarefas</p>
+                    <p id="stat-total" class="text-2xl font-bold text-slate-800 mt-1">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-list-ul"></i>
+                </div>
+            </div>
+
+            <div class="glass-card p-4 rounded-xl border border-yellow-100 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pendentes</p>
+                    <p id="stat-pending" class="text-2xl font-bold text-yellow-600 mt-1">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-yellow-50 text-yellow-600 flex items-center justify-center text-lg">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+            </div>
+
+            <div class="glass-card p-4 rounded-xl border border-indigo-100 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Em Andamento</p>
+                    <p id="stat-progress" class="text-2xl font-bold text-indigo-600 mt-1">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-spinner"></i>
+                </div>
+            </div>
+
+            <div class="glass-card p-4 rounded-xl border border-emerald-100 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Concluídas</p>
+                    <p id="stat-completed" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-check-double"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra de Ferramentas: Filtros, Pesquisa e Ordenação -->
+        <div class="glass-card p-4 rounded-xl border border-slate-200/80 shadow-sm mb-6 space-y-4 md:space-y-0 md:flex md:items-center md:justify-between gap-4">
+            
+            <!-- Busca -->
+            <div class="relative flex-grow max-w-md">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Buscar por título ou descrição..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
+            </div>
+
+            <!-- Filtros e Ordenação -->
+            <div class="flex flex-wrap items-center gap-3 text-sm">
+                
+                <!-- Filtro Status -->
+                <div class="flex items-center space-x-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
+                    <label class="text-xs text-slate-500 px-1 font-medium hidden lg:inline">Status:</label>
+                    <select id="filterStatus" onchange="applyFilters()" class="bg-transparent border-none text-slate-700 text-xs font-medium focus:outline-none cursor-pointer py-1 px-1">
+                        <option value="ALL">Todos os Status</option>
+                        <option value="Pendente">Pendente</option>
+                        <option value="Em Andamento">Em Andamento</option>
+                        <option value="Concluída">Concluída</option>
+                    </select>
+                </div>
+
+                <!-- Filtro Prioridade -->
+                <div class="flex items-center space-x-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
+                    <label class="text-xs text-slate-500 px-1 font-medium hidden lg:inline">Prioridade:</label>
+                    <select id="filterPriority" onchange="applyFilters()" class="bg-transparent border-none text-slate-700 text-xs font-medium focus:outline-none cursor-pointer py-1 px-1">
+                        <option value="ALL">Todas Prioridades</option>
+                        <option value="Alta">Alta</option>
+                        <option value="Média">Média</option>
+                        <option value="Baixa">Baixa</option>
+                    </select>
+                </div>
+
+                <!-- Ordenação -->
+                <div class="flex items-center space-x-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
+                    <label class="text-xs text-slate-500 px-1 font-medium hidden lg:inline">Ordem:</label>
+                    <select id="sortBy" onchange="applyFilters()" class="bg-transparent border-none text-slate-700 text-xs font-medium focus:outline-none cursor-pointer py-1 px-1">
+                        <option value="dueDateAsc">Prazo (Mais próximo)</option>
+                        <option value="dueDateDesc">Prazo (Mais distante)</option>
+                        <option value="priorityDesc">Prioridade (Alta → Baixa)</option>
+                        <option value="titleAsc">Título (A-Z)</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Grid / Lista de Atividades -->
+        <div id="tasksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Cards gerados via JS -->
+        </div>
+
+        <!-- Estado Vazio (Nenhuma tarefa) -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-16 px-4 text-center">
+            <div class="w-20 h-20 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center text-3xl mb-4 shadow-inner">
+                <i class="fa-regular fa-clipboard"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-700">Nenhuma atividade encontrada</h3>
+            <p class="text-slate-500 text-sm max-w-sm mt-1">Crie uma nova atividade ou ajuste os seus filtros de busca para visualizar seus itens.</p>
+            <button onclick="openModal()" class="mt-5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow transition-all">
+                + Adicionar Atividade
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Modal Formulário Tarefa -->
+    <div id="taskModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden transition-opacity duration-300">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden transform transition-all border border-slate-100">
+            
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-slate-900 to-blue-900 px-6 py-4 flex items-center justify-between text-white">
+                <h3 id="modalTitle" class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-plus-circle text-blue-400"></i> Nova Atividade
+                </h3>
+                <button onclick="closeModal()" class="text-slate-300 hover:text-white transition-colors focus:outline-none">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Modal Form Body -->
+            <form id="taskForm" onsubmit="saveTask(event)" class="p-6 space-y-4">
+                <input type="hidden" id="taskId">
+
+                <!-- Título -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Título da Atividade <span class="text-red-500">*</span></label>
+                    <input type="text" id="taskTitle" required placeholder="Ex: Preparar relatório financeiro..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-all">
+                </div>
+
+                <!-- Descrição -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Descrição detalhada</label>
+                    <textarea id="taskDescription" rows="3" placeholder="Insira detalhes adicionais, observações ou sub-tarefas..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-all resize-none"></textarea>
+                </div>
+
+                <!-- Data Limite & Hora -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Prazo Final <span class="text-red-500">*</span></label>
+                        <input type="datetime-local" id="taskDueDate" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-all">
+                    </div>
+
+                    <!-- Prioridade -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Prioridade</label>
+                        <select id="taskPriority" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-all">
+                            <option value="Baixa">Baixa</option>
+                            <option value="Média" selected>Média</option>
+                            <option value="Alta">Alta</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Status -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Status</label>
+                    <select id="taskStatus" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-all">
+                        <option value="Pendente">Pendente</option>
+                        <option value="Em Andamento">Em Andamento</option>
+                        <option value="Concluída">Concluída</option>
+                    </select>
+                </div>
+
+                <!-- Actions -->
+                <div class="pt-4 flex items-center justify-end space-x-3 border-t border-slate-100">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold shadow-md transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-save"></i> Salvar
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-6 bg-slate-900 border-t border-slate-800 text-slate-400 text-center text-xs">
+        <p>TaskMaster Pro &copy; 2026 - Dados armazenados no seu próprio navegador via IndexedDB.</p>
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           1. CONFIGURAÇÃO E INICIALIZAÇÃO DO INDEXEDDB
+           ========================================================================== */
+        const DB_NAME = 'TaskMasterDB';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'tasks';
+        let db = null;
+
+        // Lista local mantida em memória para ordenações e filtros
+        let allTasks = [];
+
+        // Inicializar Banco de Dados
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+                request.onerror = (event) => {
+                    showToast('Erro ao abrir o banco de dados IndexedDB', 'error');
+                    reject('Database error: ' + event.target.errorCode);
+                };
+
+                request.onsuccess = (event) => {
+                    db = event.target.result;
+                    resolve(db);
+                };
+
+                request.onupgradeneeded = (event) => {
+                    const db = event.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        const store = db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+                        store.createIndex('status', 'status', { unique: false });
+                        store.createIndex('priority', 'priority', { unique: false });
+                        store.createIndex('dueDate', 'dueDate', { unique: false });
+                    }
+                };
+            });
+        }
+
+        /* ==========================================================================
+           2. OPERAÇÕES CRUD NO INDEXEDDB
+           ========================================================================== */
+
+        // Carregar todas as tarefas
+        function fetchTasksFromDB() {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readonly');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.getAll();
+
+                request.onsuccess = () => {
+                    allTasks = request.result || [];
+                    resolve(allTasks);
+                };
+
+                request.onerror = (e) => reject(e);
+            });
+        }
+
+        // Adicionar ou Atualizar Tarefa
+        function saveTaskToDB(task) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.put(task);
+
+                request.onsuccess = () => resolve(task);
+                request.onerror = (e) => reject(e);
+            });
+        }
+
+        // Remover Tarefa
+        function deleteTaskFromDB(id) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.delete(id);
+
+                request.onsuccess = () => resolve(id);
+                request.onerror = (e) => reject(e);
+            });
+        }
+
+        /* ==========================================================================
+           3. LÓGICA DE INTERFACE E RENDERIZAÇÃO
+           ========================================================================== */
+
+        async function refreshUI() {
+            await fetchTasksFromDB();
+            updateStats();
+            applyFilters();
+        }
+
+        // Atualizar Contadores
+        function updateStats() {
+            const total = allTasks.length;
+            const pending = allTasks.filter(t => t.status === 'Pendente').length;
+            const progress = allTasks.filter(t => t.status === 'Em Andamento').length;
+            const completed = allTasks.filter(t => t.status === 'Concluída').length;
+
+            document.getElementById('stat-total').innerText = total;
+            document.getElementById('stat-pending').innerText = pending;
+            document.getElementById('stat-progress').innerText = progress;
+            document.getElementById('stat-completed').innerText = completed;
+        }
+
+        // Filtrar e Ordenar Atividades
+        function applyFilters() {
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('filterStatus').value;
+            const priorityFilter = document.getElementById('filterPriority').value;
+            const sortBy = document.getElementById('sortBy').value;
+
+            let filtered = allTasks.filter(task => {
+                const matchesSearch = task.title.toLowerCase().includes(searchQuery) || 
+                                      (task.description && task.description.toLowerCase().includes(searchQuery));
+                const matchesStatus = statusFilter === 'ALL' || task.status === statusFilter;
+                const matchesPriority = priorityFilter === 'ALL' || task.priority === priorityFilter;
+
+                return matchesSearch && matchesStatus && matchesPriority;
+            });
+
+            // Ordenação
+            const priorityWeights = { 'Alta': 3, 'Média': 2, 'Baixa': 1 };
+
+            filtered.sort((a, b) => {
+                if (sortBy === 'dueDateAsc') {
+                    return new Date(a.dueDate) - new Date(b.dueDate);
+                } else if (sortBy === 'dueDateDesc') {
+                    return new Date(b.dueDate) - new Date(a.dueDate);
+                } else if (sortBy === 'priorityDesc') {
+                    return priorityWeights[b.priority] - priorityWeights[a.priority];
+                } else if (sortBy === 'titleAsc') {
+                    return a.title.localeCompare(b.title);
+                }
+                return 0;
+            });
+
+            renderGrid(filtered);
+        }
+
+        // Renderizar Cards
+        function renderGrid(tasks) {
+            const container = document.getElementById('tasksGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (tasks.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            container.innerHTML = tasks.map(task => {
+                const isDone = task.status === 'Concluída';
+                const formattedDate = formatDate(task.dueDate);
+                const isOverdue = new Date(task.dueDate) < new Date() && !isDone;
+
+                // Estilos de Prioridade
+                let priorityBadge = '';
+                if (task.priority === 'Alta') {
+                    priorityBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700 border border-rose-200"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Alta</span>`;
+                } else if (task.priority === 'Média') {
+                    priorityBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-700 border border-amber-200"><i class="fa-solid fa-circle-exclamation mr-1"></i>Média</span>`;
+                } else {
+                    priorityBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-arrow-down mr-1"></i>Baixa</span>`;
+                }
+
+                // Estilos de Status
+                let statusBadge = '';
+                if (task.status === 'Concluída') {
+                    statusBadge = `<span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-emerald-50 text-emerald-600 border border-emerald-200">Concluída</span>`;
+                } else if (task.status === 'Em Andamento') {
+                    statusBadge = `<span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-blue-50 text-blue-600 border border-blue-200">Em Andamento</span>`;
+                } else {
+                    statusBadge = `<span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">Pendente</span>`;
+                }
+
+                return `
+                    <div class="glass-card task-card-hover rounded-xl border ${isDone ? 'border-emerald-200 bg-emerald-50/20' : 'border-slate-200'} p-5 flex flex-col justify-between relative overflow-hidden">
+                        
+                        <!-- Linha de Status Lateral Superior -->
+                        <div class="absolute top-0 left-0 right-0 h-1.5 ${isDone ? 'bg-emerald-500' : task.status === 'Em Andamento' ? 'bg-blue-500' : 'bg-slate-300'}"></div>
+
+                        <div>
+                            <!-- Cabeçalho do Card -->
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <div class="flex items-center space-x-2">
+                                    ${priorityBadge}
+                                    ${statusBadge}
+                                </div>
+                                <button onclick="toggleComplete('${task.id}')" title="${isDone ? 'Marcar como Pendente' : 'Marcar como Concluída'}" class="text-slate-400 hover:text-emerald-600 transition-colors">
+                                    <i class="fa-regular ${isDone ? 'fa-circle-check text-emerald-600 text-xl' : 'fa-circle text-xl'}"></i>
+                                </button>
+                            </div>
+
+                            <!-- Título da Tarefa -->
+                            <h4 class="text-base font-bold ${isDone ? 'line-through text-slate-400' : 'text-slate-800'} mb-1.5 break-words">
+                                ${escapeHTML(task.title)}
+                            </h4>
+
+                            <!-- Descrição -->
+                            <p class="text-xs text-slate-600 line-clamp-3 mb-4 leading-relaxed">
+                                ${task.description ? escapeHTML(task.description) : '<span class="italic text-slate-400">Sem descrição detalhada</span>'}
+                            </p>
+                        </div>
+
+                        <!-- Rodapé do Card -->
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 mt-2">
+                            <div class="flex items-center space-x-1.5 ${isOverdue ? 'text-red-600 font-semibold' : ''}">
+                                <i class="fa-regular fa-calendar-alt"></i>
+                                <span>${formattedDate}</span>
+                                ${isOverdue ? '<span class="text-[10px] bg-red-100 text-red-600 px-1.5 py-0.5 rounded font-bold ml-1">Atrasada</span>' : ''}
+                            </div>
+
+                            <div class="flex items-center space-x-1">
+                                <button onclick="openModal('${task.id}')" title="Editar Atividade" class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-600 hover:text-blue-600 transition-colors">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                                <button onclick="confirmDelete('${task.id}')" title="Excluir Atividade" class="p-1.5 hover:bg-red-50 rounded-lg text-slate-600 hover:text-red-600 transition-colors">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* ==========================================================================
+           4. MODAL & ACOES DE FORMULÁRIO
+           ========================================================================== */
+
+        function openModal(taskId = null) {
+            const modal = document.getElementById('taskModal');
+            const form = document.getElementById('taskForm');
+            const modalTitle = document.getElementById('modalTitle');
+
+            form.reset();
+            document.getElementById('taskId').value = '';
+
+            if (taskId) {
+                const task = allTasks.find(t => t.id === taskId);
+                if (task) {
+                    modalTitle.innerHTML = `<i class="fa-solid fa-pen-to-square text-blue-400"></i> Editar Atividade`;
+                    document.getElementById('taskId').value = task.id;
+                    document.getElementById('taskTitle').value = task.title;
+                    document.getElementById('taskDescription').value = task.description || '';
+                    document.getElementById('taskDueDate').value = task.dueDate;
+                    document.getElementById('taskPriority').value = task.priority;
+                    document.getElementById('taskStatus').value = task.status;
+                }
+            } else {
+                modalTitle.innerHTML = `<i class="fa-solid fa-plus-circle text-blue-400"></i> Nova Atividade`;
+                // Data default: Amanhã no mesmo horário
+                const now = new Date();
+                now.setDate(now.getDate() + 1);
+                document.getElementById('taskDueDate').value = now.toISOString().slice(0, 16);
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('taskModal').classList.add('hidden');
+        }
+
+        async function saveTask(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('taskId').value || 'task_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
+            const title = document.getElementById('taskTitle').value.trim();
+            const description = document.getElementById('taskDescription').value.trim();
+            const dueDate = document.getElementById('taskDueDate').value;
+            const priority = document.getElementById('taskPriority').value;
+            const status = document.getElementById('taskStatus').value;
+
+            const isEdit = !!document.getElementById('taskId').value;
+
+            const taskData = {
+                id,
+                title,
+                description,
+                dueDate,
+                priority,
+                status,
+                updatedAt: new Date().toISOString()
+            };
+
+            try {
+                await saveTaskToDB(taskData);
+                closeModal();
+                await refreshUI();
+                showToast(isEdit ? 'Atividade atualizada com sucesso!' : 'Atividade criada com sucesso!', 'success');
+            } catch (err) {
+                showToast('Erro ao salvar atividade.', 'error');
+                console.error(err);
+            }
+        }
+
+        async function toggleComplete(id) {
+            const task = allTasks.find(t => t.id === id);
+            if (!task) return;
+
+            task.status = (task.status === 'Concluída') ? 'Pendente' : 'Concluída';
+            task.updatedAt = new Date().toISOString();
+
+            try {
+                await saveTaskToDB(task);
+                await refreshUI();
+                showToast(`Status alterado para: ${task.status}`, 'info');
+            } catch (err) {
+                showToast('Erro ao atualizar status.', 'error');
+            }
+        }
+
+        async function confirmDelete(id) {
+            if (confirm('Tem certeza que deseja excluir esta atividade?')) {
+                try {
+                    await deleteTaskFromDB(id);
+                    await refreshUI();
+                    showToast('Atividade removida com sucesso!', 'success');
+                } catch (err) {
+                    showToast('Erro ao remover atividade.', 'error');
+                }
+            }
+        }
+
+        /* ==========================================================================
+           5. IMPORTAÇÃO E EXPORTAÇÃO JSON
+           ========================================================================== */
+
+        function exportData() {
+            if (allTasks.length === 0) {
+                showToast('Nenhuma atividade para exportar.', 'warning');
+                return;
+            }
+
+            const dataStr = JSON.stringify(allTasks, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `taskmaster_backup_${new Date().toISOString().slice(0,10)}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('Dados exportados com sucesso!', 'success');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const importedTasks = JSON.parse(e.target.result);
+                    if (!Array.isArray(importedTasks)) {
+                        throw new Error('Formato de arquivo inválido. Deve ser um array de tarefas.');
+                    }
+
+                    // Salvar cada tarefa importada
+                    let count = 0;
+                    for (const task of importedTasks) {
+                        if (task.id && task.title && task.dueDate) {
+                            await saveTaskToDB(task);
+                            count++;
+                        }
+                    }
+
+                    await refreshUI();
+                    showToast(`${count} atividade(s) importada(s) com sucesso!`, 'success');
+                } catch (err) {
+                    showToast('Erro ao importar arquivo JSON. Certifique-se do formato correto.', 'error');
+                    console.error(err);
+                }
+            };
+
+            reader.readAsText(file);
+            // Limpa o input para permitir importar o mesmo arquivo novamente se preciso
+            event.target.value = '';
+        }
+
+        /* ==========================================================================
+           6. UTILITÁRIOS E TOASTS
+           ========================================================================== */
+
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleString('pt-BR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str.replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag)
+            );
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+
+            let bgClass = 'bg-slate-800 text-white';
+            let icon = 'fa-info-circle';
+
+            if (type === 'success') {
+                bgClass = 'bg-emerald-600 text-white';
+                icon = 'fa-check-circle';
+            } else if (type === 'error') {
+                bgClass = 'bg-rose-600 text-white';
+                icon = 'fa-exclamation-circle';
+            } else if (type === 'warning') {
+                bgClass = 'bg-amber-600 text-white';
+                icon = 'fa-triangle-exclamation';
+            }
+
+            toast.className = `pointer-events-auto flex items-center space-x-3 px-4 py-3 rounded-lg shadow-lg ${bgClass} text-sm transition-all transform translate-y-2 opacity-0 duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${escapeHTML(message)}</span>`;
+
+            container.appendChild(toast);
+
+            // Animar Entrada
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            // Remover após timeout
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3500);
+        }
+
+        /* ==========================================================================
+           7. INICIALIZAÇÃO DA APLICAÇÃO
+           ========================================================================== */
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                await initDB();
+                await refreshUI();
+            } catch (err) {
+                console.error('Falha na inicialização:', err);
+            }
+        });
+    </script>
+</body>
+</html>
