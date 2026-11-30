@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROAPEC — Saúde Animal | Produtos Agropecuários no Cariri</title>
+  <meta
+    name="description"
+    content="PROAPEC Saúde Animal em Juazeiro do Norte - CE. Revenda especializada em medicamentos veterinários, vacinas com cadeia de frio, nutrição animal, manejo e linha pet."
+  />
+
+  <!-- Fontes Google Fonts: Montserrat (títulos/marca) e Inter (leitura fluida) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuração de Design Tokens da Identidade Visual PROAPEC -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cafe: {
+              950: '#1C1614',
+              900: '#261F1C',
+              800: '#332A26',
+              700: '#473B35',
+              600: '#5E4F47',
+            },
+            bronze: {
+              300: '#E5C48F',
+              400: '#D8AF72',
+              500: '#C49A5C',
+              600: '#96723D',
+              700: '#75572D',
+            },
+            areia: {
+              50: '#F8F6F2',
+              100: '#EFECE5',
+              200: '#E2DDD3',
+              300: '#D0C8BA',
+            },
+            agro: {
+              500: '#2E7849',
+              600: '#25603A',
+              700: '#1C4B2D',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Montserrat', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            bronze: '0 10px 28px -8px rgba(150, 114, 61, 0.35)',
+            suave: '0 12px 32px -12px rgba(28, 22, 20, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Biblioteca de ícones Lucide via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-areia-50 text-cafe-900 font-sans antialiased overflow-x-hidden selection:bg-bronze-500 selection:text-white">
+  <!-- ===================================================================== -->
+  <!-- CABEÇALHO FIXO RESPONSIVO                                             -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-cafe-900/95 backdrop-blur-md border-b border-cafe-700/70 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <!-- Logotipo SVG Inline PROAPEC (Versão Cabeçalho) -->
+        <a
+          href="#inicio"
+          class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze-500 rounded-xl p-1"
+          aria-label="PROAPEC Saúde Animal - Voltar ao início"
+        >
+          <svg
+            viewBox="0 0 110 124"
+            class="w-11 h-12 shrink-0 transition-transform duration-300 group-hover:scale-105"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="ouroHeader" x1="15" y1="10" x2="95" y2="105" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#DFB87A" />
+                <stop offset="50%" stop-color="#C49A5C" />
+                <stop offset="100%" stop-color="#9E7941" />
+              </linearGradient>
+            </defs>
+            <!-- 5 Estrelas em arco -->
+            <path d="M27 21L28.5 25L32.8 25.2L29.4 27.8L30.6 31.8L27 29.4L23.4 31.8L24.6 27.8L21.2 25.2L25.5 25L27 21Z" fill="url(#ouroHeader)" />
+            <path d="M40.5 14L42 18L46.3 18.2L42.9 20.8L44.1 24.8L40.5 22.4L36.9 24.8L38.1 20.8L34.7 18.2L39 18L40.5 14Z" fill="url(#ouroHeader)" />
+            <path d="M55 11L56.7 15.2L61.2 15.4L57.7 18.2L59 22.5L55 20L51 22.5L52.3 18.2L48.8 15.4L53.3 15.2L55 11Z" fill="url(#ouroHeader)" />
+            <path d="M69.5 14L71 18L75.3 18.2L71.9 20.8L73.1 24.8L69.5 22.4L65.9 24.8L67.1 20.8L63.7 18.2L68 18L69.5 14Z" fill="url(#ouroHeader)" />
+            <path d="M83 21L84.5 25L88.8 25.2L85.4 27.8L86.6 31.8L83 29.4L79.4 31.8L80.6 27.8L77.2 25.2L81.5 25L83 21Z" fill="url(#ouroHeader)" />
+            <!-- Contorno do Escudo em Branco com aberturas para os chifres -->
+            <path
+              d="M36 33.5L55 28L77 35.5"
+              stroke="#FFFFFF"
+              stroke-width="4.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M20 44C19.5 72 30 98 55 117C80 98 90.5 72 90 48"
+              stroke="#FFFFFF"
+              stroke-width="4.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <!-- Cabeça Estilizada de Touro voltada para a esquerda -->
+            <!-- Chifres e topo da cabeça -->
+            <path
+              d="M22 30C21 41 28 48 39 48C42 42 48 38 56 38C65 38 72 43 79 44C85 45 88 41 85 33C92 38 94 49 87 55C81 60 72 57 65 53C60 50 56 49 52 52C47 56 42 66 37 74C34 78 30 79 27 77C25 75 26 70 30 66L38 55C32 54 24 49 21 40C19.8 36 20.5 32 22 30Z"
+              fill="url(#ouroHeader)"
+            />
+            <!-- Olho e sobrancelha -->
+            <path d="M49 56C51 54.5 54 54.5 55.5 56.5C53.5 58 50.8 58 49 56Z" fill="url(#ouroHeader)" />
+            <circle cx="52.5" cy="59.5" r="1.8" fill="url(#ouroHeader)" />
+            <!-- Focinho e mandíbula -->
+            <path
+              d="M30 75C29 81 33 85 40 84C48 82.5 55 81 62 76C65 74 67 71 69 68C67 74 63 79 56 82.5C48 86.5 38 89 31 86C26.5 84 25.5 79 28 74.5"
+              fill="url(#ouroHeader)"
+            />
+            <path d="M32 76.5C34 75.5 36 77 35.5 79.5" stroke="#261F1C" stroke-width="2" stroke-linecap="round" />
+            <!-- Linhas estilizadas do pescoço e barbela -->
+            <path d="M71 62C78 70 79 84 72 95C74 83 72 72 67 65" fill="url(#ouroHeader)" />
+            <path d="M62 77C66 85 65 96 58 105C61 95 61 86 58 79" fill="url(#ouroHeader)" />
+            <path d="M47 88C53 91 56 98 54 107C51 100 49 95 45 92" fill="url(#ouroHeader)" />
+          </svg>
+
+          <div class="flex flex-col leading-none">
+            <span class="font-display font-bold text-xl sm:text-2xl tracking-wide">
+              <span class="text-bronze-500">PRO</span><span class="text-white">APEC</span>
+            </span>
+            <span class="font-display text-[9px] sm:text-[10px] font-semibold text-areia-200 tracking-[0.28em] uppercase mt-1">
+              SAÚDE ANIMAL
+            </span>
+          </div>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-areia-100" aria-label="Navegação principal">
+          <a href="#inicio" class="hover:text-bronze-400 transition-colors py-2">Início</a>
+          <a href="#atuacao" class="hover:text-bronze-400 transition-colors py-2">Linhas de Atuação</a>
+          <a href="#catalogo" class="hover:text-bronze-400 transition-colors py-2">Catálogo</a>
+          <a href="#diferenciais" class="hover:text-bronze-400 transition-colors py-2">Diferenciais</a>
+          <a href="#contato" class="hover:text-bronze-400 transition-colors py-2">Contato</a>
+        </nav>
+
+        <!-- Ações Rápidas (Orçamento + WhatsApp + Menu Mobile) -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Botão do Carrinho de Orçamento -->
+          <button
+            type="button"
+            id="btnAbrirOrcamentoHeader"
+            class="relative inline-flex items-center gap-2 bg-cafe-800 hover:bg-cafe-700 text-white border border-bronze-500/40 hover:border-bronze-400 px-3 sm:px-4 py-2.5 rounded-xl text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze-500"
+            aria-label="Abrir lista de orçamento"
+          >
+            <i data-lucide="clipboard-list" class="w-4 h-4 text-bronze-400"></i>
+            <span class="hidden sm:inline">Orçamento</span>
+            <span
+              id="contadorOrcamento"
+              class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-bronze-500 text-cafe-950 text-xs font-bold transition-transform"
+            >
+              0
+            </span>
+          </button>
+
+          <!-- Botão WhatsApp Direto (Desktop/Tablet) -->
+          <a
+            id="linkWhatsAppHeader"
+            href="#contato"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden md:inline-flex items-center gap-2 bg-agro-600 hover:bg-agro-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition-all"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>WhatsApp</span>
+          </a>
+
+          <!-- Botão Menu Mobile -->
+          <button
+            type="button"
+            id="btnMenuMobile"
+            class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl bg-cafe-800 text-areia-100 hover:text-bronze-400 hover:bg-cafe-700 border border-cafe-700 transition-colors"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+            aria-controls="menuMobile"
+          >
+            <i data-lucide="menu" id="iconeMenuAbrir" class="w-5 h-5"></i>
+            <i data-lucide="x" id="iconeMenuFechar" class="w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Deslizante -->
+    <div id="menuMobile" class="hidden lg:hidden bg-cafe-950 border-t border-cafe-700/70">
+      <nav class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1" aria-label="Navegação mobile">
+        <a href="#inicio" class="link-mobile px-4 py-3 rounded-xl text-areia-100 hover:bg-cafe-800 hover:text-bronze-400 font-medium transition-colors">Início</a>
+        <a href="#atuacao" class="link-mobile px-4 py-3 rounded-xl text-areia-100 hover:bg-cafe-800 hover:text-bronze-400 font-medium transition-colors">Linhas de Atuação</a>
+        <a href="#catalogo" class="link-mobile px-4 py-3 rounded-xl text-areia-100 hover:bg-cafe-800 hover:text-bronze-400 font-medium transition-colors">Catálogo de Produtos</a>
+        <a href="#diferenciais" class="link-mobile px-4 py-3 rounded-xl text-areia-100 hover:bg-cafe-800 hover:text-bronze-400 font-medium transition-colors">Diferenciais</a>
+        <a href="#contato" class="link-mobile px-4 py-3 rounded-xl text-areia-100 hover:bg-cafe-800 hover:text-bronze-400 font-medium transition-colors">Sobre & Contato</a>
+        <div class="pt-3 mt-2 border-t border-cafe-800">
+          <a
+            id="linkWhatsAppMobile"
+            href="#contato"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 bg-agro-600 hover:bg-agro-700 text-white px-4 py-3 rounded-xl font-semibold transition-colors"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Falar no WhatsApp Agora</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION DE ALTO IMPACTO                                          -->
+    <!-- ===================================================================== -->
+    <section
+      id="inicio"
+      class="relative bg-gradient-to-br from-cafe-950 via-cafe-900 to-cafe-800 text-white overflow-hidden"
+    >
+      <!-- Elementos decorativos sutis em dourado bronze -->
+      <div
+        class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-bronze-500/10 blur-3xl"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="pointer-events-none absolute -bottom-32 -left-24 w-96 h-96 rounded-full bg-bronze-600/10 blur-3xl"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Conteúdo Textual Principal -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cafe-800/90 border border-bronze-500/35 text-bronze-300 text-xs sm:text-sm font-medium">
+              <span class="w-2 h-2 rounded-full bg-agro-500 animate-pulse"></span>
+              <span>Revenda Agropecuária • Juazeiro do Norte e Região do Cariri</span>
+            </div>
+
+            <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight text-white">
+              Soluções em <span class="text-bronze-400">Saúde Animal</span> e Nutrição para Alta Performance no Campo
+            </h1>
+
+            <p class="text-areia-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+              Medicamentos veterinários, vacinas com cadeia de frio controlada, suplementação mineral e linha completa de manejo para
+              <strong class="text-white font-semibold">pecuária de corte, leite, equinos, ovinos, caprinos e linha pet</strong>.
+              Atendimento ágil no atacado e varejo para produtores do Cariri.
+            </p>
+
+            <!-- Botões de Ação (CTAs) -->
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <a
+                href="#catalogo"
+                class="inline-flex items-center justify-center gap-2.5 bg-bronze-500 hover:bg-bronze-400 text-cafe-950 font-display font-bold px-6 py-3.5 rounded-xl shadow-bronze transition-all"
+              >
+                <i data-lucide="package-search" class="w-5 h-5"></i>
+                <span>Ver Catálogo de Produtos</span>
+              </a>
+              <button
+                type="button"
+                id="btnHeroOrcamento"
+                class="inline-flex items-center justify-center gap-2.5 bg-cafe-800/80 hover:bg-cafe-700 text-white border border-bronze-500/45 hover:border-bronze-400 font-display font-semibold px-6 py-3.5 rounded-xl transition-all"
+              >
+                <i data-lucide="file-spreadsheet" class="w-5 h-5 text-bronze-400"></i>
+                <span>Solicitar Orçamento</span>
+              </button>
+            </div>
+
+            <!-- Estatísticas Rápidas de Confiança -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-6 border-t border-cafe-700/70">
+              <div class="flex items-start gap-3 bg-cafe-950/50 border border-cafe-700/60 rounded-xl p-3.5">
+                <div class="p-2 rounded-lg bg-agro-600/20 text-emerald-400 shrink-0">
+                  <i data-lucide="snowflake" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="font-display font-bold text-sm text-white">Cadeia de Frio</p>
+                  <p class="text-xs text-areia-300 mt-0.5">Vacinas conservadas entre 2°C e 8°C</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 bg-cafe-950/50 border border-cafe-700/60 rounded-xl p-3.5">
+                <div class="p-2 rounded-lg bg-bronze-500/15 text-bronze-400 shrink-0">
+                  <i data-lucide="stethoscope" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="font-display font-bold text-sm text-white">Atendimento Técnico</p>
+                  <p class="text-xs text-areia-300 mt-0.5">Suporte consultivo ao produtor rural</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 bg-cafe-950/50 border border-cafe-700/60 rounded-xl p-3.5">
+                <div class="p-2 rounded-lg bg-bronze-500/15 text-bronze-400 shrink-0">
+                  <i data-lucide="truck" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="font-display font-bold text-sm text-white">Entrega Regional</p>
+                  <p class="text-xs text-areia-300 mt-0.5">Agilidade em Juazeiro e todo o Cariri</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel Institucional da Marca PROAPEC -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl bg-gradient-to-b from-cafe-800/90 to-cafe-950/95 border border-bronze-500/30 p-7 sm:p-9 shadow-2xl">
+              <div class="flex flex-col items-center text-center">
+                <!-- Emblema SVG Completo da Marca PROAPEC -->
+                <svg
+                  viewBox="0 0 180 185"
+                  class="w-40 sm:w-48 h-auto drop-shadow-lg"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
+                  aria-label="Brasão Oficial PROAPEC Saúde Animal"
+                >
+                  <defs>
+                    <linearGradient id="ouroHero" x1="25" y1="15" x2="150" y2="165" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#E6C388" />
+                      <stop offset="48%" stop-color="#C49A5C" />
+                      <stop offset="100%" stop-color="#96723D" />
+                    </linearGradient>
+                  </defs>
+                  <!-- 5 Estrelas em arco -->
+                  <path d="M46 31L48.3 37.2L54.8 37.5L49.7 41.5L51.5 47.7L46 44L40.5 47.7L42.3 41.5L37.2 37.5L43.7 37.2L46 31Z" fill="url(#ouroHero)" />
+                  <path d="M67 20L69.3 26.2L75.8 26.5L70.7 30.5L72.5 36.7L67 33L61.5 36.7L63.3 30.5L58.2 26.5L64.7 26.2L67 20Z" fill="url(#ouroHero)" />
+                  <path d="M90 15L92.6 21.8L99.8 22.1L94.1 26.5L96.1 33.4L90 29.4L83.9 33.4L85.9 26.5L80.2 22.1L87.4 21.8L90 15Z" fill="url(#ouroHero)" />
+                  <path d="M113 20L115.3 26.2L121.8 26.5L116.7 30.5L118.5 36.7L113 33L107.5 36.7L109.3 30.5L104.2 26.5L110.7 26.2L113 20Z" fill="url(#ouroHero)" />
+                  <path d="M134 31L136.3 37.2L142.8 37.5L137.7 41.5L139.5 47.7L134 44L128.5 47.7L130.3 41.5L125.2 37.5L131.7 37.2L134 31Z" fill="url(#ouroHero)" />
+                  <!-- Escudo Branco -->
+                  <path
+                    d="M61 50L90 42L124 53"
+                    stroke="#FFFFFF"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M36 66C35 108 51 146 90 174C129 146 145 108 144 72"
+                    stroke="#FFFFFF"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Touro Dourado Bronze -->
+                  <path
+                    d="M38 45C36.5 62 47 72 64 72C69 63 79 57 92 57C105 57 116 64 127 66C136 67 141 61 136 49C147 57 150 74 139 83C130 90 116 86 105 80C97 75 91 74 85 78C77 84 69 99 61 112C57 118 50 120 46 116C42 113 44 105 50 99L63 83C53 81 41 73 36 60C34.5 54 35.5 48 38 45Z"
+                    fill="url(#ouroHero)"
+                  />
+                  <!-- Olho determinado -->
+                  <path d="M80 84C83.5 81.5 88 81.5 91 84.8C87.5 87.2 83 87.2 80 84Z" fill="url(#ouroHero)" />
+                  <circle cx="85.8" cy="89.5" r="2.8" fill="url(#ouroHero)" />
+                  <!-- Focinho e linha da boca -->
+                  <path
+                    d="M50 113C49 122 55 129 66 127C79 125 90 122 101 115C106 112 109 107 112 103C109 112 102 119 91 125C79 131 63 135 52 130C45 127 43 119 47 112"
+                    fill="url(#ouroHero)"
+                  />
+                  <path d="M53.5 115.5C56.5 114 59.5 116 59 120" stroke="#261F1C" stroke-width="3" stroke-linecap="round" />
+                  <!-- Traços do pescoço e barbela -->
+                  <path d="M115 94C126 106 128 127 117 144C120 126 117 109 109 98" fill="url(#ouroHero)" />
+                  <path d="M101 117C107 129 106 146 95 160C100 144 100 131 95 120" fill="url(#ouroHero)" />
+                  <path d="M77 133C86 138 91 149 88 162C83 152 80 144 74 139" fill="url(#ouroHero)" />
+                </svg>
+
+                <div class="mt-3">
+                  <p class="font-display font-bold text-3xl sm:text-4xl tracking-wider">
+                    <span class="text-bronze-500">PRO</span><span class="text-white">APEC</span>
+                  </p>
+                  <p class="font-display text-xs sm:text-sm font-semibold text-areia-200 tracking-[0.35em] uppercase mt-1.5">
+                    SAÚDE ANIMAL
+                  </p>
+                </div>
+
+                <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-bronze-500 to-transparent my-5"></div>
+
+                <p class="text-sm text-areia-200 leading-relaxed">
+                  Parceira de confiança do pecuarista e do criador. Produtos originais dos principais laboratórios veterinários com rastreabilidade e orientação segura.
+                </p>
+
+                <!-- Selos de Garantia -->
+                <div class="grid grid-cols-2 gap-3 w-full mt-6">
+                  <div class="rounded-xl bg-cafe-900/90 border border-cafe-700 p-3 text-left">
+                    <p class="text-[11px] uppercase tracking-wider text-bronze-400 font-semibold">Vendas</p>
+                    <p class="text-sm font-semibold text-white mt-0.5">Atacado & Varejo</p>
+                  </div>
+                  <div class="rounded-xl bg-cafe-900/90 border border-cafe-700 p-3 text-left">
+                    <p class="text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">Disponibilidade</p>
+                    <p class="text-sm font-semibold text-white mt-0.5">Pronta Entrega</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO LINHAS DE ATUAÇÃO (CARDS INTERATIVOS POR ESPÉCIE)               -->
+    <!-- ===================================================================== -->
+    <section id="atuacao" class="py-16 sm:py-20 bg-areia-50 border-b border-areia-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.2em] text-bronze-600 mb-2">
+            Especialidades por Rebanho
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-cafe-900">
+            Linhas de Atuação
+          </h2>
+          <p class="text-cafe-600 mt-3 text-base">
+            Selecione a espécie abaixo para filtrar automaticamente os produtos indicados em nosso catálogo técnico.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+          <!-- Card 1: Bovinos -->
+          <button
+            type="button"
+            data-especie-card="Bovinos"
+            class="card-especie group text-left bg-white hover:bg-cafe-900 rounded-2xl p-6 border border-areia-200 hover:border-bronze-500 shadow-suave transition-all duration-300 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze-500"
+          >
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-areia-100 group-hover:bg-bronze-500/20 flex items-center justify-center text-bronze-600 group-hover:text-bronze-400 transition-colors mb-5">
+                <!-- Ilustração SVG Bovino -->
+                <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 11C8 17 12 21 17 21H31C36 21 40 17 39 11" />
+                  <path d="M14 21L16 33C16.5 36.5 19.5 39 24 39C28.5 39 31.5 36.5 32 33L34 21" />
+                  <path d="M19 32H29" />
+                  <circle cx="20" cy="26" r="1.2" fill="currentColor" stroke="none" />
+                  <circle cx="28" cy="26" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-cafe-900 group-hover:text-white transition-colors">
+                Bovinos (Corte e Leite)
+              </h3>
+              <p class="text-sm text-cafe-600 group-hover:text-areia-200 mt-2 leading-relaxed transition-colors">
+                Antiparasitários de longa ação, vacinas clostridiais, núcleos leiteiros, suplementação proteica e controle sanitário.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-areia-200 group-hover:border-cafe-700 flex items-center justify-between text-sm font-semibold text-bronze-600 group-hover:text-bronze-400">
+              <span>Ver linha Bovinos</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+            </div>
+          </button>
+
+          <!-- Card 2: Equinos -->
+          <button
+            type="button"
+            data-especie-card="Equinos"
+            class="card-especie group text-left bg-white hover:bg-cafe-900 rounded-2xl p-6 border border-areia-200 hover:border-bronze-500 shadow-suave transition-all duration-300 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze-500"
+          >
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-areia-100 group-hover:bg-bronze-500/20 flex items-center justify-center text-bronze-600 group-hover:text-bronze-400 transition-colors mb-5">
+                <!-- Ilustração SVG Equino -->
+                <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 38V24C16 17 21 11 29 10L31 14L37 19L34 25L28 24L26 30V38" />
+                  <path d="M24 12L21 9" />
+                  <circle cx="29" cy="17.5" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-cafe-900 group-hover:text-white transition-colors">
+                Equinos
+              </h3>
+              <p class="text-sm text-cafe-600 group-hover:text-areia-200 mt-2 leading-relaxed transition-colors">
+                Polivitamínicos, aminoácidos para alta performance, imunização, cicatrizantes e suplementação para haras e vaquejada.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-areia-200 group-hover:border-cafe-700 flex items-center justify-between text-sm font-semibold text-bronze-600 group-hover:text-bronze-400">
+              <span>Ver linha Equinos</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+            </div>
+          </button>
+
+          <!-- Card 3: Ovinos & Caprinos -->
+          <button
+            type="button"
+            data-especie-card="Ovinos e Caprinos"
+            class="card-especie group text-left bg-white hover:bg-cafe-900 rounded-2xl p-6 border border-areia-200 hover:border-bronze-500 shadow-suave transition-all duration-300 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze-500"
+          >
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-areia-100 group-hover:bg-bronze-500/20 flex items-center justify-center text-bronze-600 group-hover:text-bronze-400 transition-colors mb-5">
+                <!-- Ilustração SVG Ovinos & Caprinos -->
+                <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 18C10 13 15 9 20 13" />
+                  <path d="M35 18C38 13 33 9 28 13" />
+                  <path d="M17 17H31L29 33C28.5 36 26.5 38 24 38C21.5 38 19.5 36 19 33L17 17Z" />
+                  <path d="M11 22L17 20" />
+                  <path d="M37 22L31 20" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-cafe-900 group-hover:text-white transition-colors">
+                Ovinos & Caprinos
+              </h3>
+              <p class="text-sm text-cafe-600 group-hover:text-areia-200 mt-2 leading-relaxed transition-colors">
+                Vermífugos orais específicos, vacinas polivalentes, antibióticos e equipamentos de dosagem adaptados ao Nordeste.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-areia-200 group-hover:border-cafe-700 flex items-center justify-between text-sm font-semibold text-bronze-600 group-hover:text-bronze-400">
+              <span>Ver Ovinos & Caprinos</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+            </div>
+          </button>
+
+          <!-- Card 4: Linha Pet -->
+          <button
+            type="button"
+            data-especie-card="Linha Pet"
+            class="card-especie group text-left bg-white hover:bg-cafe-900 rounded-2xl p-6 border border-areia-200 hover:border-bronze-500 shadow-suave transition-all duration-300 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze-500"
+          >
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-areia-100 group-hover:bg-bronze-500/20 flex items-center justify-center text-bronze-600 group-hover:text-bronze-400 transition-colors mb-5">
+                <!-- Ilustração SVG Pet -->
+                <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="15" cy="18" r="3" />
+                  <circle cx="24" cy="13" r="3" />
+                  <circle cx="33" cy="18" r="3" />
+                  <circle cx="37" cy="26" r="2.8" />
+                  <path d="M16 32C16 26.5 20 23 24.5 23C29 23 32 26.5 32 32C32 35.5 29.5 37 26.5 36C25 35.5 23 35.5 21.5 36C18.5 37 16 35.5 16 32Z" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-cafe-900 group-hover:text-white transition-colors">
+                Linha Pet
+              </h3>
+              <p class="text-sm text-cafe-600 group-hover:text-areia-200 mt-2 leading-relaxed transition-colors">
+                Antipulgas e carrapatos palatáveis, cuidados dermatológicos e saúde preventiva para cães de trabalho e companhia.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-areia-200 group-hover:border-cafe-700 flex items-center justify-between text-sm font-semibold text-bronze-600 group-hover:text-bronze-400">
+              <span>Ver Linha Pet</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CATÁLOGO INTERATIVO DE PRODUTOS AGROPECUÁRIOS                         -->
+    <!-- ===================================================================== -->
+    <section id="catalogo" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Cabeçalho do Catálogo -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.2em] text-bronze-600 mb-2">
+              Portfólio Técnico
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-cafe-900">
+              Catálogo de Produtos Agropecuários
+            </h2>
+            <p class="text-cafe-600 mt-2.5">
+              Monte sua lista de orçamento adicionando os itens desejados e envie diretamente para nossa equipe pelo WhatsApp.
+            </p>
+          </div>
+
+          <!-- Barra de Busca Instantânea -->
+          <div class="w-full lg:w-96">
+            <label for="campoBusca" class="sr-only">Buscar produtos por nome, categoria ou indicação</label>
+            <div class="relative">
+              <i data-lucide="search" class="w-5 h-5 text-cafe-600 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                type="search"
+                id="campoBusca"
+                placeholder="Buscar produto, indicação ou espécie..."
+                class="w-full pl-11 pr-4 py-3 rounded-xl bg-areia-50 border border-areia-300 text-cafe-900 placeholder-cafe-600/70 text-sm focus:outline-none focus:ring-2 focus:ring-bronze-500 focus:border-bronze-500 transition-all"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Filtros por Categoria -->
+        <div class="mt-8 flex flex-wrap gap-2" id="containerFiltrosCategoria" role="tablist" aria-label="Filtrar por categoria">
+          <!-- Botões gerados dinamicamente via JavaScript -->
+        </div>
+
+        <!-- Barra de Status dos Filtros e Filtro de Espécie Ativo -->
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 py-3 border-y border-areia-200 text-sm">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="contadorResultados" class="text-cafe-700 font-medium">Exibindo 12 produtos</span>
+            <div id="badgeEspecieAtiva" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-cafe-900 text-bronze-400 text-xs font-semibold">
+              <span>Espécie: <strong id="textoEspecieAtiva" class="text-white"></strong></span>
+              <button
+                type="button"
+                id="btnLimparEspecie"
+                class="ml-1 hover:text-white rounded-full p-0.5 focus:outline-none"
+                aria-label="Remover filtro de espécie"
+              >
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="btnLimparTodosFiltros"
+            class="hidden text-xs font-semibold text-bronze-600 hover:text-cafe-900 underline underline-offset-4"
+          >
+            Limpar todos os filtros
+          </button>
+        </div>
+
+        <!-- Grid Responsivo de Produtos -->
+        <div id="gridProdutos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+          <!-- Cards renderizados dinamicamente por renderizarCatalogo() -->
+        </div>
+
+        <!-- Estado Vazio (quando nenhum produto corresponde à busca) -->
+        <div id="estadoVazioCatalogo" class="hidden text-center py-16 px-6 bg-areia-50 rounded-2xl border border-areia-200 mt-8">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-areia-200 flex items-center justify-center text-cafe-700 mb-4">
+            <i data-lucide="search-x" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-cafe-900">Nenhum produto encontrado</h3>
+          <p class="text-sm text-cafe-600 mt-2 max-w-md mx-auto">
+            Não encontramos itens para os filtros selecionados. Limpe a busca ou consulte nossa equipe diretamente pelo WhatsApp — trabalhamos com linha completa sob encomenda.
+          </p>
+          <button
+            type="button"
+            id="btnResetarCatalogoVazio"
+            class="mt-5 inline-flex items-center gap-2 bg-cafe-900 hover:bg-cafe-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors"
+          >
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Ver todos os produtos</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO DIFERENCIAIS DA PROAPEC                                         -->
+    <!-- ===================================================================== -->
+    <section id="diferenciais" class="py-16 sm:py-24 bg-cafe-900 text-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.2em] text-bronze-400 mb-2">
+            Por que escolher a PROAPEC
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-white">
+            Diferenciais que protegem seu rebanho e seu investimento
+          </h2>
+          <p class="text-areia-200 mt-3 text-base">
+            Compromisso técnico desde o armazenamento na loja até a entrega na sua propriedade rural.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+          <!-- Pilar 1 -->
+          <article class="bg-cafe-950/70 border border-cafe-700/80 hover:border-bronze-500/60 rounded-2xl p-6 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-agro-600/25 border border-agro-500/40 flex items-center justify-center text-emerald-400 mb-5">
+              <i data-lucide="thermometer-snowflake" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">
+              Cadeia de Frio Rigorosa para Vacinas
+            </h3>
+            <p class="text-sm text-areia-200 mt-2.5 leading-relaxed">
+              Monitoramento contínuo de temperatura entre 2°C e 8°C e acondicionamento térmico adequado para garantir a eficácia da imunização.
+            </p>
+          </article>
+
+          <!-- Pilar 2 -->
+          <article class="bg-cafe-950/70 border border-cafe-700/80 hover:border-bronze-500/60 rounded-2xl p-6 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-bronze-500/15 border border-bronze-500/35 flex items-center justify-center text-bronze-400 mb-5">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">
+              Suporte Técnico Especializado
+            </h3>
+            <p class="text-sm text-areia-200 mt-2.5 leading-relaxed">
+              Atendimento consultivo que entende a realidade do campo, auxiliando na escolha da apresentação ideal e no planejamento sanitário.
+            </p>
+          </article>
+
+          <!-- Pilar 3 -->
+          <article class="bg-cafe-950/70 border border-cafe-700/80 hover:border-bronze-500/60 rounded-2xl p-6 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-bronze-500/15 border border-bronze-500/35 flex items-center justify-center text-bronze-400 mb-5">
+              <i data-lucide="boxes" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">
+              Estoque para Grandes e Pequenos Produtores
+            </h3>
+            <p class="text-sm text-areia-200 mt-2.5 leading-relaxed">
+              Condições comerciais sob medida tanto para pequenos criadores quanto para fazendas, cooperativas e haras no atacado.
+            </p>
+          </article>
+
+          <!-- Pilar 4 -->
+          <article class="bg-cafe-950/70 border border-cafe-700/80 hover:border-bronze-500/60 rounded-2xl p-6 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-bronze-500/15 border border-bronze-500/35 flex items-center justify-center text-bronze-400 mb-5">
+              <i data-lucide="map-pinned" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">
+              Logística Ágil no Cariri e Região
+            </h3>
+            <p class="text-sm text-areia-200 mt-2.5 leading-relaxed">
+              Retirada rápida em Juazeiro do Norte e entregas programadas para Crato, Barbalha, Missão Velha, Caririaçu e municípios vizinhos.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO SOBRE & CONTATO / SOLICITAR COTAÇÃO PERSONALIZADA               -->
+    <!-- ===================================================================== -->
+    <section id="contato" class="py-16 sm:py-24 bg-areia-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Coluna Institucional e Informações da Loja -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.2em] text-bronze-600 mb-2">
+                Sobre & Atendimento
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-cafe-900">
+                PROAPEC — Saúde Animal no coração do Cariri
+              </h2>
+              <p class="text-cafe-600 mt-3 leading-relaxed">
+                Nascemos com o propósito de levar segurança sanitária, nutrição de resultado e atendimento próximo para quem produz no campo. Trabalhamos com marcas consagradas, transparência comercial e agilidade na reposição da sua propriedade.
+              </p>
+            </div>
+
+            <!-- Card de Dados da Loja (preenchido dinamicamente por configuracaoLoja) -->
+            <div class="bg-white rounded-2xl border border-areia-200 shadow-suave p-6 space-y-5">
+              <h3 class="font-display font-bold text-base text-cafe-900 flex items-center gap-2">
+                <i data-lucide="store" class="w-5 h-5 text-bronze-600"></i>
+                <span>Informações da Loja</span>
+              </h3>
+
+              <div class="space-y-4 text-sm">
+                <div class="flex items-start gap-3">
+                  <i data-lucide="map-pin" class="w-5 h-5 text-bronze-600 shrink-0 mt-0.5"></i>
+                  <div>
+                    <p class="font-semibold text-cafe-900">Endereço</p>
+                    <p id="textoEnderecoLoja" class="text-cafe-600 mt-0.5"></p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <i data-lucide="clock" class="w-5 h-5 text-bronze-600 shrink-0 mt-0.5"></i>
+                  <div>
+                    <p class="font-semibold text-cafe-900">Horário de Funcionamento</p>
+                    <p id="textoHorarioLoja" class="text-cafe-600 mt-0.5"></p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <i data-lucide="phone" class="w-5 h-5 text-bronze-600 shrink-0 mt-0.5"></i>
+                  <div>
+                    <p class="font-semibold text-cafe-900">Telefone / WhatsApp Comercial</p>
+                    <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                      <span id="textoTelefoneLoja" class="text-cafe-700 font-medium"></span>
+                      <button
+                        type="button"
+                        id="btnCopiarTelefone"
+                        class="text-xs font-semibold text-bronze-600 hover:text-cafe-900 underline underline-offset-2"
+                      >
+                        Copiar número
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <i data-lucide="instagram" class="w-5 h-5 text-bronze-600 shrink-0 mt-0.5"></i>
+                  <div>
+                    <p class="font-semibold text-cafe-900">Instagram Oficial</p>
+                    <a
+                      id="linkInstagramLoja"
+                      href="#"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-bronze-600 hover:text-cafe-900 font-medium mt-0.5 inline-block"
+                    ></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-areia-200">
+                <a
+                  id="linkWhatsAppContato"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-2 bg-agro-600 hover:bg-agro-700 text-white font-semibold px-5 py-3 rounded-xl transition-colors"
+                >
+                  <i data-lucide="message-circle" class="w-5 h-5"></i>
+                  <span>Atendimento Direto via WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulário de Cotação Personalizada -->
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-2xl border border-areia-200 shadow-suave p-6 sm:p-8">
+              <div class="mb-6">
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-cafe-900">
+                  Solicitar Cotação Personalizada
+                </h3>
+                <p class="text-sm text-cafe-600 mt-1.5">
+                  Precisa de cotação para grandes volumes, protocolo sanitário completo ou item específico? Preencha abaixo.
+                </p>
+              </div>
+
+              <form id="formCotacao" novalidate class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <!-- Nome -->
+                  <div>
+                    <label for="cotacaoNome" class="block text-sm font-semibold text-cafe-900 mb-1.5">
+                      Nome completo <span class="text-red-600">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="cotacaoNome"
+                      name="nome"
+                      required
+                      placeholder="Ex: João Batista"
+                      class="w-full px-4 py-3 rounded-xl bg-areia-50 border border-areia-300 text-cafe-900 text-sm focus:outline-none focus:ring-2 focus:ring-bronze-500 focus:border-bronze-500"
+                    />
+                    <p id="erroCotacaoNome" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+                  </div>
+
+                  <!-- WhatsApp / Telefone -->
+                  <div>
+                    <label for="cotacaoTelefone" class="block text-sm font-semibold text-cafe-900 mb-1.5">
+                      WhatsApp / Telefone <span class="text-red-600">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      id="cotacaoTelefone"
+                      name="telefone"
+                      required
+                      placeholder="(88) 99999-0000"
+                      class="w-full px-4 py-3 rounded-xl bg-areia-50 border border-areia-300 text-cafe-900 text-sm focus:outline-none focus:ring-2 focus:ring-bronze-500 focus:border-bronze-500"
+                    />
+                    <p id="erroCotacaoTelefone" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <!-- Propriedade / Cidade -->
+                  <div>
+                    <label for="cotacaoLocal" class="block text-sm font-semibold text-cafe-900 mb-1.5">
+                      Fazenda / Cidade <span class="text-red-600">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="cotacaoLocal"
+                      name="local"
+                      required
+                      placeholder="Ex: Fazenda Boa Vista - Crato/CE"
+                      class="w-full px-4 py-3 rounded-xl bg-areia-50 border border-areia-300 text-cafe-900 text-sm focus:outline-none focus:ring-2 focus:ring-bronze-500 focus:border-bronze-500"
+                    />
+                    <p id="erroCotacaoLocal" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+                  </div>
+
+                  <!-- Perfil / Interesse -->
+                  <div>
+                    <label for="cotacaoInteresse" class="block text-sm font-semibold text-cafe-900 mb-1.5">
+                      Linha de interesse
+                    </label>
+                    <select
+                      id="cotacaoInteresse"
+                      name="interesse"
+                      class="w-full px-4 py-3 rounded-xl bg-areia-50 border border-areia-300 text-cafe-900 text-sm focus:outline-none focus:ring-2 focus:ring-bronze-500 focus:border-bronze-500"
+                    >
+                      <option value="Pecuária de Corte / Leite">Pecuária de Corte / Leite</option>
+                      <option value="Equinos / Haras">Equinos / Haras</option>
+                      <option value="Ovinos e Caprinos">Ovinos e Caprinos</option>
+                      <option value="Vacinas / Campanha Sanitária">Vacinas / Campanha Sanitária</option>
+                      <option value="Nutrição e Suplementação em Volume">Nutrição e Suplementação em Volume</option>
+                      <option value="Linha Pet / Outros">Linha Pet / Outros</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Mensagem -->
+                <div>
+                  <label for="cotacaoMensagem" class="block text-sm font-semibold text-cafe-900 mb-1.5">
+                    Produtos ou necessidade desejada <span class="text-red-600">*</span>
+                  </label>
+                  <textarea
+                    id="cotacaoMensagem"
+                    name="mensagem"
+                    rows="4"
+                    required
+                    placeholder="Descreva os produtos, quantidades estimadas ou o tamanho do rebanho para agilizar sua cotação..."
+                    class="w-full px-4 py-3 rounded-xl bg-areia-50 border border-areia-300 text-cafe-900 text-sm focus:outline-none focus:ring-2 focus:ring-bronze-500 focus:border-bronze-500 resize-y"
+                  ></textarea>
+                  <p id="erroCotacaoMensagem" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                  <p class="text-xs text-cafe-600">
+                    Retornamos rapidamente em horário comercial com condições para atacado e varejo.
+                  </p>
+                  <button
+                    type="submit"
+                    class="inline-flex items-center justify-center gap-2 bg-cafe-900 hover:bg-cafe-800 text-bronze-400 font-display font-bold px-6 py-3.5 rounded-xl border border-bronze-500/40 shadow-sm transition-all shrink-0"
+                  >
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Enviar Solicitação</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Feedback de Envio Bem-sucedido -->
+              <div
+                id="feedbackCotacaoSucesso"
+                class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950"
+                role="status"
+                aria-live="polite"
+              >
+                <div class="flex items-start gap-3">
+                  <div class="p-2 rounded-xl bg-agro-600 text-white shrink-0">
+                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="font-display font-bold text-base">Solicitação registrada com sucesso!</h4>
+                    <p class="text-sm text-emerald-900 mt-1">
+                      Recebemos os dados da sua cotação. Se desejar atendimento imediato, encaminhe este resumo diretamente para o WhatsApp da PROAPEC:
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2.5">
+                      <a
+                        id="btnEncaminharCotacaoWhats"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 bg-agro-600 hover:bg-agro-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"
+                      >
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Enviar agora no WhatsApp</span>
+                      </a>
+                      <button
+                        type="button"
+                        id="btnNovaCotacao"
+                        class="inline-flex items-center gap-2 bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"
+                      >
+                        Fazer nova solicitação
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- RODAPÉ COMPLETO                                                       -->
+  <!-- ===================================================================== -->
+  <footer class="bg-cafe-950 text-areia-200 border-t border-bronze-500/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <!-- Marca e Resumo -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <svg viewBox="0 0 110 124" class="w-11 h-12 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M27 21L28.5 25L32.8 25.2L29.4 27.8L30.6 31.8L27 29.4L23.4 31.8L24.6 27.8L21.2 25.2L25.5 25L27 21Z" fill="#C49A5C" />
+              <path d="M40.5 14L42 18L46.3 18.2L42.9 20.8L44.1 24.8L40.5 22.4L36.9 24.8L38.1 20.8L34.7 18.2L39 18L40.5 14Z" fill="#C49A5C" />
+              <path d="M55 11L56.7 15.2L61.2 15.4L57.7 18.2L59 22.5L55 20L51 22.5L52.3 18.2L48.8 15.4L53.3 15.2L55 11Z" fill="#C49A5C" />
+              <path d="M69.5 14L71 18L75.3 18.2L71.9 20.8L73.1 24.8L69.5 22.4L65.9 24.8L67.1 20.8L63.7 18.2L68 18L69.5 14Z" fill="#C49A5C" />
+              <path d="M83 21L84.5 25L88.8 25.2L85.4 27.8L86.6 31.8L83 29.4L79.4 31.8L80.6 27.8L77.2 25.2L81.5 25L83 21Z" fill="#C49A5C" />
+              <path d="M36 33.5L55 28L77 35.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M20 44C19.5 72 30 98 55 117C80 98 90.5 72 90 48" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M22 30C21 41 28 48 39 48C42 42 48 38 56 38C65 38 72 43 79 44C85 45 88 41 85 33C92 38 94 49 87 55C81 60 72 57 65 53C60 50 56 49 52 52C47 56 42 66 37 74C34 78 30 79 27 77C25 75 26 70 30 66L38 55C32 54 24 49 21 40C19.8 36 20.5 32 22 30Z" fill="#C49A5C" />
+              <path d="M30 75C29 81 33 85 40 84C48 82.5 55 81 62 76C65 74 67 71 69 68C67 74 63 79 56 82.5C48 86.5 38 89 31 86C26.5 84 25.5 79 28 74.5" fill="#C49A5C" />
+              <path d="M71 62C78 70 79 84 72 95C74 83 72 72 67 65" fill="#C49A5C" />
+              <path d="M62 77C66 85 65 96 58 105C61 95 61 86 58 79" fill="#C49A5C" />
+              <path d="M47 88C53 91 56 98 54 107C51 100 49 95 45 92" fill="#C49A5C" />
+            </svg>
+            <div>
+              <p class="font-display font-bold text-2xl leading-none">
+                <span class="text-bronze-500">PRO</span><span class="text-white">APEC</span>
+              </p>
+              <p class="font-display text-[10px] font-semibold tracking-[0.28em] text-areia-200 uppercase mt-1">
+                SAÚDE ANIMAL
+              </p>
+            </div>
+          </div>
+          <p class="text-sm text-areia-300 leading-relaxed">
+            Revenda especializada em saúde animal, vacinas, suplementação nutricional e equipamentos de manejo para produtores do Cariri e região.
+          </p>
+        </div>
+
+        <!-- Links Rápidos -->
+        <div class="lg:col-span-3">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-bronze-400 mb-4">
+            Navegação
+          </h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#inicio" class="hover:text-bronze-400 transition-colors">Início</a></li>
+            <li><a href="#atuacao" class="hover:text-bronze-400 transition-colors">Linhas de Atuação</a></li>
+            <li><a href="#catalogo" class="hover:text-bronze-400 transition-colors">Catálogo de Produtos</a></li>
+            <li><a href="#diferenciais" class="hover:text-bronze-400 transition-colors">Diferenciais</a></li>
+            <li><a href="#contato" class="hover:text-bronze-400 transition-colors">Contato & Cotação</a></li>
+          </ul>
+        </div>
+
+        <!-- Aviso Legal Veterinário -->
+        <div class="lg:col-span-5">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-bronze-400 mb-4">
+            Aviso Legal & Uso Responsável
+          </h4>
+          <div class="p-4 rounded-xl bg-cafe-900 border border-cafe-700/80 text-xs text-areia-300 leading-relaxed space-y-2">
+            <p>
+              <strong class="text-white">Prescrição Veterinária:</strong> Medicamentos veterinários, antibióticos, antiparasitários e vacinas devem ser utilizados sob orientação e prescrição de um médico-veterinário habilitado.
+            </p>
+            <p>
+              Respeite rigorosamente as dosagens, vias de aplicação, condições de conservação e períodos de carência (abate e leite) indicados na bula de cada fabricante. Preços exibidos são de referência e podem variar conforme lote e volume.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-cafe-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-areia-300">
+        <p>© <span id="anoAtual">2026</span> PROAPEC — Saúde Animal. Todos os direitos reservados.</p>
+        <p>Juazeiro do Norte - CE • Região do Cariri</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE DETALHES TÉCNICOS DO PRODUTO                                 -->
+  <!-- ===================================================================== -->
+  <div
+    id="modalProduto"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-cafe-950/75 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalProdutoTitulo"
+  >
+    <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-areia-200 overflow-hidden my-auto">
+      <!-- Topo do Modal -->
+      <div class="bg-cafe-900 text-white px-6 py-5 flex items-start justify-between gap-4">
+        <div class="space-y-1.5">
+          <div id="modalProdutoSelos" class="flex flex-wrap items-center gap-2"></div>
+          <h3 id="modalProdutoTitulo" class="font-display font-bold text-xl sm:text-2xl text-white"></h3>
+          <p id="modalProdutoApresentacao" class="text-sm text-bronze-300 font-medium"></p>
+        </div>
+        <button
+          type="button"
+          id="btnFecharModalProduto"
+          class="p-2 rounded-xl bg-cafe-800 hover:bg-cafe-700 text-areia-200 hover:text-white transition-colors shrink-0"
+          aria-label="Fechar detalhes do produto"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Corpo Técnico do Modal -->
+      <div class="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center bg-areia-50 rounded-2xl p-4 border border-areia-200">
+          <div id="modalProdutoIlustracao" class="flex items-center justify-center p-3"></div>
+          <div class="sm:col-span-2 space-y-2">
+            <div>
+              <p class="text-xs uppercase tracking-wider font-semibold text-cafe-600">Valor de Referência</p>
+              <p id="modalProdutoPreco" class="font-display font-bold text-2xl text-cafe-900 mt-0.5"></p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider font-semibold text-cafe-600">Espécies Indicadas</p>
+              <div id="modalProdutoEspecies" class="flex flex-wrap gap-1.5 mt-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-bronze-600 mb-1.5">
+            Descrição Técnica & Indicação
+          </h4>
+          <p id="modalProdutoDescricao" class="text-sm text-cafe-700 leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-areia-50 border border-areia-200 p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-cafe-600">Conservação / Armazenamento</p>
+            <p id="modalProdutoConservacao" class="text-sm text-cafe-900 font-medium mt-1"></p>
+          </div>
+          <div class="rounded-xl bg-areia-50 border border-areia-200 p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-cafe-600">Modalidade Comercial</p>
+            <p class="text-sm text-cafe-900 font-medium mt-1">Disponível para Atacado e Varejo</p>
+          </div>
+        </div>
+
+        <!-- Aviso Veterinário (exibido para medicamentos e vacinas) -->
+        <div id="modalAvisoVeterinario" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-4 flex items-start gap-3">
+          <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-700 shrink-0 mt-0.5"></i>
+          <p class="text-xs text-amber-950 leading-relaxed">
+            <strong>Orientação Veterinária Obrigatória:</strong> Este produto veterinário deve ser administrado sob supervisão de médico-veterinário. Consulte a bula para verificar dosagem correta e período de carência.
+          </p>
+        </div>
+      </div>
+
+      <!-- Rodapé do Modal -->
+      <div class="px-6 py-4 bg-areia-50 border-t border-areia-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <button
+          type="button"
+          id="btnFecharModalSecundario"
+          class="px-5 py-3 rounded-xl border border-areia-300 bg-white hover:bg-areia-100 text-cafe-800 font-semibold text-sm transition-colors"
+        >
+          Voltar ao Catálogo
+        </button>
+        <button
+          type="button"
+          id="btnAdicionarModalOrcamento"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-bronze-500 hover:bg-bronze-400 text-cafe-950 font-display font-bold text-sm shadow-bronze transition-all"
+        >
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>Adicionar à Lista de Orçamento</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DRAWER LATERAL: LISTA DE ORÇAMENTO (FLUXO WHATSAPP)                   -->
+  <!-- ===================================================================== -->
+  <div
+    id="drawerOrcamentoBackdrop"
+    class="hidden fixed inset-0 z-50 bg-cafe-950/70 backdrop-blur-sm flex justify-end"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloDrawerOrcamento"
+  >
+    <aside
+      id="drawerOrcamentoPainel"
+      class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col border-l border-areia-200"
+    >
+      <!-- Cabeçalho do Drawer -->
+      <div class="bg-cafe-900 text-white px-5 py-4 flex items-center justify-between border-b border-cafe-700">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-xl bg-bronze-500/20 text-bronze-400">
+            <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="tituloDrawerOrcamento" class="font-display font-bold text-base">Lista de Orçamento</h3>
+            <p class="text-xs text-areia-300">PROAPEC — Atendimento WhatsApp</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="btnFecharDrawer"
+          class="p-2 rounded-xl bg-cafe-800 hover:bg-cafe-700 text-areia-200 hover:text-white transition-colors"
+          aria-label="Fechar lista de orçamento"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Conteúdo Rolável do Drawer -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- Lista de Itens -->
+        <div id="listaItensOrcamento" class="space-y-3">
+          <!-- Renderizado dinamicamente -->
+        </div>
+
+        <!-- Estado Vazio do Drawer -->
+        <div id="orcamentoVazio" class="hidden text-center py-10 px-4">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-areia-100 flex items-center justify-center text-cafe-600 mb-3">
+            <i data-lucide="shopping-basket" class="w-7 h-7"></i>
+          </div>
+          <p class="font-display font-bold text-cafe-900">Sua lista está vazia</p>
+          <p class="text-sm text-cafe-600 mt-1">
+            Navegue pelo catálogo e clique em <strong>"+ Orçamento"</strong> para montar seu pedido.
+          </p>
+          <button
+            type="button"
+            id="btnIrCatalogoDrawer"
+            class="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cafe-900 text-bronze-400 text-sm font-semibold hover:bg-cafe-800 transition-colors"
+          >
+            <span>Explorar Catálogo</span>
+          </button>
+        </div>
+
+        <!-- Dados Opcionais do Cliente (exibido quando há itens) -->
+        <div id="blocoDadosClienteDrawer" class="hidden pt-4 border-t border-areia-200 space-y-3">
+          <p class="text-xs font-display font-bold uppercase tracking-wider text-bronze-600">
+            Dados para agilizar seu orçamento (opcional)
+          </p>
+          <div>
+            <label for="orcamentoClienteNome" class="block text-xs font-semibold text-cafe-700 mb-1">Seu nome</label>
+            <input
+              type="text"
+              id="orcamentoClienteNome"
+              placeholder="Ex: Maria Fernandes"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-areia-50 border border-areia-300 text-sm text-cafe-900 focus:outline-none focus:ring-2 focus:ring-bronze-500"
+            />
+          </div>
+          <div>
+            <label for="orcamentoClienteLocal" class="block text-xs font-semibold text-cafe-700 mb-1">Propriedade / Cidade</label>
+            <input
+              type="text"
+              id="orcamentoClienteLocal"
+              placeholder="Ex: Sítio São José - Juazeiro do Norte/CE"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-areia-50 border border-areia-300 text-sm text-cafe-900 focus:outline-none focus:ring-2 focus:ring-bronze-500"
+            />
+          </div>
+          <div>
+            <label for="orcamentoTipoEntrega" class="block text-xs font-semibold text-cafe-700 mb-1">Tipo de entrega</label>
+            <select
+              id="orcamentoTipoEntrega"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-areia-50 border border-areia-300 text-sm text-cafe-900 focus:outline-none focus:ring-2 focus:ring-bronze-500"
+            >
+              <option value="Retirada na Loja (Juazeiro do Norte)">Retirada na Loja (Juazeiro do Norte)</option>
+              <option value="Entrega na Fazenda / Região do Cariri">Entrega na Fazenda / Região do Cariri</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rodapé Fixo do Drawer (Resumo e Ações WhatsApp / Copiar) -->
+      <div id="rodapeDrawerOrcamento" class="hidden p-5 bg-areia-50 border-t border-areia-200 space-y-3">
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-cafe-700 font-medium">Subtotal estimado:</span>
+            <span id="subtotalOrcamento" class="font-display font-bold text-lg text-cafe-900">R$ 0,00</span>
+          </div>
+          <p id="notaItensSobConsulta" class="hidden text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 font-medium"></p>
+        </div>
+
+        <button
+          type="button"
+          id="btnEnviarWhatsAppDrawer"
+          class="w-full inline-flex items-center justify-center gap-2 bg-agro-600 hover:bg-agro-700 text-white font-display font-bold px-4 py-3.5 rounded-xl shadow-sm transition-colors"
+        >
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span>Enviar Orçamento no WhatsApp</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            id="btnCopiarResumoDrawer"
+            class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-areia-100 text-cafe-800 border border-areia-300 font-semibold px-3 py-2.5 rounded-xl text-xs transition-colors"
+          >
+            <i data-lucide="copy" class="w-4 h-4 text-bronze-600"></i>
+            <span id="textoBtnCopiarResumo">Copiar Resumo</span>
+          </button>
+
+          <button
+            type="button"
+            id="btnLimparOrcamento"
+            class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-red-50 text-cafe-700 hover:text-red-700 border border-areia-300 hover:border-red-200 font-semibold px-3 py-2.5 rounded-xl text-xs transition-colors"
+          >
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span id="textoBtnLimpar">Limpar Lista</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFICAÇÃO TOAST (FEEDBACK VISUAL NÃO-INTRUSIVO)                     -->
+  <!-- ===================================================================== -->
+  <div
+    id="containerToast"
+    class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"
+    aria-live="polite"
+  ></div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPT PRINCIPAL DA APLICAÇÃO PROAPEC                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. CONFIGURAÇÕES EDITÁVEIS DA LOJA PROAPEC
+     * -------------------------------------------------------------------------
+     * Proprietário: altere aqui telefone/WhatsApp, endereço, horário e redes
+     * sociais. Todas as ligações e mensagens do site serão atualizadas
+     * automaticamente.
+     * =========================================================================
+     */
+    const configuracaoLoja = {
+      nomeMarca: 'PROAPEC — Saúde Animal',
+      // Informe o WhatsApp com código do país (55) + DDD + número (apenas dígitos)
+      whatsappNumero: '5588999990000',
+      telefoneFormatado: '(88) 99999-0000',
+      endereco: 'Av. Padre Cícero, s/n — Juazeiro do Norte - CE (Editar endereço completo)',
+      horarioFuncionamento: 'Segunda a Sexta: 07h30 às 17h30 | Sábado: 07h30 às 12h00',
+      instagramUsuario: '@proapecsaudeanimal',
+      instagramUrl: 'https://instagram.com/proapecsaudeanimal',
+      chaveStorage: 'proapec_orcamento_v1',
+    };
+
+    /**
+     * =========================================================================
+     * 2. CATÁLOGO DE PRODUTOS AGROPECUÁRIOS (FÁCIL MANUTENÇÃO)
+     * -------------------------------------------------------------------------
+     * Para adicionar ou editar produtos:
+     * - preco: número (ex: 118.90) ou null para exibir "Sob consulta (Atacado/Varejo)"
+     * - cadeiaFrio: true exibe automaticamente o selo de refrigeração 2°C a 8°C
+     * - exigeOrientacaoVeterinaria: true exibe aviso legal no modal técnico
+     * =========================================================================
+     */
+    const categoriasCatalogo = [
+      'Todos',
+      'Medicamentos Veterinários',
+      'Nutrição & Suplementação',
+      'Vacinas & Imunização',
+      'Manejo & Equipamentos',
+      'Linha Pet',
+    ];
+
+    const catalogoProdutos = [
+      {
+        id: 'pro-01',
+        nome: 'Ivermectina 3,15% Longa Ação',
+        categoria: 'Medicamentos Veterinários',
+        apresentacao: 'Frasco 500 ml',
+        especies: ['Bovinos'],
+        preco: 118.9,
+        cadeiaFrio: false,
+        exigeOrientacaoVeterinaria: true,
+        conservacao: 'Local seco e fresco (15°C a 30°C), ao abrigo da luz solar.',
+        descricao:
+          'Endectocida injetável de alta concentração e ação prolongada para controle eficaz de vermes gastrintestinais, carrapatos, bernes e bicheiras em bovinos de corte e recria.',
+      },
+      {
+        id: 'pro-02',
+        nome: 'Vacina Polivalente Clostridioses (10 Cepas)',
+        categoria: 'Vacinas & Imunização',
+        apresentacao: 'Frasco 100 ml (50 doses)',
+        especies: ['Bovinos', 'Ovinos e Caprinos'],
+        preco: null,
+        cadeiaFrio: true,
+        exigeOrientacaoVeterinaria: true,
+        conservacao: 'Manter sob refrigeração rigorosa entre 2°C e 8°C. Não congelar.',
+        descricao:
+          'Imunização abrangente contra carbúnculo sintomático, gangrena gasosa, enterotoxemias, morte súbita e botulismo. Essencial no calendário sanitário anual do rebanho.',
+      },
+      {
+        id: 'pro-03',
+        nome: 'Suplemento Mineral Proteico Águas/Seca',
+        categoria: 'Nutrição & Suplementação',
+        apresentacao: 'Saco 25 kg',
+        especies: ['Bovinos'],
+        preco: 142.0,
+        cadeiaFrio: false,
+        exigeOrientacaoVeterinaria: false,
+        conservacao: 'Armazenar sobre estrados em local seco, ventilado e livre de umidade.',
+        descricao:
+          'Formulação balanceada de macro e microminerais associados a fonte proteica de alta disponibilidade para otimizar o ganho de peso a pasto e melhorar a conversão alimentar.',
+      },
+      {
+        id: 'pro-04',
+        nome: 'Antibiótico Amplo Espectro Oxitetraciclina LA',
+        categoria: 'Medicamentos Veterinários',
+        apresentacao: 'Frasco 100 ml',
+        especies: ['Bovinos', 'Equinos', 'Ovinos e Caprinos'],
+        preco: 58.5,
+        cadeiaFrio: false,
+        exigeOrientacaoVeterinaria: true,
+        conservacao: 'Temperatura ambiente controlada (15°C a 30°C), protegido da luz.',
+        descricao:
+          'Solução injetável de longa ação indicada no tratamento de infecções respiratórias, anaplasmose, pododermatites e quadros infecciosos bacterianos sensíveis à oxitetraciclina.',
+      },
+      {
+        id: 'pro-05',
+        nome: 'Polivitamínico e Aminoácidos para Equinos',
+        categoria: 'Nutrição & Suplementação',
+        apresentacao: 'Frasco 1 Litro com dosador',
+        especies: ['Equinos'],
+        preco: 164.9,
+        cadeiaFrio: false,
+        exigeOrientacaoVeterinaria: false,
+        conservacao: 'Manter embalagem bem fechada em local fresco e arejado.',
+        descricao:
+          'Suplemento líquido de alta biodisponibilidade rico em vitaminas do complexo B, ferro quelatado e aminoácidos essenciais para resistência física, pelagem brilhante e recuperação pós-prova.',
+      },
+      {
+        id: 'pro-06',
+        nome: 'Carrapaticida e Mosquicida Pour-On',
+        categoria: 'Medicamentos Veterinários',
+        apresentacao: 'Galão 1 Litro com câmara dosadora',
+        especies: ['Bovinos'],
+        preco: 94.0,
+        cadeiaFrio: false,
+        exigeOrientacaoVeterinaria: true,
+        conservacao: 'Local seco e fresco, longe de alimentos e alcance de crianças.',
+        descricao:
+          'Ectoparasiticida de aplicação dorsal prática (pour-on) com rápido efeito de choque e proteção contra carrapato bovino e mosca-dos-chifres, reduzindo o estresse no manejo.',
+      },
+      {
+        id: 'pro-07',
+        nome: 'Vacina Antirrábica Inativada Herbívoros',
+        categoria: 'Vacinas & Imunização',
+        apresentacao: 'Frasco 50 ml (25 doses)',
+        especies: ['Bovinos', 'Equinos', 'Ovinos e Caprinos'],
+        preco: null,
+        cadeiaFrio: true,
+        exigeOrientacaoVeterinaria: true,
+        conservacao: 'Refrigeração constante de 2°C a 8°C (Cadeia de Frio PROAPEC).',
+        descricao:
+          'Vacina inativada e segura para profilaxia da raiva em herbívoros domésticos, recomendada para áreas de risco e manutenção do status sanitário da propriedade.',
+      },
+      {
+        id: 'pro-08',
+        nome: 'Núcleo Mineral Alta Produção Leiteira',
+        categoria: 'Nutrição & Suplementação',
+        apresentacao: 'Saco 20 kg',
+        especies: ['Bovinos'],
+        preco: null,
+        cadeiaFrio: false,
+        exigeOrientacaoVeterinaria: false,
+        conservacao: 'Conservar em local coberto, seco e arejado sobre paletes.',
+        descricao:
+          'Núcleo mineral e vitamínico com aditivos tamponantes e biotina, desenvolvido para vacas em lactação visando maior pico produtivo, saúde de cascos e eficiência reprodutiva.',
+      },
+      {
+        id: 'pro-09',
+        nome: 'Aplicador Automático Dosador Pistola 50 ml',
+        categoria: 'Manejo & Equipamentos',
+        apresentacao: 'Unidade com kit de borrachas de vedação',
+        especies: ['Bovinos', 'Equinos', 'Ovinos e Caprinos'],
+        preco: 189.0,
+        cadeiaFrio: false,
+        exigeOrientacaoVeterinaria: false,
+        conservacao: 'Higienizar após cada manejo e lubrificar o êmbolo periodicamente.',
+        descricao:
+          'Seringa pistola veterinária de alta resistência com seletor preciso de doses (1 ml a 5 ml), empunhadura ergonômica e cilindro de fácil esterilização para vacinações em escala.',
+      },
+      {
+        id: 'pro-10',
+        nome: 'Vermífugo Oral Ovinos e Caprinos',
+        categoria: 'Medicamentos Veterinários',
+        apresentacao: 'Frasco 1 Litro',
+        especies: ['Ovinos e Caprinos'],
+        preco: 67.5,
+        cadeiaFrio: false,
+        exigeOrientacaoVeterinaria: true,
+        conservacao: 'Agitar antes de usar. Manter entre 15°C e 30°C.',
+        descricao:
+          'Suspensão oral anti-helmíntica de amplo espectro formulada especificamente para o controle estratégico das principais verminoses em rebanhos de ovinos e caprinos.',
+      },
+      {
+        id: 'pro-11',
+        nome: 'Cicatrizante Spray Mata-Bicheira Prata',
+        categoria: 'Medicamentos Veterinários',
+        apresentacao: 'Tubo Aerossol 500 ml',
+        especies: ['Bovinos', 'Equinos', 'Ovinos e Caprinos'],
+        preco: 28.9,
+        cadeiaFrio: false,
+        exigeOrientacaoVeterinaria: true,
+        conservacao: 'Manter em local fresco, protegido de fontes de calor e fogo.',
+        descricao:
+          'Larvicida, repelente e cicatrizante de alta aderência com alumínio micronizado. Ideal para cura de umbigo de recém-nascidos, feridas acidentais e pós-procedimentos de manejo.',
+      },
+      {
+        id: 'pro-12',
+        nome: 'Antipulgas e Carrapatos Linha Pet Mastigável',
+        categoria: 'Linha Pet',
+        apresentacao: 'Caixa com 1 comprimido palatável',
+        especies: ['Linha Pet'],
+        preco: 114.0,
+        cadeiaFrio: false,
+        exigeOrientacaoVeterinaria: true,
+        conservacao: 'Armazenar na embalagem original em temperatura ambiente.',
+        descricao:
+          'Proteção sistêmica rápida e duradoura contra pulgas e carrapatos em cães. Tablete mastigável de alta aceitação — consulte opções por faixa de peso do animal.',
+      },
+    ];
+
+    /**
+     * =========================================================================
+     * 3. ESTADO GLOBAL DA APLICAÇÃO
+     * =========================================================================
+     */
+    const estadoAplicacao = {
+      categoriaAtiva: 'Todos',
+      especieAtiva: null,
+      termoBusca: '',
+      itensOrcamento: [],
+      produtoModalAtual: null,
+      aguardandoConfirmacaoLimpar: false,
+    };
+
+    /**
+     * =========================================================================
+     * 4. FUNÇÕES UTILITÁRIAS (FORMATAÇÃO, CLIPBOARD, TOAST, SVGs)
+     * =========================================================================
+     */
+
+    /** Formata valores numéricos para Real Brasileiro (BRL) */
+    function formatarMoeda(valor) {
+      return new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL',
+      }).format(valor);
+    }
+
+    /** Exibe notificação toast amigável sem nunca usar alert() */
+    function exibirToast(mensagem, tipo = 'sucesso') {
+      const container = document.getElementById('containerToast');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      const estilosTipo =
+        tipo === 'erro'
+          ? 'bg-red-900 border-red-700 text-white'
+          : 'bg-cafe-900 border-bronze-500/60 text-white';
+      const iconeNome = tipo === 'erro' ? 'alert-circle' : 'check-circle-2';
+      const corIcone = tipo === 'erro' ? 'text-red-300' : 'text-bronze-400';
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-sm font-medium transition-all duration-300 ${estilosTipo}`;
+      toast.innerHTML = `
+        <i data-lucide="${iconeNome}" class="w-4 h-4 shrink-0 ${corIcone}"></i>
+        <span>${mensagem}</span>
+      `;
+
+      container.appendChild(toast);
+      if (window.lucide) window.lucide.createIcons();
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /** Copia texto para área de transferência usando document.execCommand com fallback seguro */
+    function copiarTextoAreaTransferencia(texto) {
+      try {
+        const areaTemporaria = document.createElement('textarea');
+        areaTemporaria.value = texto;
+        areaTemporaria.setAttribute('readonly', '');
+        areaTemporaria.style.position = 'fixed';
+        areaTemporaria.style.left = '-9999px';
+        document.body.appendChild(areaTemporaria);
+        areaTemporaria.select();
+        areaTemporaria.setSelectionRange(0, texto.length);
+
+        const copiado = document.execCommand('copy');
+        document.body.removeChild(areaTemporaria);
+
+        if (!copiado) {
+          throw new Error('Falha ao executar cópia.');
+        }
+        return true;
+      } catch (erro) {
+        console.error('Erro ao copiar texto:', erro);
+        return false;
+      }
+    }
+
+    /** Gera ilustração SVG elegante conforme a categoria do produto */
+    function obterIlustracaoCategoria(categoria, tamanhoClasse = 'w-14 h-14') {
+      const mapasSvg = {
+        'Medicamentos Veterinários': `
+          <svg viewBox="0 0 64 64" class="${tamanhoClasse} text-bronze-600" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="22" y="10" width="20" height="8" rx="2.5" fill="currentColor" fill-opacity="0.14"/>
+            <path d="M25 18V23L18 28V51C18 53.2 19.8 55 22 55H42C44.2 55 46 53.2 46 51V28L39 23V18"/>
+            <rect x="23" y="32" width="18" height="15" rx="2" fill="currentColor" fill-opacity="0.1"/>
+            <path d="M32 36V43M28.5 39.5H35.5"/>
+          </svg>`,
+        'Vacinas & Imunização': `
+          <svg viewBox="0 0 64 64" class="${tamanhoClasse} text-agro-600" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M41 11L53 23M47 17L41 23"/>
+            <path d="M21 43L41 23L47 29L27 49L21 43Z" fill="currentColor" fill-opacity="0.14"/>
+            <path d="M21 43L13 51M28 36L32 40M33 31L37 35"/>
+            <path d="M16 14V24M11 19H21M12.5 15.5L19.5 22.5M19.5 15.5L12.5 22.5" stroke-width="1.8"/>
+          </svg>`,
+        'Nutrição & Suplementação': `
+          <svg viewBox="0 0 64 64" class="${tamanhoClasse} text-bronze-600" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 12H42L39 19H25L22 12Z" fill="currentColor" fill-opacity="0.16"/>
+            <path d="M20 22C17 27 15 36 16 49C16.3 52 18.8 54 22 54H42C45.2 54 47.7 52 48 49C49 36 47 27 44 22H20Z" fill="currentColor" fill-opacity="0.08"/>
+            <path d="M32 30V45M32 36C28 36 25 33 25 30M32 40C36 40 39 37 39 34"/>
+          </svg>`,
+        'Manejo & Equipamentos': `
+          <svg viewBox="0 0 64 64" class="${tamanhoClasse} text-cafe-800" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="14" y="22" width="30" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>
+            <path d="M44 28H54M14 28H8M24 34L20 50H27L31 34"/>
+            <path d="M35 34L38 44H31"/>
+            <path d="M22 25V29M28 25V29M34 25V29"/>
+          </svg>`,
+        'Linha Pet': `
+          <svg viewBox="0 0 64 64" class="${tamanhoClasse} text-bronze-600" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="20" cy="24" r="4" fill="currentColor" fill-opacity="0.16"/>
+            <circle cx="32" cy="18" r="4" fill="currentColor" fill-opacity="0.16"/>
+            <circle cx="44" cy="24" r="4" fill="currentColor" fill-opacity="0.16"/>
+            <circle cx="48" cy="34" r="3.5" fill="currentColor" fill-opacity="0.16"/>
+            <path d="M21 43C21 36 26 31 32 31C38 31 43 36 43 43C43 47.5 39.5 49.5 35.5 48.2C33.5 47.5 30.5 47.5 28.5 48.2C24.5 49.5 21 47.5 21 43Z" fill="currentColor" fill-opacity="0.12"/>
+          </svg>`,
+      };
+
+      return mapasSvg[categoria] || mapasSvg['Medicamentos Veterinários'];
+    }
+
+    /**
+     * =========================================================================
+     * 5. PERSISTÊNCIA LOCAL DO ORÇAMENTO (COM TRATAMENTO DE ERROS)
+     * =========================================================================
+     */
+    function carregarOrcamentoSalvo() {
+      try {
+        const salvo = localStorage.getItem(configuracaoLoja.chaveStorage);
+        if (!salvo) return;
+        const dados = JSON.parse(salvo);
+        if (Array.isArray(dados)) {
+          // Garante que apenas produtos existentes no catálogo sejam restaurados
+          estadoAplicacao.itensOrcamento = dados.filter(
+            (item) =>
+              item &&
+              typeof item.quantidade === 'number' &&
+              item.quantidade > 0 &&
+              catalogoProdutos.some((p) => p.id === item.id)
+          );
+        }
+      } catch (erro) {
+        console.warn('Não foi possível ler o orçamento salvo:', erro);
+        estadoAplicacao.itensOrcamento = [];
+      }
+    }
+
+    function salvarOrcamentoLocal() {
+      try {
+        localStorage.setItem(
+          configuracaoLoja.chaveStorage,
+          JSON.stringify(estadoAplicacao.itensOrcamento)
+        );
+      } catch (erro) {
+        console.warn('Não foi possível salvar o orçamento no navegador:', erro);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 6. RENDERIZAÇÃO DE FILTROS E CATÁLOGO DE PRODUTOS
+     * =========================================================================
+     */
+    function renderizarFiltrosCategoria() {
+      const container = document.getElementById('containerFiltrosCategoria');
+      if (!container) return;
+
+      container.innerHTML = categoriasCatalogo
+        .map((categoria) => {
+          const ativo = estadoAplicacao.categoriaAtiva === categoria;
+          const classesBotao = ativo
+            ? 'bg-cafe-900 text-bronze-400 border-cafe-900 shadow-sm'
+            : 'bg-areia-50 hover:bg-areia-100 text-cafe-700 border-areia-200 hover:border-bronze-500/50';
+
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${ativo}"
+              data-categoria="${categoria}"
+              class="btn-filtro-categoria px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all ${classesBotao}"
+            >
+              ${categoria}
+            </button>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('.btn-filtro-categoria').forEach((botao) => {
+        botao.addEventListener('click', () => {
+          estadoAplicacao.categoriaAtiva = botao.dataset.categoria;
+          renderizarFiltrosCategoria();
+          renderizarCatalogo();
+        });
+      });
+    }
+
+    /** Filtra o catálogo conforme busca, categoria e espécie selecionada */
+    function filtrarProdutos() {
+      const termo = estadoAplicacao.termoBusca.trim().toLowerCase();
+
+      return catalogoProdutos.filter((produto) => {
+        const correspondeCategoria =
+          estadoAplicacao.categoriaAtiva === 'Todos' ||
+          produto.categoria === estadoAplicacao.categoriaAtiva;
+
+        const correspondeEspecie =
+          !estadoAplicacao.especieAtiva ||
+          produto.especies.includes(estadoAplicacao.especieAtiva);
+
+        const correspondeBusca =
+          !termo ||
+          produto.nome.toLowerCase().includes(termo) ||
+          produto.categoria.toLowerCase().includes(termo) ||
+          produto.descricao.toLowerCase().includes(termo) ||
+          produto.apresentacao.toLowerCase().includes(termo) ||
+          produto.especies.some((esp) => esp.toLowerCase().includes(termo));
+
+        return correspondeCategoria && correspondeEspecie && correspondeBusca;
+      });
+    }
+
+    /** Renderiza o grid de produtos no catálogo */
+    function renderizarCatalogo() {
+      const grid = document.getElementById('gridProdutos');
+      const estadoVazio = document.getElementById('estadoVazioCatalogo');
+      const contadorResultados = document.getElementById('contadorResultados');
+      const badgeEspecie = document.getElementById('badgeEspecieAtiva');
+      const textoEspecie = document.getElementById('textoEspecieAtiva');
+      const btnLimparTodos = document.getElementById('btnLimparTodosFiltros');
+
+      const produtosFiltrados = filtrarProdutos();
+
+      // Atualiza barra de status de filtros
+      contadorResultados.textContent =
+        produtosFiltrados.length === 1
+          ? 'Exibindo 1 produto'
+          : `Exibindo ${produtosFiltrados.length} produtos`;
+
+      if (estadoAplicacao.especieAtiva) {
+        badgeEspecie.classList.remove('hidden');
+        badgeEspecie.classList.add('inline-flex');
+        textoEspecie.textContent = estadoAplicacao.especieAtiva;
+      } else {
+        badgeEspecie.classList.add('hidden');
+        badgeEspecie.classList.remove('inline-flex');
+      }
+
+      const possuiAlgumFiltro =
+        estadoAplicacao.categoriaAtiva !== 'Todos' ||
+        Boolean(estadoAplicacao.especieAtiva) ||
+        estadoAplicacao.termoBusca.trim() !== '';
+
+      btnLimparTodos.classList.toggle('hidden', !possuiAlgumFiltro);
+
+      if (produtosFiltrados.length === 0) {
+        grid.innerHTML = '';
+        estadoVazio.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      estadoVazio.classList.add('hidden');
+
+      grid.innerHTML = produtosFiltrados
+        .map((produto) => {
+          const itemNoOrcamento = estadoAplicacao.itensOrcamento.find((i) => i.id === produto.id);
+          const qtdAtual = itemNoOrcamento ? itemNoOrcamento.quantidade : 0;
+
+          const blocoPreco =
+            produto.preco !== null
+              ? `<p class="font-display font-bold text-xl text-cafe-900">${formatarMoeda(produto.preco)}</p>
+                 <p class="text-[11px] text-cafe-600">Preço ref. unidade • Atacado sob consulta</p>`
+              : `<p class="font-display font-bold text-base text-bronze-600">Sob consulta</p>
+                 <p class="text-[11px] text-cafe-600">Condições especiais Atacado / Varejo</p>`;
+
+          const seloCadeiaFrio = produto.cadeiaFrio
+            ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-agro-600 text-white text-[11px] font-semibold">
+                 <i data-lucide="snowflake" class="w-3 h-3"></i>
+                 Cadeia de Frio
+               </span>`
+            : '';
+
+          const badgesEspecies = produto.especies
+            .map(
+              (esp) =>
+                `<span class="px-2 py-0.5 rounded-md bg-areia-100 text-cafe-700 text-[11px] font-medium">${esp}</span>`
+            )
+            .join('');
+
+          return `
+            <article class="group bg-white rounded-2xl border border-areia-200 hover:border-bronze-500/70 shadow-suave hover:shadow-lg transition-all duration-300 flex flex-col overflow-hidden">
+              <!-- Topo ilustrativo e selos -->
+              <div class="relative bg-gradient-to-br from-areia-50 to-areia-100/80 px-5 py-6 border-b border-areia-200/80 flex items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5 self-start">
+                  <span class="px-2.5 py-1 rounded-full bg-cafe-900 text-bronze-300 text-[11px] font-semibold">
+                    ${produto.categoria}
+                  </span>
+                  ${seloCadeiaFrio}
+                </div>
+                <div class="w-16 h-16 rounded-2xl bg-white border border-areia-200 shadow-sm flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+                  ${obterIlustracaoCategoria(produto.categoria, 'w-11 h-11')}
+                </div>
+              </div>
+
+              <!-- Corpo do Card -->
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-cafe-900 leading-snug">
+                    ${produto.nome}
+                  </h3>
+                  <p class="text-xs font-semibold text-bronze-600 mt-1 flex items-center gap-1.5">
+                    <i data-lucide="package" class="w-3.5 h-3.5"></i>
+                    <span>${produto.apresentacao}</span>
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 mt-3">
+                    ${badgesEspecies}
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-areia-200 space-y-3.5">
+                  <div>${blocoPreco}</div>
+
+                  <!-- Botões de Ação do Card -->
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      data-detalhes-id="${produto.id}"
+                      class="btn-ver-detalhes inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-areia-300 bg-areia-50 hover:bg-areia-100 text-cafe-800 text-xs sm:text-sm font-semibold transition-colors"
+                    >
+                      <i data-lucide="info" class="w-4 h-4 text-bronze-600"></i>
+                      <span>Detalhes</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      data-adicionar-id="${produto.id}"
+                      class="btn-adicionar-orcamento inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-bronze-500 hover:bg-bronze-400 text-cafe-950 text-xs sm:text-sm font-display font-bold transition-all"
+                    >
+                      <i data-lucide="plus" class="w-4 h-4"></i>
+                      <span>${qtdAtual > 0 ? `Orçamento (${qtdAtual})` : 'Orçamento'}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Vincula eventos dos cards renderizados
+      grid.querySelectorAll('.btn-ver-detalhes').forEach((botao) => {
+        botao.addEventListener('click', () => abrirModalProduto(botao.dataset.detalhesId));
+      });
+
+      grid.querySelectorAll('.btn-adicionar-orcamento').forEach((botao) => {
+        botao.addEventListener('click', () => adicionarItemOrcamento(botao.dataset.adicionarId));
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /** Limpa todos os filtros ativos do catálogo */
+    function limparTodosFiltros() {
+      estadoAplicacao.categoriaAtiva = 'Todos';
+      estadoAplicacao.especieAtiva = null;
+      estadoAplicacao.termoBusca = '';
+      const campoBusca = document.getElementById('campoBusca');
+      if (campoBusca) campoBusca.value = '';
+      renderizarFiltrosCategoria();
+      renderizarCatalogo();
+    }
+
+    /**
+     * =========================================================================
+     * 7. MODAL DE DETALHES TÉCNICOS DO PRODUTO
+     * =========================================================================
+     */
+    function abrirModalProduto(idProduto) {
+      const produto = catalogoProdutos.find((p) => p.id === idProduto);
+      if (!produto) return;
+
+      estadoAplicacao.produtoModalAtual = produto;
+
+      const modal = document.getElementById('modalProduto');
+      document.getElementById('modalProdutoTitulo').textContent = produto.nome;
+      document.getElementById('modalProdutoApresentacao').textContent = `Apresentação: ${produto.apresentacao}`;
+      document.getElementById('modalProdutoDescricao').textContent = produto.descricao;
+      document.getElementById('modalProdutoConservacao').textContent = produto.conservacao;
+
+      document.getElementById('modalProdutoPreco').textContent =
+        produto.preco !== null ? formatarMoeda(produto.preco) : 'Sob consulta (Atacado/Varejo)';
+
+      document.getElementById('modalProdutoIlustracao').innerHTML = obterIlustracaoCategoria(
+        produto.categoria,
+        'w-16 h-16'
+      );
+
+      document.getElementById('modalProdutoSelos').innerHTML = `
+        <span class="px-2.5 py-1 rounded-full bg-bronze-500/20 border border-bronze-500/40 text-bronze-300 text-xs font-semibold">
+          ${produto.categoria}
+        </span>
+        ${
+          produto.cadeiaFrio
+            ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-agro-600 text-white text-xs font-semibold">
+                 <i data-lucide="snowflake" class="w-3.5 h-3.5"></i>
+                 Cadeia de Frio (2°C a 8°C)
+               </span>`
+            : ''
+        }
+      `;
+
+      document.getElementById('modalProdutoEspecies').innerHTML = produto.especies
+        .map(
+          (esp) =>
+            `<span class="px-2.5 py-1 rounded-lg bg-white border border-areia-200 text-cafe-800 text-xs font-semibold">${esp}</span>`
+        )
+        .join('');
+
+      document
+        .getElementById('modalAvisoVeterinario')
+        .classList.toggle('hidden', !produto.exigeOrientacaoVeterinaria);
+
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function fecharModalProduto() {
+      const modal = document.getElementById('modalProduto');
+      modal.classList.add('hidden');
+      estadoAplicacao.produtoModalAtual = null;
+
+      // Só libera o scroll da página se o drawer também estiver fechado
+      if (document.getElementById('drawerOrcamentoBackdrop').classList.contains('hidden')) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 8. GERENCIAMENTO DA LISTA DE ORÇAMENTO E DRAWER LATERAL
+     * =========================================================================
+     */
+    function adicionarItemOrcamento(idProduto) {
+      const produto = catalogoProdutos.find((p) => p.id === idProduto);
+      if (!produto) return;
+
+      const existente = estadoAplicacao.itensOrcamento.find((i) => i.id === idProduto);
+      if (existente) {
+        existente.quantidade += 1;
+      } else {
+        estadoAplicacao.itensOrcamento.push({ id: idProduto, quantidade: 1 });
+      }
+
+      salvarOrcamentoLocal();
+      atualizarInterfaceOrcamento();
+      renderizarCatalogo();
+      exibirToast(`"${produto.nome}" adicionado ao orçamento.`);
+    }
+
+    function alterarQuantidadeOrcamento(idProduto, delta) {
+      const item = estadoAplicacao.itensOrcamento.find((i) => i.id === idProduto);
+      if (!item) return;
+
+      item.quantidade += delta;
+      if (item.quantidade <= 0) {
+        removerItemOrcamento(idProduto);
+        return;
+      }
+
+      salvarOrcamentoLocal();
+      atualizarInterfaceOrcamento();
+      renderizarCatalogo();
+    }
+
+    function removerItemOrcamento(idProduto) {
+      estadoAplicacao.itensOrcamento = estadoAplicacao.itensOrcamento.filter(
+        (i) => i.id !== idProduto
+      );
+      salvarOrcamentoLocal();
+      atualizarInterfaceOrcamento();
+      renderizarCatalogo();
+    }
+
+    function atualizarInterfaceOrcamento() {
+      const totalUnidades = estadoAplicacao.itensOrcamento.reduce(
+        (soma, item) => soma + item.quantidade,
+        0
+      );
+
+      // Atualiza badge do cabeçalho
+      const badgeContador = document.getElementById('contadorOrcamento');
+      badgeContador.textContent = totalUnidades;
+
+      const containerLista = document.getElementById('listaItensOrcamento');
+      const blocoVazio = document.getElementById('orcamentoVazio');
+      const blocoDadosCliente = document.getElementById('blocoDadosClienteDrawer');
+      const rodapeDrawer = document.getElementById('rodapeDrawerOrcamento');
+      const elementoSubtotal = document.getElementById('subtotalOrcamento');
+      const notaSobConsulta = document.getElementById('notaItensSobConsulta');
+
+      if (estadoAplicacao.itensOrcamento.length === 0) {
+        containerLista.innerHTML = '';
+        blocoVazio.classList.remove('hidden');
+        blocoDadosCliente.classList.add('hidden');
+        rodapeDrawer.classList.add('hidden');
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      blocoVazio.classList.add('hidden');
+      blocoDadosCliente.classList.remove('hidden');
+      rodapeDrawer.classList.remove('hidden');
+
+      let subtotal = 0;
+      let quantidadeSobConsulta = 0;
+
+      containerLista.innerHTML = estadoAplicacao.itensOrcamento
+        .map((item) => {
+          const produto = catalogoProdutos.find((p) => p.id === item.id);
+          if (!produto) return '';
+
+          if (produto.preco !== null) {
+            subtotal += produto.preco * item.quantidade;
+          } else {
+            quantidadeSobConsulta += 1;
+          }
+
+          const textoPrecoUnitario =
+            produto.preco !== null
+              ? `${formatarMoeda(produto.preco)} / un.`
+              : 'Sob consulta (Atacado/Varejo)';
+
+          return `
+            <div class="p-3.5 rounded-2xl bg-areia-50 border border-areia-200 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="font-display font-bold text-sm text-cafe-900 leading-snug">${produto.nome}</h4>
+                  <p class="text-xs text-cafe-600 mt-0.5">${produto.apresentacao}</p>
+                </div>
+                <button
+                  type="button"
+                  data-remover-id="${produto.id}"
+                  class="btn-remover-item p-1.5 rounded-lg text-cafe-600 hover:text-red-600 hover:bg-red-50 transition-colors"
+                  aria-label="Remover ${produto.nome}"
+                >
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="text-xs font-semibold ${produto.preco !== null ? 'text-cafe-800' : 'text-bronze-600'}">
+                  ${textoPrecoUnitario}
+                </span>
+
+                <div class="inline-flex items-center bg-white border border-areia-300 rounded-xl overflow-hidden">
+                  <button
+                    type="button"
+                    data-diminuir-id="${produto.id}"
+                    class="btn-diminuir-qtd px-2.5 py-1.5 text-cafe-800 hover:bg-areia-100 font-bold text-sm"
+                    aria-label="Diminuir quantidade"
+                  >−</button>
+                  <span class="px-3 py-1 text-xs font-bold text-cafe-900 min-w-[28px] text-center">${item.quantidade}</span>
+                  <button
+                    type="button"
+                    data-aumentar-id="${produto.id}"
+                    class="btn-aumentar-qtd px-2.5 py-1.5 text-cafe-800 hover:bg-areia-100 font-bold text-sm"
+                    aria-label="Aumentar quantidade"
+                  >+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      elementoSubtotal.textContent =
+        subtotal > 0 ? formatarMoeda(subtotal) : 'Sob consulta';
+
+      if (quantidadeSobConsulta > 0) {
+        notaSobConsulta.classList.remove('hidden');
+        notaSobConsulta.textContent =
+          quantidadeSobConsulta === 1
+            ? '+ 1 item sob consulta (será cotado pela equipe no WhatsApp).'
+            : `+ ${quantidadeSobConsulta} itens sob consulta (serão cotados pela equipe no WhatsApp).`;
+      } else {
+        notaSobConsulta.classList.add('hidden');
+      }
+
+      // Eventos dos controles de quantidade e remoção
+      containerLista.querySelectorAll('.btn-diminuir-qtd').forEach((btn) => {
+        btn.addEventListener('click', () => alterarQuantidadeOrcamento(btn.dataset.diminuirId, -1));
+      });
+      containerLista.querySelectorAll('.btn-aumentar-qtd').forEach((btn) => {
+        btn.addEventListener('click', () => alterarQuantidadeOrcamento(btn.dataset.aumentarId, 1));
+      });
+      containerLista.querySelectorAll('.btn-remover-item').forEach((btn) => {
+        btn.addEventListener('click', () => removerItemOrcamento(btn.dataset.removerId));
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function abrirDrawerOrcamento() {
+      const backdrop = document.getElementById('drawerOrcamentoBackdrop');
+      backdrop.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      resetarEstadoBotaoLimpar();
+      atualizarInterfaceOrcamento();
+    }
+
+    function fecharDrawerOrcamento() {
+      const backdrop = document.getElementById('drawerOrcamentoBackdrop');
+      backdrop.classList.add('hidden');
+      resetarEstadoBotaoLimpar();
+      if (document.getElementById('modalProduto').classList.contains('hidden')) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    function resetarEstadoBotaoLimpar() {
+      estadoAplicacao.aguardandoConfirmacaoLimpar = false;
+      const textoLimpar = document.getElementById('textoBtnLimpar');
+      if (textoLimpar) textoLimpar.textContent = 'Limpar Lista';
+    }
+
+    /**
+     * =========================================================================
+     * 9. MONTAGEM DA MENSAGEM FORMATADA PARA WHATSAPP
+     * =========================================================================
+     */
+    function montarMensagemWhatsApp() {
+      const nomeCliente = document.getElementById('orcamentoClienteNome').value.trim();
+      const localCliente = document.getElementById('orcamentoClienteLocal').value.trim();
+      const tipoEntrega = document.getElementById('orcamentoTipoEntrega').value;
+
+      let subtotal = 0;
+      let possuiSobConsulta = false;
+
+      const linhasProdutos = estadoAplicacao.itensOrcamento
+        .map((item, indice) => {
+          const produto = catalogoProdutos.find((p) => p.id === item.id);
+          if (!produto) return '';
+
+          let infoPreco = 'Sob consulta';
+          if (produto.preco !== null) {
+            const totalItem = produto.preco * item.quantidade;
+            subtotal += totalItem;
+            infoPreco = `${formatarMoeda(produto.preco)} un. (Est.: ${formatarMoeda(totalItem)})`;
+          } else {
+            possuiSobConsulta = true;
+          }
+
+          const etiquetaFrio = produto.cadeiaFrio ? ' [Cadeia de Frio]' : '';
+          return `${indice + 1}. *${produto.nome}* (${produto.apresentacao})${etiquetaFrio}\n   Qtd: ${item.quantidade} | Ref.: ${infoPreco}`;
+        })
+        .filter(Boolean);
+
+      const blocos = [
+        `Olá, equipe *${configuracaoLoja.nomeMarca}*! Gostaria de solicitar um orçamento dos produtos abaixo:`,
+        '',
+        '*ITENS SELECIONADOS:*',
+        linhasProdutos.join('\n'),
+        '',
+        `*Subtotal estimado (itens tabelados):* ${subtotal > 0 ? formatarMoeda(subtotal) : 'Sob consulta'}`,
+      ];
+
+      if (possuiSobConsulta) {
+        blocos.push('_Obs.: Lista contém itens sob consulta para cotação atacado/varejo._');
+      }
+
+      blocos.push('');
+      blocos.push('*DADOS DO ATENDIMENTO:*');
+      if (nomeCliente) blocos.push(`• Cliente: ${nomeCliente}`);
+      if (localCliente) blocos.push(`• Propriedade / Cidade: ${localCliente}`);
+      blocos.push(`• Entrega: ${tipoEntrega}`);
+
+      return blocos.join('\n');
+    }
+
+    function gerarLinkWhatsApp(mensagem) {
+      return `https://wa.me/${configuracaoLoja.whatsappNumero}?text=${encodeURIComponent(mensagem)}`;
+    }
+
+    /**
+     * =========================================================================
+     * 10. VALIDAÇÃO DO FORMULÁRIO DE COTAÇÃO PERSONALIZADA
+     * =========================================================================
+     */
+    function exibirErroCampo(idErro, mensagem) {
+      const el = document.getElementById(idErro);
+      if (!el) return;
+      if (mensagem) {
+        el.textContent = mensagem;
+        el.classList.remove('hidden');
+      } else {
+        el.textContent = '';
+        el.classList.add('hidden');
+      }
+    }
+
+    function tratarEnvioCotacao(evento) {
+      evento.preventDefault();
+
+      const nome = document.getElementById('cotacaoNome').value.trim();
+      const telefone = document.getElementById('cotacaoTelefone').value.trim();
+      const local = document.getElementById('cotacaoLocal').value.trim();
+      const interesse = document.getElementById('cotacaoInteresse').value;
+      const mensagem = document.getElementById('cotacaoMensagem').value.trim();
+
+      let formularioValido = true;
+
+      if (nome.length < 3) {
+        exibirErroCampo('erroCotacaoNome', 'Informe seu nome completo (mínimo 3 caracteres).');
+        formularioValido = false;
+      } else {
+        exibirErroCampo('erroCotacaoNome', '');
+      }
+
+      const apenasDigitosTelefone = telefone.replace(/\D/g, '');
+      if (apenasDigitosTelefone.length < 10) {
+        exibirErroCampo('erroCotacaoTelefone', 'Informe um número de WhatsApp ou telefone válido com DDD.');
+        formularioValido = false;
+      } else {
+        exibirErroCampo('erroCotacaoTelefone', '');
+      }
+
+      if (local.length < 3) {
+        exibirErroCampo('erroCotacaoLocal', 'Informe sua cidade ou nome da propriedade.');
+        formularioValido = false;
+      } else {
+        exibirErroCampo('erroCotacaoLocal', '');
+      }
+
+      if (mensagem.length < 10) {
+        exibirErroCampo('erroCotacaoMensagem', 'Descreva brevemente os produtos ou necessidade (mínimo 10 caracteres).');
+        formularioValido = false;
+      } else {
+        exibirErroCampo('erroCotacaoMensagem', '');
+      }
+
+      if (!formularioValido) {
+        exibirToast('Verifique os campos destacados no formulário.', 'erro');
+        return;
+      }
+
+      // Monta link de encaminhamento imediato no WhatsApp com os dados preenchidos
+      const textoCotacao = [
+        `Olá, *${configuracaoLoja.nomeMarca}*! Solicitação de cotação personalizada pelo site:`,
+        '',
+        `• Nome: ${nome}`,
+        `• Telefone/WhatsApp: ${telefone}`,
+        `• Fazenda/Cidade: ${local}`,
+        `• Linha de interesse: ${interesse}`,
+        `• Detalhes: ${mensagem}`,
+      ].join('\n');
+
+      const btnWhats = document.getElementById('btnEncaminharCotacaoWhats');
+      btnWhats.href = gerarLinkWhatsApp(textoCotacao);
+
+      document.getElementById('formCotacao').classList.add('hidden');
+      document.getElementById('feedbackCotacaoSucesso').classList.remove('hidden');
+      exibirToast('Solicitação de cotação pronta! Você também pode enviar no WhatsApp.');
+    }
+
+    /**
+     * =========================================================================
+     * 11. INICIALIZAÇÃO E VÍNCULO DE EVENTOS DA PÁGINA
+     * =========================================================================
+     */
+    function preencherDadosConfiguracaoLoja() {
+      const mensagemPadrao = `Olá, equipe ${configuracaoLoja.nomeMarca}! Vim pelo site e gostaria de informações sobre produtos agropecuários.`;
+      const linkPadrao = gerarLinkWhatsApp(mensagemPadrao);
+
+      document.getElementById('linkWhatsAppHeader').href = linkPadrao;
+      document.getElementById('linkWhatsAppMobile').href = linkPadrao;
+      document.getElementById('linkWhatsAppContato').href = linkPadrao;
+
+      document.getElementById('textoEnderecoLoja').textContent = configuracaoLoja.endereco;
+      document.getElementById('textoHorarioLoja').textContent = configuracaoLoja.horarioFuncionamento;
+      document.getElementById('textoTelefoneLoja').textContent = configuracaoLoja.telefoneFormatado;
+
+      const linkInsta = document.getElementById('linkInstagramLoja');
+      linkInsta.textContent = configuracaoLoja.instagramUsuario;
+      linkInsta.href = configuracaoLoja.instagramUrl;
+
+      document.getElementById('anoAtual').textContent = new Date().getFullYear();
+    }
+
+    function configurarEventos() {
+      // Menu Mobile
+      const btnMenuMobile = document.getElementById('btnMenuMobile');
+      const menuMobile = document.getElementById('menuMobile');
+      const iconeAbrir = document.getElementById('iconeMenuAbrir');
+      const iconeFechar = document.getElementById('iconeMenuFechar');
+
+      btnMenuMobile.addEventListener('click', () => {
+        const aberto = !menuMobile.classList.contains('hidden');
+        menuMobile.classList.toggle('hidden', aberto);
+        iconeAbrir.classList.toggle('hidden', !aberto);
+        iconeFechar.classList.toggle('hidden', aberto);
+        btnMenuMobile.setAttribute('aria-expanded', String(!aberto));
+      });
+
+      document.querySelectorAll('.link-mobile').forEach((link) => {
+        link.addEventListener('click', () => {
+          menuMobile.classList.add('hidden');
+          iconeAbrir.classList.remove('hidden');
+          iconeFechar.classList.add('hidden');
+          btnMenuMobile.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Cards "Linhas de Atuação" -> filtram por espécie e rolam suavemente ao catálogo
+      document.querySelectorAll('.card-especie').forEach((card) => {
+        card.addEventListener('click', () => {
+          estadoAplicacao.especieAtiva = card.dataset.especieCard;
+          estadoAplicacao.categoriaAtiva = 'Todos';
+          renderizarFiltrosCategoria();
+          renderizarCatalogo();
+          document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Busca instantânea no catálogo
+      document.getElementById('campoBusca').addEventListener('input', (e) => {
+        estadoAplicacao.termoBusca = e.target.value;
+        renderizarCatalogo();
+      });
+
+      // Botões de limpeza de filtro
+      document.getElementById('btnLimparEspecie').addEventListener('click', () => {
+        estadoAplicacao.especieAtiva = null;
+        renderizarCatalogo();
+      });
+      document.getElementById('btnLimparTodosFiltros').addEventListener('click', limparTodosFiltros);
+      document.getElementById('btnResetarCatalogoVazio').addEventListener('click', limparTodosFiltros);
+
+      // Modal de Detalhes Técnicos
+      document.getElementById('btnFecharModalProduto').addEventListener('click', fecharModalProduto);
+      document.getElementById('btnFecharModalSecundario').addEventListener('click', fecharModalProduto);
+      document.getElementById('modalProduto').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) fecharModalProduto();
+      });
+      document.getElementById('btnAdicionarModalOrcamento').addEventListener('click', () => {
+        if (estadoAplicacao.produtoModalAtual) {
+          adicionarItemOrcamento(estadoAplicacao.produtoModalAtual.id);
+          fecharModalProduto();
+        }
+      });
+
+      // Drawer de Orçamento
+      document.getElementById('btnAbrirOrcamentoHeader').addEventListener('click', abrirDrawerOrcamento);
+      document.getElementById('btnHeroOrcamento').addEventListener('click', abrirDrawerOrcamento);
+      document.getElementById('btnFecharDrawer').addEventListener('click', fecharDrawerOrcamento);
+      document.getElementById('drawerOrcamentoBackdrop').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) fecharDrawerOrcamento();
+      });
+      document.getElementById('btnIrCatalogoDrawer').addEventListener('click', () => {
+        fecharDrawerOrcamento();
+        document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Enviar Orçamento no WhatsApp
+      document.getElementById('btnEnviarWhatsAppDrawer').addEventListener('click', () => {
+        if (estadoAplicacao.itensOrcamento.length === 0) return;
+        const mensagem = montarMensagemWhatsApp();
+        window.open(gerarLinkWhatsApp(mensagem), '_blank', 'noopener,noreferrer');
+      });
+
+      // Copiar Resumo do Pedido
+      document.getElementById('btnCopiarResumoDrawer').addEventListener('click', () => {
+        if (estadoAplicacao.itensOrcamento.length === 0) return;
+        const sucesso = copiarTextoAreaTransferencia(montarMensagemWhatsApp());
+        if (sucesso) {
+          const textoBotao = document.getElementById('textoBtnCopiarResumo');
+          textoBotao.textContent = 'Resumo Copiado!';
+          exibirToast('Resumo do orçamento copiado para a área de transferência.');
+          setTimeout(() => {
+            textoBotao.textContent = 'Copiar Resumo';
+          }, 2200);
+        } else {
+          exibirToast('Não foi possível copiar automaticamente.', 'erro');
+        }
+      });
+
+      // Limpar Lista (com confirmação inline segura, sem confirm())
+      document.getElementById('btnLimparOrcamento').addEventListener('click', () => {
+        const textoLimpar = document.getElementById('textoBtnLimpar');
+        if (!estadoAplicacao.aguardandoConfirmacaoLimpar) {
+          estadoAplicacao.aguardandoConfirmacaoLimpar = true;
+          textoLimpar.textContent = 'Confirmar Limpeza?';
+          return;
+        }
+        estadoAplicacao.itensOrcamento = [];
+        salvarOrcamentoLocal();
+        resetarEstadoBotaoLimpar();
+        atualizarInterfaceOrcamento();
+        renderizarCatalogo();
+        exibirToast('Lista de orçamento limpa.');
+      });
+
+      // Copiar Telefone da Loja
+      document.getElementById('btnCopiarTelefone').addEventListener('click', () => {
+        const copiado = copiarTextoAreaTransferencia(configuracaoLoja.telefoneFormatado);
+        if (copiado) {
+          exibirToast(`Telefone ${configuracaoLoja.telefoneFormatado} copiado!`);
+        } else {
+          exibirToast('Não foi possível copiar o número.', 'erro');
+        }
+      });
+
+      // Formulário de Cotação Personalizada
+      document.getElementById('formCotacao').addEventListener('submit', tratarEnvioCotacao);
+      document.getElementById('btnNovaCotacao').addEventListener('click', () => {
+        const form = document.getElementById('formCotacao');
+        form.reset();
+        form.classList.remove('hidden');
+        document.getElementById('feedbackCotacaoSucesso').classList.add('hidden');
+      });
+
+      // Fechar modais/drawers com tecla Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!document.getElementById('modalProduto').classList.contains('hidden')) {
+            fecharModalProduto();
+          } else if (!document.getElementById('drawerOrcamentoBackdrop').classList.contains('hidden')) {
+            fecharDrawerOrcamento();
+          }
+        }
+      });
+    }
+
+    // Ponto de entrada ao carregar a página
+    document.addEventListener('DOMContentLoaded', () => {
+      carregarOrcamentoSalvo();
+      preencherDadosConfiguracaoLoja();
+      renderizarFiltrosCategoria();
+      renderizarCatalogo();
+      atualizarInterfaceOrcamento();
+      configurarEventos();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
