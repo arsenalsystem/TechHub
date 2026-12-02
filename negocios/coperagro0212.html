@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatório Gerencial de Vendas e Cobranças por Viagem — 02/12/2026</title>
+
+  <!-- Fonte Inter para legibilidade executiva -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Configuração da paleta executiva azul-marinho e dourado */
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            marinho: {
+              950: '#0a1628',
+              900: '#0f213d',
+              800: '#162f56',
+              700: '#1e3f73',
+              600: '#2b5494',
+              100: '#e8eef7',
+              50: '#f4f7fb',
+            },
+            dourado: {
+              600: '#a67c1e',
+              500: '#c59b27',
+              400: '#d8b44c',
+              100: '#fbf5e4',
+              50: '#fdfaf0',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js via CDN (com tratamento de fallback no JavaScript) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* Estilos base e refinamentos visuais */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Destaque sutil para títulos editáveis inline */
+    .titulo-editavel {
+      cursor: text;
+      border-bottom: 1px dashed transparent;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .titulo-editavel:hover {
+      border-bottom-color: #c59b27;
+      background-color: rgba(197, 155, 39, 0.08);
+    }
+    .titulo-editavel:focus {
+      outline: none;
+      border-bottom: 2px solid #c59b27;
+      background-color: rgba(197, 155, 39, 0.14);
+    }
+
+    /* Ordenação de colunas no ranking */
+    .th-ordenavel {
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease;
+    }
+    .th-ordenavel:hover {
+      background-color: #162f56;
+    }
+
+    /* =====================================================================
+       REGRAS RIGOROSAS DE IMPRESSÃO A4 / PDF
+       ===================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 10mm 14mm 10mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5px !important;
+      }
+
+      /* Ocultar elementos interativos desnecessários no papel */
+      .no-print {
+        display: none !important;
+      }
+
+      /* Garantir que blocos, cards e linhas de tabela não sejam cortados ao meio */
+      .evitar-quebra {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .quebra-antes {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+
+      /* Remover sombras pesadas e ajustar espaçamentos para A4 */
+      .shadow-sm, .shadow, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+      }
+
+      .container-principal {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      /* Tabelas sempre legíveis sem scroll horizontal */
+      .overflow-x-auto {
+        overflow: visible !important;
+      }
+
+      table {
+        width: 100% !important;
+        font-size: 9.5px !important;
+      }
+
+      th, td {
+        padding: 5px 6px !important;
+      }
+
+      /* Altura controlada para gráficos no PDF */
+      .altura-grafico {
+        height: 200px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Notificação discreta (substitui alert/confirm) -->
+  <div id="toastNotificacao" class="no-print fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="bg-marinho-900 text-white border-l-4 border-dourado-500 px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 text-sm">
+      <span id="toastMensagem">Ação realizada com sucesso.</span>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       1. CABEÇALHO EXECUTIVO
+       ======================================================================= -->
+  <header class="bg-marinho-950 text-white border-b-4 border-dourado-500">
+    <div class="container-principal max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div>
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-dourado-500"></span>
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-dourado-400">
+              Painel Executivo Financeiro
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Relatório Gerencial de Vendas e Cobranças por Viagem
+          </h1>
+          <p class="mt-1.5 text-sm text-slate-300 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>Data de referência: <strong class="text-white">02/12/2026</strong></span>
+            <span class="hidden sm:inline text-slate-500">•</span>
+            <span id="subtituloResumo">5 Viagens Ativas | 11 Vendedores Únicos</span>
+          </p>
+        </div>
+
+        <!-- Botões de ação (ocultos na impressão) -->
+        <div class="no-print flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-dourado-500 hover:bg-dourado-600 text-marinho-950 font-semibold text-sm transition shadow-sm"
+            title="Imprimir ou salvar como PDF em formato A4"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2m-12 0h12v4H6v-4z" />
+            </svg>
+            Imprimir / Salvar PDF (A4)
+          </button>
+
+          <button
+            type="button"
+            id="btnExportarCSV"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-marinho-800 hover:bg-marinho-700 text-white border border-marinho-600 font-medium text-sm transition"
+          >
+            <svg class="w-4 h-4 text-dourado-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Exportar CSV
+          </button>
+
+          <button
+            type="button"
+            id="btnExportarJSON"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-marinho-800 hover:bg-marinho-700 text-white border border-marinho-600 font-medium text-sm transition"
+          >
+            <svg class="w-4 h-4 text-dourado-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Exportar JSON
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container-principal max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8 flex-1">
+
+    <!-- =====================================================================
+         2. BARRA DE FILTROS INTERATIVOS (OCULTA NA IMPRESSÃO)
+         ===================================================================== -->
+    <section class="no-print bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-end gap-4">
+        <div class="flex-1 min-w-[180px]">
+          <label for="filtroViagem" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            Filtrar por Viagem
+          </label>
+          <select id="filtroViagem" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:border-marinho-700 focus:bg-white focus:outline-none">
+            <option value="todas">Todas as Viagens (1 a 5)</option>
+          </select>
+        </div>
+
+        <div class="flex-1 min-w-[200px]">
+          <label for="filtroStatus" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            Status de Cobrança
+          </label>
+          <select id="filtroStatus" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:border-marinho-700 focus:bg-white focus:outline-none">
+            <option value="todos">Todos os Status</option>
+            <option value="atraso">Com Atraso</option>
+            <option value="adimplente">Adimplente (100% em dia)</option>
+            <option value="sem_cobranca">Sem Cobrança Iniciada</option>
+          </select>
+        </div>
+
+        <div class="flex-1 min-w-[220px]">
+          <label for="filtroBusca" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            Buscar Vendedor
+          </label>
+          <input
+            type="text"
+            id="filtroBusca"
+            placeholder="Ex: Anderson, Gilson, Boneco..."
+            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:border-marinho-700 focus:bg-white focus:outline-none"
+          />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="btnLimparFiltros"
+            class="w-full md:w-auto px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-medium text-sm transition"
+          >
+            Limpar Filtros
+          </button>
+        </div>
+      </div>
+
+      <div id="indicadorFiltroAtivo" class="hidden mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-marinho-800">
+        <span id="textoFiltroAtivo" class="font-medium"></span>
+        <span class="text-slate-500">Todos os indicadores e tabelas abaixo refletem o filtro ativo.</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. PAINEL DE 6 KPIs EXECUTIVOS
+         ===================================================================== -->
+    <section aria-labelledby="titulo-kpis">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="titulo-kpis" class="text-sm font-bold uppercase tracking-wider text-marinho-900 flex items-center gap-2">
+          <span class="w-1.5 h-5 bg-dourado-500 rounded-full"></span>
+          Indicadores Consolidados (KPIs)
+        </h2>
+      </div>
+      <div id="gridKpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Preenchido dinamicamente por renderizarKpis() -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SEÇÃO DE GRÁFICOS INTERATIVOS
+         ===================================================================== -->
+    <section aria-labelledby="titulo-graficos" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="titulo-graficos" class="text-sm font-bold uppercase tracking-wider text-marinho-900 flex items-center gap-2">
+          <span class="w-1.5 h-5 bg-dourado-500 rounded-full"></span>
+          Análise Visual de Vendas e Cobranças
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Gráfico 1: Vendas por Viagem -->
+        <div class="evitar-quebra bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col">
+          <h3 class="text-sm font-bold text-marinho-900">1. Comparativo de Vendas por Viagem</h3>
+          <p class="text-xs text-slate-500 mb-3">Volume total faturado (R$) por viagem</p>
+          <div id="containerGrafico1" class="altura-grafico relative h-64 w-full">
+            <canvas id="graficoVendasViagem"></canvas>
+          </div>
+        </div>
+
+        <!-- Gráfico 2: Situação da Cobrança na Viagem 5 -->
+        <div class="evitar-quebra bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col">
+          <h3 class="text-sm font-bold text-marinho-900">2. Cobrança na Viagem 5 (Quitado × Atrasado)</h3>
+          <p class="text-xs text-slate-500 mb-3">Valores vencidos por vendedor na Viagem 5 (R$)</p>
+          <div id="containerGrafico2" class="altura-grafico relative h-64 w-full">
+            <canvas id="graficoViagem5"></canvas>
+          </div>
+        </div>
+
+        <!-- Gráfico 3: Distribuição dos Atrasos por Vendedor -->
+        <div class="evitar-quebra bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col">
+          <h3 class="text-sm font-bold text-marinho-900">3. Concentração de Atrasos por Vendedor</h3>
+          <p class="text-xs text-slate-500 mb-3">Participação sobre o total atrasado (R$ 7.964,95)</p>
+          <div id="containerGrafico3" class="altura-grafico relative h-64 w-full">
+            <canvas id="graficoAtrasos"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. QUADRO RESUMO POR VIAGEM
+         ===================================================================== -->
+    <section aria-labelledby="titulo-resumo-viagens" class="evitar-quebra">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="titulo-resumo-viagens" class="text-sm font-bold uppercase tracking-wider text-marinho-900 flex items-center gap-2">
+          <span class="w-1.5 h-5 bg-dourado-500 rounded-full"></span>
+          Quadro Resumo Comparativo por Viagem
+        </h2>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-marinho-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-4 font-semibold">Viagem</th>
+                <th class="py-3 px-3 font-semibold text-center">Vend.</th>
+                <th class="py-3 px-3 font-semibold text-right">Qtd</th>
+                <th class="py-3 px-3 font-semibold text-right">Venda Total</th>
+                <th class="py-3 px-3 font-semibold text-right">% Part.</th>
+                <th class="py-3 px-3 font-semibold text-right">Ticket Médio</th>
+                <th class="py-3 px-3 font-semibold text-right">Quitado</th>
+                <th class="py-3 px-3 font-semibold text-right">Atrasado</th>
+                <th class="py-3 px-3 font-semibold text-right">Adimpl. %</th>
+                <th class="py-3 px-3 font-semibold text-right">% Rec. s/ Venda</th>
+                <th class="py-3 px-4 font-semibold text-right">Saldo a Vencer</th>
+              </tr>
+            </thead>
+            <tbody id="corpoTabelaResumoViagens" class="divide-y divide-slate-200">
+              <!-- Preenchido dinamicamente -->
+            </tbody>
+            <tfoot id="rodapeTabelaResumoViagens" class="bg-marinho-50 border-t-2 border-marinho-900 font-bold text-marinho-950">
+              <!-- Preenchido dinamicamente -->
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. DETALHAMENTO INDIVIDUAL POR VIAGEM (5 BLOCOS)
+         ===================================================================== -->
+    <section aria-labelledby="titulo-detalhamento" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 id="titulo-detalhamento" class="text-sm font-bold uppercase tracking-wider text-marinho-900 flex items-center gap-2">
+          <span class="w-1.5 h-5 bg-dourado-500 rounded-full"></span>
+          Detalhamento Individual por Viagem
+        </h2>
+        <p class="no-print text-xs text-slate-500">
+          Dica: clique no título de qualquer viagem para renomear a rota/destino (salvo automaticamente).
+        </p>
+      </div>
+
+      <div id="containerCardsViagens" class="space-y-6">
+        <!-- Preenchido dinamicamente por renderizarCardsViagens() -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. RANKING CONSOLIDADO POR VENDEDOR (ORDENÁVEL)
+         ===================================================================== -->
+    <section aria-labelledby="titulo-ranking" class="evitar-quebra">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+        <h2 id="titulo-ranking" class="text-sm font-bold uppercase tracking-wider text-marinho-900 flex items-center gap-2">
+          <span class="w-1.5 h-5 bg-dourado-500 rounded-full"></span>
+          Ranking Consolidado por Vendedor Único
+        </h2>
+        <span class="no-print text-xs text-slate-500">Clique nos cabeçalhos das colunas para ordenar</span>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-marinho-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-3 font-semibold text-center">#</th>
+                <th class="th-ordenavel py-3 px-4 font-semibold" data-coluna="vendedor">Vendedor <span class="indicador-ordem"></span></th>
+                <th class="py-3 px-3 font-semibold">Viagens</th>
+                <th class="th-ordenavel py-3 px-3 font-semibold text-right" data-coluna="quantidade">Qtd <span class="indicador-ordem"></span></th>
+                <th class="th-ordenavel py-3 px-3 font-semibold text-right" data-coluna="venda">Venda Total <span class="indicador-ordem">▼</span></th>
+                <th class="th-ordenavel py-3 px-3 font-semibold text-right" data-coluna="ticketMedio">Ticket Médio <span class="indicador-ordem"></span></th>
+                <th class="th-ordenavel py-3 px-3 font-semibold text-right" data-coluna="quitadoValor">Quitado <span class="indicador-ordem"></span></th>
+                <th class="th-ordenavel py-3 px-3 font-semibold text-right" data-coluna="atrasadoValor">Atrasado <span class="indicador-ordem"></span></th>
+                <th class="th-ordenavel py-3 px-3 font-semibold text-right" data-coluna="adimplencia">Adimpl. % <span class="indicador-ordem"></span></th>
+                <th class="th-ordenavel py-3 px-4 font-semibold text-right" data-coluna="saldoAVencer">Saldo a Vencer <span class="indicador-ordem"></span></th>
+              </tr>
+            </thead>
+            <tbody id="corpoTabelaRanking" class="divide-y divide-slate-200">
+              <!-- Preenchido dinamicamente -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. DIAGNÓSTICO FINANCEIRO E ALERTAS ESTRATÉGICOS
+         ===================================================================== -->
+    <section aria-labelledby="titulo-diagnostico" class="evitar-quebra space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="titulo-diagnostico" class="text-sm font-bold uppercase tracking-wider text-marinho-900 flex items-center gap-2">
+          <span class="w-1.5 h-5 bg-dourado-500 rounded-full"></span>
+          Diagnóstico Financeiro e Alertas Estratégicos
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Insight 1: Esclarecimento da Métrica -->
+        <article class="evitar-quebra bg-white rounded-xl border border-slate-200 border-l-4 border-l-marinho-700 p-5 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-marinho-100 text-marinho-800">
+              Nota Metodológica
+            </span>
+            <h3 class="text-sm font-bold text-marinho-950">Esclarecimento do "Percentual" do Sistema</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            O percentual exibido no sistema mede a <strong>Adimplência sobre o Vencido</strong>
+            (<code class="bg-slate-100 px-1 py-0.5 rounded text-marinho-900">Quitado ÷ (Quitado + Atrasado)</code>),
+            e <strong>não</strong> o percentual recebido sobre o total vendido. Exemplo: na Viagem 4,
+            <strong>GILSON</strong> marca <strong>100,0%</strong> de adimplência (5 boletos pagos e 0 atrasados),
+            porém os R$ 1.966,66 quitados representam apenas <strong>1,8%</strong> da venda total de R$ 109.100,00.
+          </p>
+        </article>
+
+        <!-- Insight 2: Anomalia Operacional -->
+        <article class="evitar-quebra bg-white rounded-xl border border-slate-200 border-l-4 border-l-amber-500 p-5 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
+              Alerta Operacional
+            </span>
+            <h3 class="text-sm font-bold text-marinho-950">Anomalia na Cobrança de ANDERSON</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            O vendedor <strong>ANDERSON</strong> acumula <strong>R$ 34.500,00</strong> em 31 vendas somando a
+            <strong>Viagem 3</strong> (R$ 21.400,00) e a <strong>Viagem 5</strong> (R$ 13.100,00), mas registra
+            <strong>0 boletos quitados ou atrasados</strong>. Na Viagem 5, todos os demais 5 vendedores já estão em
+            cobrança ativa — recomenda-se auditar a emissão, vencimento ou vínculo dos boletos deste vendedor.
+          </p>
+        </article>
+
+        <!-- Insight 3: Prioridade de Cobrança -->
+        <article class="evitar-quebra bg-white rounded-xl border border-slate-200 border-l-4 border-l-rose-600 p-5 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
+              Prioridade de Cobrança
+            </span>
+            <h3 class="text-sm font-bold text-marinho-950">100% dos Atrasos Concentrados na Viagem 5</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Todo o valor atrasado (<strong>R$ 7.964,95</strong> em <strong>32 boletos</strong>) pertence à Viagem 5.
+            <strong>BONECO</strong> (R$ 2.625,00; 33,0%) e <strong>NIVALDO</strong> (R$ 2.373,30; 29,8%) respondem juntos
+            por <strong>62,8% (R$ 4.998,30)</strong> do valor em aberto. Já <strong>DANIEL PAULINO</strong> apresenta a
+            maior taxa proporcional de inadimplência sobre o vencido (<strong>30,5%</strong>, com 69,5% de adimplência).
+          </p>
+        </article>
+
+        <!-- Insight 4: Carteira Sem Cobrança Iniciada -->
+        <article class="evitar-quebra bg-white rounded-xl border border-slate-200 border-l-4 border-l-dourado-500 p-5 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-dourado-100 text-dourado-600">
+              Carteira a Vencer
+            </span>
+            <h3 class="text-sm font-bold text-marinho-950">Faturamento Sem Movimentação de Boletos</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            As <strong>Viagens 1, 2, 3</strong> e o saldo de <strong>ANDERSON na Viagem 5</strong> somam
+            <strong>R$ 77.600,00</strong> (<strong>17,4%</strong> do faturamento total de R$ 445.499,00) ainda sem nenhum
+            boleto vencido ou quitado. No consolidado geral, <strong>R$ 410.674,17 (92,2%)</strong> da carteira ainda
+            permanece a vencer.
+          </p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="mt-10 border-t border-slate-200 bg-white py-5">
+    <div class="container-principal max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Relatório Gerencial de Vendas e Cobranças por Viagem • Referência: 02/12/2026</span>
+      <span>Documento gerado em arquivo único auto-contido • Pronto para impressão A4/PDF</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       LÓGICA JAVASCRIPT (ESTRUTURADA, MODULAR E COM TRATAMENTO DE ERROS)
+       ========================================================================= -->
+  <script>
+    'use strict';
+
+    /* =========================================================================
+       1. BASE DE DADOS EXATA E VERIFICADA (02/12/2026)
+       ========================================================================= */
+    const DATA_REFERENCIA = '02/12/2026';
+    const CHAVE_STORAGE_NOMES = 'relatorio_viagens_nomes_customizados_v1';
+
+    const dadosViagens = [
+      {
+        id: 1,
+        nomePadrao: 'Viagem 1',
+        registros: [
+          { vendedor: 'RICARDO JUNIOR', quantidade: 22, venda: 13700.00, quitadoBoletos: 0, quitadoValor: 0.00, atrasadoBoletos: 0, atrasadoValor: 0.00, percentualSistema: 0.0 }
+        ]
+      },
+      {
+        id: 2,
+        nomePadrao: 'Viagem 2',
+        registros: [
+          { vendedor: 'AVANALDO', quantidade: 5, venda: 6300.00, quitadoBoletos: 0, quitadoValor: 0.00, atrasadoBoletos: 0, atrasadoValor: 0.00, percentualSistema: 0.0 },
+          { vendedor: 'ELISSON', quantidade: 12, venda: 12600.00, quitadoBoletos: 0, quitadoValor: 0.00, atrasadoBoletos: 0, atrasadoValor: 0.00, percentualSistema: 0.0 },
+          { vendedor: 'JOSE EUDES', quantidade: 8, venda: 10500.00, quitadoBoletos: 0, quitadoValor: 0.00, atrasadoBoletos: 0, atrasadoValor: 0.00, percentualSistema: 0.0 }
+        ]
+      },
+      {
+        id: 3,
+        nomePadrao: 'Viagem 3',
+        registros: [
+          { vendedor: 'ANDERSON', quantidade: 18, venda: 21400.00, quitadoBoletos: 0, quitadoValor: 0.00, atrasadoBoletos: 0, atrasadoValor: 0.00, percentualSistema: 0.0 }
+        ]
+      },
+      {
+        id: 4,
+        nomePadrao: 'Viagem 4',
+        registros: [
+          { vendedor: 'GILSON', quantidade: 47, venda: 109100.00, quitadoBoletos: 5, quitadoValor: 1966.66, atrasadoBoletos: 0, atrasadoValor: 0.00, percentualSistema: 100.0 }
+        ]
+      },
+      {
+        id: 5,
+        nomePadrao: 'Viagem 5',
+        registros: [
+          { vendedor: 'ANDERSON', quantidade: 13, venda: 13100.00, quitadoBoletos: 0, quitadoValor: 0.00, atrasadoBoletos: 0, atrasadoValor: 0.00, percentualSistema: 0.0 },
+          { vendedor: 'BONECO', quantidade: 91, venda: 48850.00, quitadoBoletos: 28, quitadoValor: 7700.00, atrasadoBoletos: 11, atrasadoValor: 2625.00, percentualSistema: 74.6 },
+          { vendedor: 'DANIEL PAULINO', quantidade: 80, venda: 49450.00, quitadoBoletos: 12, quitadoValor: 2843.30, atrasadoBoletos: 5, atrasadoValor: 1249.99, percentualSistema: 69.5 },
+          { vendedor: 'JOAO PAULO', quantidade: 78, venda: 92499.00, quitadoBoletos: 25, quitadoValor: 7203.31, atrasadoBoletos: 5, atrasadoValor: 1416.66, percentualSistema: 83.6 },
+          { vendedor: 'LUCIANO', quantidade: 16, venda: 14600.00, quitadoBoletos: 5, quitadoValor: 1166.65, atrasadoBoletos: 1, atrasadoValor: 300.00, percentualSistema: 79.5 },
+          { vendedor: 'NIVALDO', quantidade: 54, venda: 53400.00, quitadoBoletos: 22, quitadoValor: 5979.96, atrasadoBoletos: 10, atrasadoValor: 2373.30, percentualSistema: 71.6 }
+        ]
+      }
+    ];
+
+    /* Estado da aplicação (filtros, ordenação do ranking e instâncias de gráficos) */
+    const estadoApp = {
+      filtroViagem: 'todas',
+      filtroStatus: 'todos',
+      filtroBusca: '',
+      ordenacaoRanking: { coluna: 'venda', direcao: 'desc' },
+      nomesViagens: {},
+      graficos: { vendas: null, viagem5: null, atrasos: null }
+    };
+
+    /* =========================================================================
+       2. FUNÇÕES UTILITÁRIAS DE FORMATAÇÃO E PERSISTÊNCIA
+       ========================================================================= */
+
+    /** Formata número para moeda brasileira (R$ 1.234,56) */
+    function formatarMoedaBRL(valor) {
+      return Number(valor || 0).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+    }
+
+    /** Formata número decimal como percentual com 1 casa (ex: 77,1%) */
+    function formatarPercentual(valor) {
+      return Number(valor || 0).toLocaleString('pt-BR', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1
+      }) + '%';
+    }
+
+    /** Formata inteiros com separador de milhar */
+    function formatarInteiro(valor) {
+      return Number(valor || 0).toLocaleString('pt-BR');
+    }
+
+    /** Exibe notificação toast temporária sem usar alert() */
+    function exibirNotificacao(mensagem) {
+      const toast = document.getElementById('toastNotificacao');
+      const texto = document.getElementById('toastMensagem');
+      if (!toast || !texto) return;
+
+      texto.textContent = mensagem;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    /** Carrega nomes customizados das viagens do localStorage com segurança */
+    function carregarNomesViagens() {
+      try {
+        const salvo = localStorage.getItem(CHAVE_STORAGE_NOMES);
+        estadoApp.nomesViagens = salvo ? JSON.parse(salvo) : {};
+      } catch (erro) {
+        console.warn('Não foi possível acessar o localStorage:', erro);
+        estadoApp.nomesViagens = {};
+      }
+    }
+
+    /** Retorna o nome atual da viagem (customizado ou padrão) */
+    function obterNomeViagem(viagemId) {
+      const customizado = estadoApp.nomesViagens[viagemId];
+      if (customizado && customizado.trim().length > 0) {
+        return customizado.trim();
+      }
+      const encontrada = dadosViagens.find(v => v.id === viagemId);
+      return encontrada ? encontrada.nomePadrao : `Viagem ${viagemId}`;
+    }
+
+    /** Salva o novo nome da viagem no localStorage e atualiza seletores/tabelas */
+    function salvarNomeViagem(viagemId, novoNome) {
+      const nomeLimpo = novoNome.trim();
+      if (nomeLimpo) {
+        estadoApp.nomesViagens[viagemId] = nomeLimpo;
+      } else {
+        delete estadoApp.nomesViagens[viagemId];
+      }
+      try {
+        localStorage.setItem(CHAVE_STORAGE_NOMES, JSON.stringify(estadoApp.nomesViagens));
+      } catch (erro) {
+        console.warn('Falha ao salvar nome no localStorage:', erro);
+      }
+      popularSelectViagens();
+      atualizarRelatorio();
+      exibirNotificacao(`Nome atualizado para "${obterNomeViagem(viagemId)}".`);
+    }
+
+    /* =========================================================================
+       3. REGRAS DE NEGÓCIO E CÁLCULOS FINANCEIROS
+       ========================================================================= */
+
+    /** Classifica o status de cobrança de um registro individual */
+    function classificarStatusRegistro(reg) {
+      if (reg.atrasadoValor > 0) return 'atraso';
+      if (reg.quitadoValor > 0 && reg.atrasadoValor === 0) return 'adimplente';
+      return 'sem_cobranca';
+    }
+
+    /** Calcula métricas derivadas para um registro de vendedor */
+    function enriquecerRegistro(reg, viagemId) {
+      const vencidoValor = reg.quitadoValor + reg.atrasadoValor;
+      const vencidoBoletos = reg.quitadoBoletos + reg.atrasadoBoletos;
+      const ticketMedio = reg.quantidade > 0 ? reg.venda / reg.quantidade : 0;
+      const percentualRecebidoVenda = reg.venda > 0 ? (reg.quitadoValor / reg.venda) * 100 : 0;
+      const adimplenciaVencido = vencidoValor > 0 ? (reg.quitadoValor / vencidoValor) * 100 : 0;
+      const saldoAVencer = Math.max(0, reg.venda - vencidoValor);
+
+      return {
+        ...reg,
+        viagemId,
+        status: classificarStatusRegistro(reg),
+        vencidoValor,
+        vencidoBoletos,
+        ticketMedio,
+        percentualRecebidoVenda,
+        adimplenciaVencido,
+        saldoAVencer
+      };
+    }
+
+    /** Aplica os filtros ativos sobre todas as viagens e retorna estrutura filtrada */
+    function obterViagensFiltradas() {
+      const buscaNormalizada = estadoApp.filtroBusca.trim().toUpperCase();
+
+      return dadosViagens
+        .filter(viagem => estadoApp.filtroViagem === 'todas' || String(viagem.id) === String(estadoApp.filtroViagem))
+        .map(viagem => {
+          const registrosFiltrados = viagem.registros
+            .map(reg => enriquecerRegistro(reg, viagem.id))
+            .filter(reg => {
+              const passaStatus = estadoApp.filtroStatus === 'todos' || reg.status === estadoApp.filtroStatus;
+              const passaBusca = !buscaNormalizada || reg.vendedor.toUpperCase().includes(buscaNormalizada);
+              return passaStatus && passaBusca;
+            });
+
+          return {
+            id: viagem.id,
+            nome: obterNomeViagem(viagem.id),
+            registros: registrosFiltrados
+          };
+        })
+        .filter(viagem => viagem.registros.length > 0);
+    }
+
+    /** Calcula o resumo consolidado a partir de uma lista de registros enriquecidos */
+    function calcularResumoGeral(viagensFiltradas) {
+      const todosRegistros = viagensFiltradas.flatMap(v => v.registros);
+      const vendedoresUnicos = new Set(todosRegistros.map(r => r.vendedor));
+
+      const totalQuantidade = todosRegistros.reduce((acc, r) => acc + r.quantidade, 0);
+      const totalVendido = todosRegistros.reduce((acc, r) => acc + r.venda, 0);
+      const totalQuitadoBoletos = todosRegistros.reduce((acc, r) => acc + r.quitadoBoletos, 0);
+      const totalQuitadoValor = todosRegistros.reduce((acc, r) => acc + r.quitadoValor, 0);
+      const totalAtrasadoBoletos = todosRegistros.reduce((acc, r) => acc + r.atrasadoBoletos, 0);
+      const totalAtrasadoValor = todosRegistros.reduce((acc, r) => acc + r.atrasadoValor, 0);
+
+      const totalVencidoBoletos = totalQuitadoBoletos + totalAtrasadoBoletos;
+      const totalVencidoValor = totalQuitadoValor + totalAtrasadoValor;
+      const saldoAVencer = Math.max(0, totalVendido - totalVencidoValor);
+
+      const ticketMedio = totalQuantidade > 0 ? totalVendido / totalQuantidade : 0;
+      const percQuitadoSobreVenda = totalVendido > 0 ? (totalQuitadoValor / totalVendido) * 100 : 0;
+      const percAtrasadoSobreVenda = totalVendido > 0 ? (totalAtrasadoValor / totalVendido) * 100 : 0;
+      const percSaldoSobreVenda = totalVendido > 0 ? (saldoAVencer / totalVendido) * 100 : 0;
+      const adimplenciaGeral = totalVencidoValor > 0 ? (totalQuitadoValor / totalVencidoValor) * 100 : 0;
+      const inadimplenciaGeral = totalVencidoValor > 0 ? (totalAtrasadoValor / totalVencidoValor) * 100 : 0;
+
+      return {
+        totalViagens: viagensFiltradas.length,
+        vendedoresUnicos: vendedoresUnicos.size,
+        totalQuantidade,
+        totalVendido,
+        ticketMedio,
+        totalQuitadoBoletos,
+        totalQuitadoValor,
+        percQuitadoSobreVenda,
+        totalAtrasadoBoletos,
+        totalAtrasadoValor,
+        percAtrasadoSobreVenda,
+        totalVencidoBoletos,
+        totalVencidoValor,
+        adimplenciaGeral,
+        inadimplenciaGeral,
+        saldoAVencer,
+        percSaldoSobreVenda
+      };
+    }
+
+    /* =========================================================================
+       4. RENDERIZAÇÃO DA INTERFACE (KPIs, TABELAS, CARDS E RANKING)
+       ========================================================================= */
+
+    /** Renderiza os 6 cards de KPIs executivos */
+    function renderizarKpis(resumo) {
+      const container = document.getElementById('gridKpis');
+      if (!container) return;
+
+      const cards = [
+        {
+          titulo: 'Total Vendido',
+          valor: formatarMoedaBRL(resumo.totalVendido),
+          detalhe: `${formatarInteiro(resumo.totalQuantidade)} vendas • Ticket médio: ${formatarMoedaBRL(resumo.ticketMedio)}`,
+          borda: 'border-t-marinho-900',
+          corValor: 'text-marinho-950'
+        },
+        {
+          titulo: 'Total Quitado',
+          valor: formatarMoedaBRL(resumo.totalQuitadoValor),
+          detalhe: `${formatarInteiro(resumo.totalQuitadoBoletos)} boletos • ${formatarPercentual(resumo.percQuitadoSobreVenda)} do total vendido`,
+          borda: 'border-t-emerald-600',
+          corValor: 'text-emerald-700'
+        },
+        {
+          titulo: 'Total Atrasado',
+          valor: formatarMoedaBRL(resumo.totalAtrasadoValor),
+          detalhe: `${formatarInteiro(resumo.totalAtrasadoBoletos)} boletos • ${formatarPercentual(resumo.percAtrasadoSobreVenda)} do total vendido`,
+          borda: 'border-t-rose-600',
+          corValor: 'text-rose-700'
+        },
+        {
+          titulo: 'Adimplência sobre o Vencido',
+          valor: resumo.totalVencidoValor > 0 ? formatarPercentual(resumo.adimplenciaGeral) : '—',
+          detalhe: resumo.totalVencidoValor > 0
+            ? `Inadimplência: ${formatarPercentual(resumo.inadimplenciaGeral)} (Quitado ÷ Vencido)`
+            : 'Nenhum boleto vencido no recorte',
+          borda: 'border-t-dourado-500',
+          corValor: 'text-marinho-900'
+        },
+        {
+          titulo: 'Total Vencido / Cobrado',
+          valor: formatarMoedaBRL(resumo.totalVencidoValor),
+          detalhe: `${formatarInteiro(resumo.totalVencidoBoletos)} boletos (Quitado + Atrasado)`,
+          borda: 'border-t-sky-600',
+          corValor: 'text-sky-800'
+        },
+        {
+          titulo: 'Saldo a Vencer / Sem Cobrança',
+          valor: formatarMoedaBRL(resumo.saldoAVencer),
+          detalhe: `${formatarPercentual(resumo.percSaldoSobreVenda)} da carteira total`,
+          borda: 'border-t-slate-500',
+          corValor: 'text-slate-800'
+        }
+      ];
+
+      container.innerHTML = cards.map(card => `
+        <div class="evitar-quebra bg-white rounded-xl border border-slate-200 border-t-4 ${card.borda} p-4 sm:p-5 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">${card.titulo}</p>
+          <p class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight ${card.corValor}">${card.valor}</p>
+          <p class="mt-1.5 text-xs text-slate-600">${card.detalhe}</p>
+        </div>
+      `).join('');
+    }
+
+    /** Renderiza o Quadro Resumo Comparativo por Viagem */
+    function renderizarTabelaResumoViagens(viagensFiltradas, resumoGeral) {
+      const tbody = document.getElementById('corpoTabelaResumoViagens');
+      const tfoot = document.getElementById('rodapeTabelaResumoViagens');
+      if (!tbody || !tfoot) return;
+
+      if (viagensFiltradas.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" class="py-8 text-center text-slate-500">Nenhum dado encontrado para os filtros aplicados.</td></tr>`;
+        tfoot.innerHTML = '';
+        return;
+      }
+
+      tbody.innerHTML = viagensFiltradas.map(viagem => {
+        const sub = calcularResumoGeral([viagem]);
+        const partVenda = resumoGeral.totalVendido > 0 ? (sub.totalVendido / resumoGeral.totalVendido) * 100 : 0;
+
+        return `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="py-3 px-4 font-semibold text-marinho-900">${viagem.nome}</td>
+            <td class="py-3 px-3 text-center text-slate-600">${sub.vendedoresUnicos}</td>
+            <td class="py-3 px-3 text-right text-slate-700">${formatarInteiro(sub.totalQuantidade)}</td>
+            <td class="py-3 px-3 text-right font-semibold text-slate-900">${formatarMoedaBRL(sub.totalVendido)}</td>
+            <td class="py-3 px-3 text-right text-slate-600">${formatarPercentual(partVenda)}</td>
+            <td class="py-3 px-3 text-right text-slate-600">${formatarMoedaBRL(sub.ticketMedio)}</td>
+            <td class="py-3 px-3 text-right text-emerald-700 font-medium">${formatarMoedaBRL(sub.totalQuitadoValor)}</td>
+            <td class="py-3 px-3 text-right ${sub.totalAtrasadoValor > 0 ? 'text-rose-700 font-semibold' : 'text-slate-400'}">${formatarMoedaBRL(sub.totalAtrasadoValor)}</td>
+            <td class="py-3 px-3 text-right font-semibold ${sub.totalVencidoValor > 0 ? 'text-marinho-800' : 'text-slate-400'}">
+              ${sub.totalVencidoValor > 0 ? formatarPercentual(sub.adimplenciaGeral) : '0,0%'}
+            </td>
+            <td class="py-3 px-3 text-right text-slate-600">${formatarPercentual(sub.percQuitadoSobreVenda)}</td>
+            <td class="py-3 px-4 text-right font-medium text-slate-800">${formatarMoedaBRL(sub.saldoAVencer)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tfoot.innerHTML = `
+        <tr>
+          <td class="py-3.5 px-4">TOTAL CONSOLIDADO</td>
+          <td class="py-3.5 px-3 text-center">${resumoGeral.vendedoresUnicos} únicos</td>
+          <td class="py-3.5 px-3 text-right">${formatarInteiro(resumoGeral.totalQuantidade)}</td>
+          <td class="py-3.5 px-3 text-right">${formatarMoedaBRL(resumoGeral.totalVendido)}</td>
+          <td class="py-3.5 px-3 text-right">100,0%</td>
+          <td class="py-3.5 px-3 text-right">${formatarMoedaBRL(resumoGeral.ticketMedio)}</td>
+          <td class="py-3.5 px-3 text-right text-emerald-800">${formatarMoedaBRL(resumoGeral.totalQuitadoValor)}</td>
+          <td class="py-3.5 px-3 text-right text-rose-800">${formatarMoedaBRL(resumoGeral.totalAtrasadoValor)}</td>
+          <td class="py-3.5 px-3 text-right">${resumoGeral.totalVencidoValor > 0 ? formatarPercentual(resumoGeral.adimplenciaGeral) : '0,0%'}</td>
+          <td class="py-3.5 px-3 text-right">${formatarPercentual(resumoGeral.percQuitadoSobreVenda)}</td>
+          <td class="py-3.5 px-4 text-right">${formatarMoedaBRL(resumoGeral.saldoAVencer)}</td>
+        </tr>
+      `;
+    }
+
+    /** Retorna o badge HTML adequado para o status geral de uma viagem */
+    function gerarBadgeStatusViagem(subResumo) {
+      if (subResumo.totalAtrasadoValor > 0) {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>Cobrança Ativa com Atrasos
+        </span>`;
+      }
+      if (subResumo.totalQuitadoValor > 0) {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>100% Adimplente
+        </span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+        <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Sem Cobrança Iniciada
+      </span>`;
+    }
+
+    /** Renderiza os 5 blocos individuais de detalhamento por viagem */
+    function renderizarCardsViagens(viagensFiltradas) {
+      const container = document.getElementById('containerCardsViagens');
+      if (!container) return;
+
+      if (viagensFiltradas.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
+            Nenhuma viagem corresponde aos filtros selecionados.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = viagensFiltradas.map(viagem => {
+        const sub = calcularResumoGeral([viagem]);
+        const badgeStatus = gerarBadgeStatusViagem(sub);
+
+        const linhasVendedores = viagem.registros.map(reg => {
+          const corBarra = reg.vencidoValor === 0
+            ? 'bg-slate-300'
+            : reg.percentualSistema >= 80
+              ? 'bg-emerald-500'
+              : reg.percentualSistema >= 70
+                ? 'bg-amber-500'
+                : 'bg-rose-500';
+
+          return `
+            <tr class="hover:bg-slate-50 transition-colors">
+              <td class="py-3 px-4 font-semibold text-marinho-950">${reg.vendedor}</td>
+              <td class="py-3 px-2.5 text-right text-slate-700">${formatarInteiro(reg.quantidade)}</td>
+              <td class="py-3 px-2.5 text-right font-semibold text-slate-900">${formatarMoedaBRL(reg.venda)}</td>
+              <td class="py-3 px-2.5 text-right text-slate-600">${formatarMoedaBRL(reg.ticketMedio)}</td>
+              <td class="py-3 px-2.5 text-right text-emerald-700 font-medium">
+                ${reg.quitadoBoletos} bol. — ${formatarMoedaBRL(reg.quitadoValor)}
+              </td>
+              <td class="py-3 px-2.5 text-right ${reg.atrasadoValor > 0 ? 'text-rose-700 font-semibold' : 'text-slate-400'}">
+                ${reg.atrasadoBoletos} bol. — ${formatarMoedaBRL(reg.atrasadoValor)}
+              </td>
+              <td class="py-3 px-2.5 text-right text-slate-600">${formatarPercentual(reg.percentualRecebidoVenda)}</td>
+              <td class="py-3 px-2.5 text-right text-slate-700">${formatarMoedaBRL(reg.saldoAVencer)}</td>
+              <td class="py-3 px-4 min-w-[130px]">
+                <div class="flex items-center justify-end gap-2">
+                  <div class="w-16 h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full ${corBarra} rounded-full" style="width: ${Math.min(100, reg.percentualSistema)}%"></div>
+                  </div>
+                  <span class="text-xs font-bold w-11 text-right ${reg.vencidoValor > 0 ? 'text-marinho-900' : 'text-slate-400'}">
+                    ${formatarPercentual(reg.percentualSistema)}
+                  </span>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <article class="evitar-quebra bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <!-- Cabeçalho do Card da Viagem -->
+            <div class="bg-marinho-50 border-b border-slate-200 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-marinho-900 text-dourado-400 font-bold text-xs">
+                  V${viagem.id}
+                </span>
+                <div>
+                  <h3
+                    contenteditable="true"
+                    data-viagem-id="${viagem.id}"
+                    class="titulo-editavel text-base font-bold text-marinho-950 px-1 rounded inline-block"
+                    title="Clique para editar o nome/destino desta viagem"
+                  >${viagem.nome}</h3>
+                  <span class="no-print text-[11px] text-slate-400 ml-1">✎ editável</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${badgeStatus}
+                <span class="text-xs font-semibold text-marinho-800 bg-white border border-slate-200 px-2.5 py-1 rounded-full">
+                  Venda: ${formatarMoedaBRL(sub.totalVendido)}
+                </span>
+              </div>
+            </div>
+
+            <!-- Tabela Detalhada -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-600 uppercase tracking-wider border-b border-slate-200">
+                    <th class="py-2.5 px-4 font-semibold">Vendedor</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-right">Qtd</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-right">Venda</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-right">Ticket Médio</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-right">Quitado</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-right">Atrasado</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-right">% Rec. s/ Venda</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-right">Saldo a Vencer</th>
+                    <th class="py-2.5 px-4 font-semibold text-right">Adimpl. (Sist.)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${linhasVendedores}
+                </tbody>
+                <tfoot class="bg-dourado-50 border-t border-dourado-400/40 font-bold text-marinho-950">
+                  <tr>
+                    <td class="py-2.5 px-4">Subtotal — ${viagem.nome}</td>
+                    <td class="py-2.5 px-2.5 text-right">${formatarInteiro(sub.totalQuantidade)}</td>
+                    <td class="py-2.5 px-2.5 text-right">${formatarMoedaBRL(sub.totalVendido)}</td>
+                    <td class="py-2.5 px-2.5 text-right">${formatarMoedaBRL(sub.ticketMedio)}</td>
+                    <td class="py-2.5 px-2.5 text-right text-emerald-800">${sub.totalQuitadoBoletos} bol. — ${formatarMoedaBRL(sub.totalQuitadoValor)}</td>
+                    <td class="py-2.5 px-2.5 text-right text-rose-800">${sub.totalAtrasadoBoletos} bol. — ${formatarMoedaBRL(sub.totalAtrasadoValor)}</td>
+                    <td class="py-2.5 px-2.5 text-right">${formatarPercentual(sub.percQuitadoSobreVenda)}</td>
+                    <td class="py-2.5 px-2.5 text-right">${formatarMoedaBRL(sub.saldoAVencer)}</td>
+                    <td class="py-2.5 px-4 text-right">${sub.totalVencidoValor > 0 ? formatarPercentual(sub.adimplenciaGeral) : '0,0%'}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      /* Vincular eventos de edição inline nos títulos das viagens */
+      container.querySelectorAll('.titulo-editavel').forEach(el => {
+        el.addEventListener('blur', () => {
+          const id = Number(el.dataset.viagemId);
+          const textoAtual = el.textContent.trim();
+          if (textoAtual !== obterNomeViagem(id)) {
+            salvarNomeViagem(id, textoAtual);
+          }
+        });
+        el.addEventListener('keydown', (evento) => {
+          if (evento.key === 'Enter') {
+            evento.preventDefault();
+            el.blur();
+          }
+        });
+      });
+    }
+
+    /** Agrupa vendedores únicos e renderiza o Ranking Consolidado ordenável */
+    function renderizarRankingVendedores(viagensFiltradas) {
+      const tbody = document.getElementById('corpoTabelaRanking');
+      if (!tbody) return;
+
+      const mapaVendedores = new Map();
+
+      viagensFiltradas.forEach(viagem => {
+        viagem.registros.forEach(reg => {
+          if (!mapaVendedores.has(reg.vendedor)) {
+            mapaVendedores.set(reg.vendedor, {
+              vendedor: reg.vendedor,
+              viagens: [],
+              quantidade: 0,
+              venda: 0,
+              quitadoBoletos: 0,
+              quitadoValor: 0,
+              atrasadoBoletos: 0,
+              atrasadoValor: 0
+            });
+          }
+          const item = mapaVendedores.get(reg.vendedor);
+          item.viagens.push(`V${viagem.id}`);
+          item.quantidade += reg.quantidade;
+          item.venda += reg.venda;
+          item.quitadoBoletos += reg.quitadoBoletos;
+          item.quitadoValor += reg.quitadoValor;
+          item.atrasadoBoletos += reg.atrasadoBoletos;
+          item.atrasadoValor += reg.atrasadoValor;
+        });
+      });
+
+      const lista = Array.from(mapaVendedores.values()).map(item => {
+        const vencido = item.quitadoValor + item.atrasadoValor;
+        return {
+          ...item,
+          ticketMedio: item.quantidade > 0 ? item.venda / item.quantidade : 0,
+          adimplencia: vencido > 0 ? (item.quitadoValor / vencido) * 100 : -1,
+          saldoAVencer: Math.max(0, item.venda - vencido)
+        };
+      });
+
+      if (lista.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-500">Nenhum vendedor encontrado.</td></tr>`;
+        return;
+      }
+
+      /* Aplicar ordenação ativa */
+      const { coluna, direcao } = estadoApp.ordenacaoRanking;
+      const fator = direcao === 'asc' ? 1 : -1;
+
+      lista.sort((a, b) => {
+        if (coluna === 'vendedor') {
+          return a.vendedor.localeCompare(b.vendedor, 'pt-BR') * fator;
+        }
+        return (a[coluna] - b[coluna]) * fator;
+      });
+
+      tbody.innerHTML = lista.map((item, idx) => {
+        const multiplasViagens = item.viagens.length > 1;
+        return `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="py-3 px-3 text-center font-bold text-slate-400">${idx + 1}º</td>
+            <td class="py-3 px-4 font-semibold text-marinho-950">
+              <div class="flex flex-wrap items-center gap-2">
+                <span>${item.vendedor}</span>
+                ${multiplasViagens ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-dourado-100 text-dourado-600 border border-dourado-400/50">2 Viagens</span>` : ''}
+              </div>
+            </td>
+            <td class="py-3 px-3 text-xs text-slate-600">${item.viagens.join(' + ')}</td>
+            <td class="py-3 px-3 text-right text-slate-700">${formatarInteiro(item.quantidade)}</td>
+            <td class="py-3 px-3 text-right font-bold text-slate-900">${formatarMoedaBRL(item.venda)}</td>
+            <td class="py-3 px-3 text-right text-slate-600">${formatarMoedaBRL(item.ticketMedio)}</td>
+            <td class="py-3 px-3 text-right text-emerald-700 font-medium">${formatarMoedaBRL(item.quitadoValor)}</td>
+            <td class="py-3 px-3 text-right ${item.atrasadoValor > 0 ? 'text-rose-700 font-semibold' : 'text-slate-400'}">${formatarMoedaBRL(item.atrasadoValor)}</td>
+            <td class="py-3 px-3 text-right font-semibold ${item.adimplencia >= 0 ? 'text-marinho-800' : 'text-slate-400'}">
+              ${item.adimplencia >= 0 ? formatarPercentual(item.adimplencia) : '—'}
+            </td>
+            <td class="py-3 px-4 text-right text-slate-800">${formatarMoedaBRL(item.saldoAVencer)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       5. GRÁFICOS INTERATIVOS (CHART.JS COM FALLBACK GRACIOSO)
+       ========================================================================= */
+
+    /** Exibe fallback textual limpo caso a biblioteca Chart.js não carregue */
+    function renderizarFallbackGrafico(containerId, mensagem) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = `
+        <div class="h-full flex flex-col items-center justify-center text-center p-4 bg-slate-50 rounded-lg border border-dashed border-slate-300">
+          <p class="text-xs font-semibold text-marinho-900 mb-1">Gráfico indisponível offline</p>
+          <p class="text-xs text-slate-500">${mensagem}</p>
+        </div>
+      `;
+    }
+
+    /** Inicializa ou atualiza os 3 gráficos do painel */
+    function renderizarGraficos() {
+      if (typeof Chart === 'undefined') {
+        renderizarFallbackGrafico('containerGrafico1', 'Consulte o Quadro Resumo por Viagem abaixo.');
+        renderizarFallbackGrafico('containerGrafico2', 'Consulte o detalhamento da Viagem 5 abaixo.');
+        renderizarFallbackGrafico('containerGrafico3', 'Boneco 33,0% • Nivaldo 29,8% • João Paulo 17,8% • Daniel 15,7% • Luciano 3,8%.');
+        return;
+      }
+
+      try {
+        /* Destruir instâncias anteriores para evitar sobreposição */
+        Object.keys(estadoApp.graficos).forEach(chave => {
+          if (estadoApp.graficos[chave]) {
+            estadoApp.graficos[chave].destroy();
+            estadoApp.graficos[chave] = null;
+          }
+        });
+
+        /* Gráfico 1: Comparativo de Vendas por Viagem */
+        const labelsViagens = dadosViagens.map(v => obterNomeViagem(v.id));
+        const totaisViagens = dadosViagens.map(v => v.registros.reduce((acc, r) => acc + r.venda, 0));
+
+        estadoApp.graficos.vendas = new Chart(document.getElementById('graficoVendasViagem'), {
+          type: 'bar',
+          data: {
+            labels: labelsViagens,
+            datasets: [{
+              label: 'Total Vendido (R$)',
+              data: totaisViagens,
+              backgroundColor: ['#1e3f73', '#2b5494', '#162f56', '#c59b27', '#0f213d'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => formatarMoedaBRL(ctx.parsed.y)
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  font: { size: 10 },
+                  callback: val => 'R$ ' + (val / 1000).toFixed(0) + 'k'
+                }
+              },
+              x: { ticks: { font: { size: 10 } } }
+            }
+          }
+        });
+
+        /* Gráfico 2: Situação da Cobrança na Viagem 5 */
+        const viagem5 = dadosViagens.find(v => v.id === 5);
+        const labelsV5 = viagem5.registros.map(r => r.vendedor.split(' ')[0]);
+        const quitadosV5 = viagem5.registros.map(r => r.quitadoValor);
+        const atrasadosV5 = viagem5.registros.map(r => r.atrasadoValor);
+
+        estadoApp.graficos.viagem5 = new Chart(document.getElementById('graficoViagem5'), {
+          type: 'bar',
+          data: {
+            labels: labelsV5,
+            datasets: [
+              { label: 'Quitado (R$)', data: quitadosV5, backgroundColor: '#10b981', borderRadius: 4 },
+              { label: 'Atrasado (R$)', data: atrasadosV5, backgroundColor: '#e11d48', borderRadius: 4 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: ${formatarMoedaBRL(ctx.parsed.y)}`
+                }
+              }
+            },
+            scales: {
+              x: { stacked: true, ticks: { font: { size: 10 } } },
+              y: {
+                stacked: true,
+                beginAtZero: true,
+                ticks: {
+                  font: { size: 10 },
+                  callback: val => 'R$ ' + (val / 1000).toFixed(0) + 'k'
+                }
+              }
+            }
+          }
+        });
+
+        /* Gráfico 3: Distribuição dos Atrasos por Vendedor (Doughnut) */
+        const comAtraso = viagem5.registros
+          .filter(r => r.atrasadoValor > 0)
+          .sort((a, b) => b.atrasadoValor - a.atrasadoValor);
+        const totalAtrasos = comAtraso.reduce((acc, r) => acc + r.atrasadoValor, 0);
+
+        estadoApp.graficos.atrasos = new Chart(document.getElementById('graficoAtrasos'), {
+          type: 'doughnut',
+          data: {
+            labels: comAtraso.map(r => {
+              const pct = ((r.atrasadoValor / totalAtrasos) * 100).toFixed(1).replace('.', ',');
+              return `${r.vendedor} (${pct}%)`;
+            }),
+            datasets: [{
+              data: comAtraso.map(r => r.atrasadoValor),
+              backgroundColor: ['#be123c', '#0f213d', '#c59b27', '#2b5494', '#64748b'],
+              borderWidth: 2,
+              borderColor: '#ffffff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '58%',
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.label}: ${formatarMoedaBRL(ctx.parsed)}`
+                }
+              }
+            }
+          }
+        });
+      } catch (erro) {
+        console.error('Erro ao renderizar gráficos:', erro);
+        renderizarFallbackGrafico('containerGrafico1', 'Erro ao renderizar gráfico.');
+        renderizarFallbackGrafico('containerGrafico2', 'Erro ao renderizar gráfico.');
+        renderizarFallbackGrafico('containerGrafico3', 'Erro ao renderizar gráfico.');
+      }
+    }
+
+    /* =========================================================================
+       6. EXPORTAÇÃO DE DADOS (CSV E JSON)
+       ========================================================================= */
+
+    /** Gera e baixa arquivo CSV compatível com Excel (UTF-8 com BOM) */
+    function exportarRelatorioCSV() {
+      try {
+        const viagensFiltradas = obterViagensFiltradas();
+        const cabecalho = [
+          'Viagem', 'Vendedor', 'Quantidade', 'Venda (R$)', 'Ticket Medio (R$)',
+          'Quitado Boletos', 'Quitado Valor (R$)', 'Atrasado Boletos', 'Atrasado Valor (R$)',
+          'Adimplencia Sistema (%)', 'Recebido sobre Venda (%)', 'Saldo a Vencer (R$)'
+        ];
+
+        const linhas = [cabecalho.join(';')];
+        viagensFiltradas.forEach(viagem => {
+          viagem.registros.forEach(reg => {
+            linhas.push([
+              `"${viagem.nome}"`,
+              `"${reg.vendedor}"`,
+              reg.quantidade,
+              reg.venda.toFixed(2).replace('.', ','),
+              reg.ticketMedio.toFixed(2).replace('.', ','),
+              reg.quitadoBoletos,
+              reg.quitadoValor.toFixed(2).replace('.', ','),
+              reg.atrasadoBoletos,
+              reg.atrasadoValor.toFixed(2).replace('.', ','),
+              reg.percentualSistema.toFixed(1).replace('.', ','),
+              reg.percentualRecebidoVenda.toFixed(1).replace('.', ','),
+              reg.saldoAVencer.toFixed(2).replace('.', ',')
+            ].join(';'));
+          });
+        });
+
+        const blob = new Blob(['\uFEFF' + linhas.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        baixarArquivoBlob(blob, 'relatorio-vendas-cobrancas-02-12-2026.csv');
+        exibirNotificacao('Arquivo CSV exportado com sucesso.');
+      } catch (erro) {
+        console.error('Erro ao exportar CSV:', erro);
+        exibirNotificacao('Não foi possível exportar o CSV.');
+      }
+    }
+
+    /** Gera e baixa arquivo JSON estruturado com resumo e detalhamento */
+    function exportarRelatorioJSON() {
+      try {
+        const viagensFiltradas = obterViagensFiltradas();
+        const resumo = calcularResumoGeral(viagensFiltradas);
+        const payload = {
+          dataReferencia: DATA_REFERENCIA,
+          resumoConsolidado: resumo,
+          viagens: viagensFiltradas
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+        baixarArquivoBlob(blob, 'relatorio-vendas-cobrancas-02-12-2026.json');
+        exibirNotificacao('Arquivo JSON exportado com sucesso.');
+      } catch (erro) {
+        console.error('Erro ao exportar JSON:', erro);
+        exibirNotificacao('Não foi possível exportar o JSON.');
+      }
+    }
+
+    /** Auxiliar para disparar download de Blob no navegador */
+    function baixarArquivoBlob(blob, nomeArquivo) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = nomeArquivo;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    /* =========================================================================
+       7. CONTROLE DE FILTROS, ORDENAÇÃO E INICIALIZAÇÃO
+       ========================================================================= */
+
+    /** Atualiza o dropdown de viagens com os nomes atuais */
+    function popularSelectViagens() {
+      const select = document.getElementById('filtroViagem');
+      if (!select) return;
+      const valorAtual = select.value;
+      select.innerHTML = `<option value="todas">Todas as Viagens (1 a 5)</option>` +
+        dadosViagens.map(v => `<option value="${v.id}">${obterNomeViagem(v.id)}</option>`).join('');
+      select.value = valorAtual || 'todas';
+    }
+
+    /** Atualiza o indicador visual quando algum filtro está ativo */
+    function atualizarIndicadorFiltros(viagensFiltradas) {
+      const box = document.getElementById('indicadorFiltroAtivo');
+      const texto = document.getElementById('textoFiltroAtivo');
+      if (!box || !texto) return;
+
+      const temFiltro = estadoApp.filtroViagem !== 'todas' ||
+        estadoApp.filtroStatus !== 'todos' ||
+        estadoApp.filtroBusca.trim() !== '';
+
+      if (!temFiltro) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const totalReg = viagensFiltradas.reduce((acc, v) => acc + v.registros.length, 0);
+      texto.textContent = `Filtro ativo: exibindo ${totalReg} registro(s) em ${viagensFiltradas.length} viagem(ns).`;
+      box.classList.remove('hidden');
+    }
+
+    /** Orquestra a atualização completa de todos os painéis do relatório */
+    function atualizarRelatorio() {
+      const viagensFiltradas = obterViagensFiltradas();
+      const resumo = calcularResumoGeral(viagensFiltradas);
+
+      const subtitulo = document.getElementById('subtituloResumo');
+      if (subtitulo) {
+        subtitulo.textContent = `${resumo.totalViagens} Viagem(ns) | ${resumo.vendedoresUnicos} Vendedor(es) Único(s)`;
+      }
+
+      atualizarIndicadorFiltros(viagensFiltradas);
+      renderizarKpis(resumo);
+      renderizarTabelaResumoViagens(viagensFiltradas, resumo);
+      renderizarCardsViagens(viagensFiltradas);
+      renderizarRankingVendedores(viagensFiltradas);
+      renderizarGraficos();
+    }
+
+    /** Configura todos os listeners de interação do usuário */
+    function configurarEventos() {
+      document.getElementById('filtroViagem').addEventListener('change', (e) => {
+        estadoApp.filtroViagem = e.target.value;
+        atualizarRelatorio();
+      });
+
+      document.getElementById('filtroStatus').addEventListener('change', (e) => {
+        estadoApp.filtroStatus = e.target.value;
+        atualizarRelatorio();
+      });
+
+      document.getElementById('filtroBusca').addEventListener('input', (e) => {
+        estadoApp.filtroBusca = e.target.value;
+        atualizarRelatorio();
+      });
+
+      document.getElementById('btnLimparFiltros').addEventListener('click', () => {
+        estadoApp.filtroViagem = 'todas';
+        estadoApp.filtroStatus = 'todos';
+        estadoApp.filtroBusca = '';
+        document.getElementById('filtroViagem').value = 'todas';
+        document.getElementById('filtroStatus').value = 'todos';
+        document.getElementById('filtroBusca').value = '';
+        atualizarRelatorio();
+        exibirNotificacao('Filtros limpos.');
+      });
+
+      document.getElementById('btnExportarCSV').addEventListener('click', exportarRelatorioCSV);
+      document.getElementById('btnExportarJSON').addEventListener('click', exportarRelatorioJSON);
+
+      /* Ordenação clicável nas colunas do Ranking */
+      document.querySelectorAll('.th-ordenavel').forEach(th => {
+        th.addEventListener('click', () => {
+          const coluna = th.dataset.coluna;
+          if (estadoApp.ordenacaoRanking.coluna === coluna) {
+            estadoApp.ordenacaoRanking.direcao = estadoApp.ordenacaoRanking.direcao === 'asc' ? 'desc' : 'asc';
+          } else {
+            estadoApp.ordenacaoRanking.coluna = coluna;
+            estadoApp.ordenacaoRanking.direcao = coluna === 'vendedor' ? 'asc' : 'desc';
+          }
+
+          /* Atualizar setas indicadoras nos cabeçalhos */
+          document.querySelectorAll('.th-ordenavel .indicador-ordem').forEach(span => span.textContent = '');
+          const seta = estadoApp.ordenacaoRanking.direcao === 'asc' ? '▲' : '▼';
+          th.querySelector('.indicador-ordem').textContent = seta;
+
+          renderizarRankingVendedores(obterViagensFiltradas());
+        });
+      });
+    }
+
+    /** Inicialização segura após o carregamento do DOM */
+    document.addEventListener('DOMContentLoaded', () => {
+      carregarNomesViagens();
+      popularSelectViagens();
+      configurarEventos();
+      atualizarRelatorio();
+    });
+  </script>
+</body>
+</html>
