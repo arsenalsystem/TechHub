@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerador de Termo de Responsabilidade - Distribuidora Nobre</title>
+  <style>
+    :root {
+      --cor-fundo: #f3f4f6;
+      --cor-cartao: #ffffff;
+      --cor-texto: #111827;
+      --cor-texto-suave: #6b7280;
+      --cor-primaria: #163b2c;
+      --cor-borda: #d1d5db;
+      --cor-erro-fundo: #fef2f2;
+      --cor-erro-borda: #f87171;
+      --cor-erro-texto: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cor-fundo);
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--cor-texto);
+    }
+
+    .app {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Painel de preenchimento (oculto na impressão) */
+    .panel {
+      background: var(--cor-cartao);
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin: 0 0 5px;
+    }
+
+    .sub {
+      color: var(--cor-texto-suave);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .col-span-2 {
+      grid-column: span 2;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid var(--cor-borda);
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px rgba(22, 59, 44, 0.12);
+    }
+
+    .field input.campo-invalido {
+      border-color: var(--cor-erro-borda);
+      background-color: var(--cor-erro-fundo);
+    }
+
+    .alerta-erro {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--cor-erro-fundo);
+      border: 1px solid var(--cor-erro-borda);
+      color: var(--cor-erro-texto);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .alerta-erro.visivel {
+      display: block;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .primary {
+      background: var(--cor-primaria);
+      color: #ffffff;
+    }
+
+    .secondary {
+      background: #e5e7eb;
+      color: var(--cor-texto);
+    }
+
+    .notice {
+      font-size: 12px;
+      color: var(--cor-texto-suave);
+      margin-top: 8px;
+    }
+
+    /* Folha A4 do documento */
+    .paper {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 14mm 16mm;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+      font-family: "Times New Roman", Times, serif;
+      font-size: 11.3pt;
+      line-height: 1.28;
+    }
+
+    .paper h2 {
+      text-align: center;
+      font-size: 14pt;
+      margin: 0 0 16px;
+      text-transform: uppercase;
+    }
+
+    .paper h3 {
+      font-size: 11.5pt;
+      margin: 14px 0 7px;
+      text-transform: uppercase;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .paper p {
+      margin: 0 0 7px;
+      text-align: justify;
+    }
+
+    .paper .party {
+      margin: 8px 0;
+    }
+
+    .paper .rule {
+      border-top: 1px solid #aaaaaa;
+      margin: 13px 0;
+    }
+
+    .paper .roman {
+      margin-left: 18px;
+    }
+
+    .sign-date {
+      text-align: center !important;
+      margin: 20px 0 18px !important;
+    }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 16px;
+    }
+
+    .sign {
+      text-align: center;
+    }
+
+    .line {
+      border-top: 1px solid #111111;
+      margin-top: 45px;
+      padding-top: 5px;
+    }
+
+    .filled {
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .destaque-numerico {
+      font-weight: 700;
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .col-span-2 {
+        grid-column: span 1;
+      }
+
+      .paper {
+        width: 100%;
+        min-height: auto;
+        padding: 24px;
+      }
+
+      .sign-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .app {
+        padding: 0 8px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm 14mm;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      .app {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .panel {
+        display: none !important;
+      }
+
+      .paper {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        font-size: 10.5pt;
+        line-height: 1.22;
+      }
+
+      .paper h2 {
+        font-size: 13pt;
+        margin-bottom: 12px;
+      }
+
+      .paper h3 {
+        margin: 10px 0 5px;
+      }
+
+      .paper p {
+        margin-bottom: 5px;
+      }
+
+      .rule {
+        margin: 9px 0 !important;
+      }
+
+      .sign-grid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .sign-date {
+        margin: 15px 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="panel" aria-label="Formulário de preenchimento do termo">
+      <h1>Gerador de Termo de Responsabilidade — <span class="js-nome-fantasia">Distribuidora Nobre</span></h1>
+      <div class="sub">
+        Preencha os dados do responsável e a meta comercial. Cidade e data já vêm preenchidas com o padrão e podem ser alteradas.
+      </div>
+
+      <div class="grid">
+        <div class="field col-span-2">
+          <label for="campoNomeCompleto">Nome completo *</label>
+          <input id="campoNomeCompleto" autocomplete="name" placeholder="Ex.: João da Silva">
+        </div>
+
+        <div class="field">
+          <label for="campoCpf">CPF *</label>
+          <input id="campoCpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00">
+        </div>
+
+        <div class="field">
+          <label for="campoValorVale">Valor do vale *</label>
+          <input id="campoValorVale" inputmode="decimal" placeholder="R$ 0,00">
+        </div>
+
+        <div class="field">
+          <label for="campoMetaKg">Meta de vendas (kg) *</label>
+          <input id="campoMetaKg" inputmode="decimal" placeholder="Ex.: 500">
+        </div>
+
+        <div class="field">
+          <label for="campoPrazoDias">Prazo da meta (dias) *</label>
+          <input id="campoPrazoDias" inputmode="numeric" maxlength="4" placeholder="Ex.: 15">
+        </div>
+
+        <div class="field col-span-2">
+          <label for="campoPeriodoEspecifico">Dias / Período específico (opcional)</label>
+          <input id="campoPeriodoEspecifico" placeholder="Ex.: de 01/03/2026 a 15/03/2026 ou segundas a sextas">
+        </div>
+
+        <div class="field col-span-2">
+          <label for="campoCidade">Cidade</label>
+          <input id="campoCidade" value="Juazeiro do Norte - CE" placeholder="Cidade - UF">
+        </div>
+
+        <div class="field col-span-2">
+          <label for="campoDataReferencia">Data de referência</label>
+          <input id="campoDataReferencia" type="date">
+        </div>
+      </div>
+
+      <div id="caixaErroValidacao" class="alerta-erro" role="alert" aria-live="polite"></div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="botaoBaixarPdf">Baixar / Salvar em PDF</button>
+        <button type="button" class="btn secondary" id="botaoLimparFormulario">Limpar</button>
+      </div>
+
+      <div class="notice">
+        Ao clicar em “Baixar / Salvar em PDF”, será aberta a janela de impressão do navegador. Selecione “Salvar como PDF”.
+      </div>
+    </section>
+
+    <article class="paper" id="documento">
+      <h2>TERMO DE RESPONSABILIDADE, RECEBIMENTO DE MERCADORIAS, VALORES E PRESTAÇÃO DE CONTAS</h2>
+
+      <p>Pelo presente instrumento particular, de um lado:</p>
+      <p class="party">
+        <strong class="js-razao-social">DISTRIBUIDORA NOBRE DE PRODUTOS AGROPECUARIOS LTDA</strong>, pessoa jurídica de direito privado, inscrita no CNPJ sob nº <strong class="js-cnpj">58.877.959/0001-90</strong>, nome fantasia <strong class="js-nome-fantasia-maiusculo">DISTRIBUIDORA NOBRE</strong>, doravante denominada simplesmente <strong>CONTRATANTE</strong>;
+      </p>
+
+      <p>e, de outro:</p>
+      <p class="party">
+        <strong>RESPONSÁVEL:</strong> <span class="filled js-nome">________________________________________</span><br>
+        <strong>CPF:</strong> <span class="filled js-cpf">____________________________</span>
+      </p>
+
+      <p>doravante denominado simplesmente <strong>RESPONSÁVEL</strong>;</p>
+      <p>firmam o presente <strong>TERMO DE RESPONSABILIDADE, RECEBIMENTO DE MERCADORIAS, VALORES E PRESTAÇÃO DE CONTAS</strong>, mediante as condições seguintes.</p>
+
+      <div class="rule"></div>
+
+      <h3>1. DO OBJETO</h3>
+      <p><strong>1.1.</strong> O presente Termo tem por objeto estabelecer a responsabilidade do RESPONSÁVEL sobre os valores, mercadorias, recursos e demais bens que lhe forem confiados pela CONTRATANTE para realização das atividades de venda externa de <strong>suplemento mineral para gado</strong>.</p>
+      <p><strong>1.2.</strong> O RESPONSÁVEL declara estar ciente de que ficará responsável pela guarda, controle, utilização, comercialização e prestação de contas de todos os valores e mercadorias que receber durante o respectivo ciclo de vendas.</p>
+
+      <div class="rule"></div>
+
+      <h3>2. DO VALE DE ADIANTAMENTO</h3>
+      <p><strong>2.1.</strong> O RESPONSÁVEL declara receber da CONTRATANTE, neste ato, a título de <strong>vale de adiantamento</strong>, o valor de: <span class="destaque-numerico js-valor">R$ ____________________</span>.</p>
+      <p><strong>2.2.</strong> O valor recebido possui natureza de <strong>adiantamento por conta das comissões futuras</strong>, não constituindo remuneração definitiva no momento de sua entrega.</p>
+      <p><strong>2.3.</strong> O RESPONSÁVEL reconhece expressamente que o valor do vale permanecerá como crédito da CONTRATANTE enquanto não for integralmente compensado pelas comissões efetivamente apuradas em seu favor.</p>
+      <p><strong>2.4.</strong> As comissões apuradas serão utilizadas prioritariamente para amortização e quitação do vale recebido.</p>
+      <p><strong>2.5.</strong> Enquanto as comissões acumuladas não forem suficientes para compensar integralmente o valor do vale, o RESPONSÁVEL permanecerá responsável pelo respectivo saldo perante a CONTRATANTE.</p>
+      <p><strong>2.6.</strong> O RESPONSÁVEL assume responsabilidade pela guarda, utilização e prestação de contas dos valores que lhe forem adiantados.</p>
+
+      <div class="rule"></div>
+
+      <h3>3. DA RESPONSABILIDADE PELAS MERCADORIAS</h3>
+      <p><strong>3.1.</strong> O RESPONSÁVEL será responsável por todas as mercadorias que lhe forem entregues ou atribuídas pela CONTRATANTE para comercialização.</p>
+      <p><strong>3.2.</strong> A quantidade e os valores das mercadorias poderão ser comprovados por romaneios, relatórios, recibos, sistema eletrônico ou outros documentos e meios de controle utilizados pela CONTRATANTE.</p>
+      <p><strong>3.3.</strong> Compete ao RESPONSÁVEL realizar o controle das mercadorias <strong>recebidas, vendidas, devolvidas e remanescentes</strong>, mantendo a correta contabilização da movimentação dos produtos sob sua responsabilidade.</p>
+      <p><strong>3.4.</strong> O RESPONSÁVEL deverá devolver à CONTRATANTE, ao final do ciclo, todas as mercadorias não comercializadas que permanecerem sob sua responsabilidade.</p>
+      <p><strong>3.5.</strong> Eventuais diferenças ou faltas de mercadoria serão apuradas na prestação de contas, respondendo o RESPONSÁVEL pelas diferenças decorrentes de sua ação ou omissão, ressalvadas situações comprovadamente não imputáveis a ele.</p>
+
+      <div class="rule"></div>
+
+      <h3>4. DAS VENDAS E DOS VALORES RECEBIDOS</h3>
+      <p><strong>4.1.</strong> O RESPONSÁVEL deverá prestar contas de todas as vendas realizadas durante o respectivo ciclo.</p>
+      <p><strong>4.2.</strong> Todos os valores provenientes da comercialização das mercadorias pertencem à CONTRATANTE, ressalvadas as comissões efetivamente apuradas e as despesas operacionais expressamente autorizadas.</p>
+      <p><strong>4.3.</strong> Os valores provenientes das <strong>vendas à vista</strong> serão destinados prioritariamente ao custeio das despesas necessárias à continuidade da operação de venda externa.</p>
+      <p><strong>4.4.</strong> Enquanto o RESPONSÁVEL possuir saldo devedor referente ao vale inicial, adiantamentos adicionais ou qualquer outro valor regularmente apurado perante a CONTRATANTE, fica expressamente vedado:</p>
+      <p class="roman">
+        I – apropriar-se dos valores provenientes das vendas à vista;<br>
+        II – considerar unilateralmente tais valores como comissão;<br>
+        III – utilizar os valores para despesas pessoais;<br>
+        IV – reter valores pertencentes à CONTRATANTE; ou<br>
+        V – dar aos valores recebidos destinação diferente daquela prevista neste Termo ou expressamente autorizada pela CONTRATANTE.
+      </p>
+      <p><strong>4.5.</strong> Qualquer utilização excepcional dos recursos dependerá de autorização expressa da CONTRATANTE.</p>
+
+      <div class="rule"></div>
+
+      <h3>5. DAS DESPESAS DA OPERAÇÃO</h3>
+      <p><strong>5.1.</strong> Os valores provenientes das vendas à vista poderão ser utilizados para custeio das despesas necessárias à operação comercial, incluindo, quando aplicáveis, <strong>combustível, alimentação, hospedagem, pedágios, deslocamentos e demais despesas diretamente relacionadas à viagem e às vendas</strong>.</p>
+      <p><strong>5.2.</strong> A utilização desses recursos para despesas da operação não transfere ao RESPONSÁVEL a propriedade dos valores, permanecendo obrigatória sua contabilização na prestação de contas.</p>
+      <p><strong>5.3.</strong> Caso os valores provenientes das vendas à vista sejam insuficientes para manutenção das despesas necessárias à operação, a CONTRATANTE poderá enviar recursos adicionais ao RESPONSÁVEL.</p>
+      <p><strong>5.4.</strong> Os recursos adicionais enviados pela CONTRATANTE também permanecerão sujeitos à prestação de contas.</p>
+      <p><strong>5.5.</strong> O RESPONSÁVEL deverá apresentar, quando solicitado, comprovantes, recibos ou justificativas das despesas realizadas.</p>
+
+      <div class="rule"></div>
+
+      <h3>6. DA PRESTAÇÃO DE CONTAS</h3>
+      <p><strong>6.1.</strong> O RESPONSÁVEL obriga-se a prestar contas de todos os recursos, mercadorias e valores que estiverem ou tenham estado sob sua responsabilidade.</p>
+      <p><strong>6.2.</strong> A prestação de contas deverá considerar, conforme aplicável:</p>
+      <p class="roman">
+        I – mercadorias recebidas; II – mercadorias vendidas; III – mercadorias devolvidas; IV – mercadorias remanescentes; V – vendas realizadas à vista; VI – vendas realizadas a prazo; VII – valores recebidos; VIII – despesas realizadas; IX – recursos adicionais enviados pela CONTRATANTE; X – comissões apuradas; XI – valor do vale de adiantamento; XII – saldo do vale ainda não compensado; e XIII – eventuais diferenças financeiras ou de estoque.
+      </p>
+      <p><strong>6.3.</strong> A simples devolução das mercadorias, retorno da viagem ou interrupção das atividades não implica quitação automática das responsabilidades assumidas pelo RESPONSÁVEL.</p>
+
+      <div class="rule"></div>
+
+      <h3>7. DA QUITAÇÃO DO VALE E ENCERRAMENTO DO CICLO</h3>
+      <p><strong>7.1.</strong> As comissões efetivamente apuradas em favor do RESPONSÁVEL serão compensadas prioritariamente com o valor do vale de adiantamento.</p>
+      <p><strong>7.2.</strong> Para que o ciclo seja considerado integralmente encerrado, deverá ser realizada a prestação de contas final e quitado eventual saldo devedor existente perante a CONTRATANTE.</p>
+      <p><strong>7.3.</strong> Caso as comissões apuradas sejam inferiores ao valor do vale recebido, o RESPONSÁVEL continuará obrigado pela diferença existente.</p>
+      <p><strong>7.4.</strong> O RESPONSÁVEL deverá quitar integralmente o saldo remanescente do vale para que seja concluído o respectivo ciclo e concedida a correspondente quitação financeira, ressalvadas outras obrigações eventualmente pendentes.</p>
+      <p><strong>7.5.</strong> A interrupção das atividades, desistência, retorno da viagem ou encerramento das vendas não extingue eventual saldo devedor.</p>
+
+      <div class="rule"></div>
+
+      <h3>8. DA DESISTÊNCIA E MULTA</h3>
+      <p><strong>8.1.</strong> Caso o RESPONSÁVEL desista, abandone ou interrompa voluntariamente o ciclo antes de sua regular conclusão e permaneça saldo devedor referente ao vale recebido, deverá restituir o respectivo saldo à CONTRATANTE.</p>
+      <p><strong>8.2.</strong> Na hipótese prevista acima, será acrescida <strong>multa de 20% (vinte por cento) sobre o saldo devedor a ser restituído</strong>.</p>
+      <p><strong>8.3.</strong> A multa não substitui a obrigação principal, sendo devidos o saldo pendente e a multa correspondente.</p>
+      <p><strong>8.4.</strong> A multa não será aplicada quando o encerramento decorrer de iniciativa da CONTRATANTE sem falta imputável ao RESPONSÁVEL, caso fortuito ou força maior devidamente comprovados ou mediante acordo expresso entre as partes.</p>
+
+      <div class="rule"></div>
+
+      <h3>9. DA RESPONSABILIDADE POR VALORES E BENS</h3>
+      <p><strong>9.1.</strong> O RESPONSÁVEL reconhece que todos os valores, mercadorias e demais recursos recebidos da CONTRATANTE permanecerão sujeitos à prestação de contas até sua regular destinação, devolução ou compensação.</p>
+      <p><strong>9.2.</strong> Nenhum adiantamento financeiro poderá ser considerado automaticamente como remuneração, comissão ou patrimônio definitivo do RESPONSÁVEL.</p>
+      <p><strong>9.3.</strong> O RESPONSÁVEL deverá zelar pelas mercadorias, valores e demais bens que estiverem sob sua guarda.</p>
+      <p><strong>9.4.</strong> Eventuais prejuízos decorrentes de dolo, culpa, negligência, imprudência ou descumprimento das obrigações assumidas neste Termo serão devidamente apurados.</p>
+      <p>
+        <strong>9.5.</strong> O RESPONSÁVEL assume responsabilidade pela qualidade e regularidade das vendas por ele realizadas, devendo observar os critérios, preços, prazos e condições comerciais estabelecidos pela CONTRATANTE. Nas vendas realizadas a prazo, caberá ao RESPONSÁVEL orientar corretamente o cliente acerca das condições de pagamento e realizar o acompanhamento e a cobrança dos valores nos respectivos vencimentos, comunicando à CONTRATANTE eventuais atrasos, dificuldades de recebimento ou outras ocorrências relevantes.
+        <br><br>
+        O RESPONSÁVEL deverá ainda realizar a coleta, conferência e registro correto dos dados do cliente necessários à identificação, faturamento, controle e posterior cobrança, incluindo nome completo ou razão social, CPF ou CNPJ, endereço, telefone e demais informações solicitadas pela CONTRATANTE, responsabilizando-se pela exatidão das informações por ele fornecidas ou cadastradas.
+        <br><br>
+        A realização da venda sem a observância desses procedimentos, inclusive com dados incorretos, incompletos ou insuficientes para identificação e cobrança do cliente, será objeto de apuração na prestação de contas, especialmente quando resultar em prejuízo ou impossibilidade de cobrança para a CONTRATANTE.
+      </p>
+
+      <div class="rule"></div>
+
+      <h3>10. DA CIÊNCIA E ACEITAÇÃO</h3>
+      <p><strong>10.1.</strong> O RESPONSÁVEL declara ter lido, compreendido e aceitado integralmente as condições estabelecidas neste Termo, especialmente quanto:</p>
+      <p class="roman">
+        I – à natureza do vale recebido; II – à obrigação de compensação ou devolução do saldo; III – à responsabilidade pelas mercadorias recebidas; IV – à obrigação de prestação de contas; V – à destinação dos valores provenientes das vendas à vista; VI – à responsabilidade pelos recursos adicionais recebidos; VII – à necessidade de quitação das pendências para encerramento do ciclo; VIII – à multa de 20% aplicável em caso de desistência nas condições previstas neste Termo; e IX – às condições comerciais de venda e à meta de volume em quilogramas estabelecidas neste instrumento.
+      </p>
+      <p><strong>10.2.</strong> A prestação de contas somente será considerada concluída após a conferência e apuração dos valores, mercadorias e demais obrigações relacionadas ao respectivo ciclo.</p>
+
+      <div class="rule"></div>
+
+      <h3>11. DAS CONDIÇÕES DE VENDA, PRAZOS, PARCELAMENTO E LIMITE DE PRODUTOS</h3>
+      <p><strong>11.1.</strong> O RESPONSÁVEL deverá observar rigorosamente as condições comerciais estabelecidas pela CONTRATANTE para cada venda, especialmente quanto aos prazos de pagamento, quantidade de parcelas, quantidade de produtos e necessidade de entrada.</p>
+      <p><strong>11.2.</strong> Nas vendas realizadas em parcela única, o prazo para vencimento da primeira e única parcela <strong>não poderá ultrapassar 60 (sessenta) dias</strong> contados da data da venda.</p>
+      <p><strong>11.3.</strong> Nas vendas parceladas, a quantidade máxima permitida será de <strong>4 (quatro) parcelas</strong>, sendo vedada a realização de vendas em quantidade superior sem autorização expressa da CONTRATANTE.</p>
+      <p><strong>11.4.</strong> Para <strong>1 (um) pacote de suplemento mineral de 10 kg</strong>, o parcelamento máximo permitido será de <strong>3 (três) parcelas</strong>, observadas as demais condições comerciais estabelecidas pela CONTRATANTE.</p>
+      <p><strong>11.5.</strong> A partir da aquisição de <strong>2 (dois) produtos</strong>, o parcelamento poderá ser realizado em até <strong>4 (quatro) parcelas</strong>, desde que respeitados os demais limites de prazo e as condições comerciais estabelecidas pela CONTRATANTE.</p>
+      <p><strong>11.6.</strong> Fica estabelecido o limite máximo de <strong>4 (quatro) baldes por cliente</strong> para vendas realizadas a prazo ou parceladas.</p>
+      <p><strong>11.7.</strong> Caso o cliente solicite a aquisição de quantidade superior a <strong>4 (quatro) baldes</strong>, a venda somente poderá ser realizada mediante o pagamento de <strong>entrada</strong>, em valor e condições previamente autorizados pela CONTRATANTE, ficando o saldo remanescente sujeito às condições de pagamento por ela estabelecidas.</p>
+      <p><strong>11.8.</strong> É expressamente vedado ao RESPONSÁVEL conceder, por iniciativa própria, prazo superior a 60 (sessenta) dias, parcelamento superior a 4 (quatro) parcelas, quantidade superior a 4 (quatro) baldes por cliente sem entrada, ou qualquer outra condição comercial diversa daquela autorizada pela CONTRATANTE.</p>
+      <p><strong>11.9.</strong> O descumprimento das condições previstas nesta cláusula, especialmente a concessão de prazo ou parcelamento não autorizado, venda de quantidade superior ao limite estabelecido sem a respectiva entrada ou alteração indevida das condições comerciais, será objeto de apuração pela CONTRATANTE, podendo o RESPONSÁVEL responder pelos prejuízos eventualmente decorrentes da operação, observadas as demais disposições deste Termo.</p>
+
+      <div class="rule"></div>
+
+      <h3>12. DA META DE VENDAS E PRAZO DO CICLO</h3>
+      <p>
+        <strong>12.1.</strong> Fica estabelecida, como meta comercial para o respectivo ciclo de vendas, a comercialização de
+        <span class="destaque-numerico js-meta-kg">__________ kg</span> de suplemento mineral para gado no prazo de
+        <span class="destaque-numerico js-prazo-dias">____ dias</span><span class="js-periodo-especifico"></span>.
+      </p>
+      <p><strong>12.2.</strong> O acompanhamento do volume efetivamente comercializado será realizado com base nos romaneios, pedidos, comprovantes de entrega, relatórios e prestação de contas conferidos pela CONTRATANTE.</p>
+      <p><strong>12.3.</strong> Caso ocorram imprevistos operacionais, climáticos, logísticos ou de mercado que impactem o cumprimento da meta no prazo definido, o RESPONSÁVEL deverá comunicar a CONTRATANTE oportunamente para alinhamento do ciclo.</p>
+      <p><strong>12.4.</strong> O desempenho em relação à meta estabelecida será considerado pela CONTRATANTE na avaliação comercial e na definição da continuidade dos ciclos futuros, sem prejuízo das demais obrigações de prestação de contas, devolução de mercadorias e quitação de saldo previstas neste Termo.</p>
+
+      <div class="rule"></div>
+
+      <p>E, por estar de acordo com todas as condições acima, o RESPONSÁVEL firma o presente <strong>Termo de Responsabilidade</strong>.</p>
+      <p class="sign-date">
+        <span class="js-cidade">Juazeiro do Norte - CE</span>, <span class="js-data">____ de __________ de ____</span>.
+      </p>
+
+      <div class="sign-grid">
+        <div class="sign">
+          <strong>CONTRATANTE</strong>
+          <div class="line">
+            <span class="js-razao-social">DISTRIBUIDORA NOBRE DE PRODUTOS AGROPECUARIOS LTDA</span><br>
+            CNPJ: <span class="js-cnpj">58.877.959/0001-90</span><br>
+            Assinatura
+          </div>
+        </div>
+
+        <div class="sign">
+          <strong>RESPONSÁVEL</strong>
+          <div class="line">
+            <span class="filled js-nome">________________________________</span><br>
+            CPF: <span class="js-cpf">________________</span><br>
+            Valor do vale: <span class="destaque-numerico js-valor">R$ __________</span><br>
+            Meta: <span class="destaque-numerico js-meta-resumo">__________ kg em ____ dias</span><br>
+            Assinatura
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    /**
+     * CONFIGURAÇÃO DA EMPRESA CONTRATANTE
+     * Centralize alterações cadastrais aqui para atualizar todo o documento de uma única vez.
+     */
+    const CONFIGURACAO_CONTRATANTE = Object.freeze({
+      razaoSocial: 'DISTRIBUIDORA NOBRE DE PRODUTOS AGROPECUARIOS LTDA',
+      nomeFantasia: 'Distribuidora Nobre',
+      cnpj: '58.877.959/0001-90',
+      cidadePadrao: 'Juazeiro do Norte - CE'
+    });
+
+    const PLACEHOLDERS_DOCUMENTO = Object.freeze({
+      nome: '________________________________________',
+      cpf: '____________________________',
+      valor: 'R$ ____________________',
+      metaKg: '__________ kg',
+      prazoDias: '____ dias',
+      data: '____ de __________ de ____'
+    });
+
+    const MESES_POR_EXTENSO = Object.freeze([
+      'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+      'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'
+    ]);
+
+    /**
+     * MÓDULO 1: FORMATADORES E CONVERSORES
+     * Funções puras responsáveis apenas por transformar valores de entrada em texto formatado.
+     */
+    function obterDataAtualFormatoIso() {
+      const dataAtual = new Date();
+      const ano = dataAtual.getFullYear();
+      const mes = String(dataAtual.getMonth() + 1).padStart(2, '0');
+      const dia = String(dataAtual.getDate()).padStart(2, '0');
+      return `${ano}-${mes}-${dia}`;
+    }
+
+    function formatarDataPorExtenso(dataIso) {
+      if (!dataIso || !/^\d{4}-\d{2}-\d{2}$/.test(dataIso)) {
+        return PLACEHOLDERS_DOCUMENTO.data;
+      }
+
+      const [ano, mes, dia] = dataIso.split('-').map(Number);
+      const nomeMes = MESES_POR_EXTENSO[mes - 1];
+
+      if (!nomeMes) {
+        return PLACEHOLDERS_DOCUMENTO.data;
+      }
+
+      return `${dia} de ${nomeMes} de ${ano}`;
+    }
+
+    function aplicarMascaraCpf(textoBruto) {
+      const digitos = textoBruto.replace(/\D/g, '').slice(0, 11);
+      return digitos
+        .replace(/(\d{3})(\d)/, '$1.$2')
+        .replace(/(\d{3})(\d)/, '$1.$2')
+        .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    }
+
+    function aplicarMascaraMoedaBrl(textoBruto) {
+      const centavosSomenteDigitos = textoBruto.replace(/\D/g, '');
+      if (!centavosSomenteDigitos) {
+        return '';
+      }
+
+      const valorDecimal = Number(centavosSomenteDigitos) / 100;
+      return valorDecimal.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+    }
+
+    function sanitizarEntradaDecimalKg(textoBruto) {
+      // Permite apenas dígitos e uma única vírgula ou ponto para frações de quilograma.
+      const somentePermitidos = textoBruto.replace(/[^\d.,]/g, '').replace('.', ',');
+      const partes = somentePermitidos.split(',');
+
+      if (partes.length <= 1) {
+        return partes[0];
+      }
+
+      return `${partes[0]},${partes.slice(1).join('').slice(0, 2)}`;
+    }
+
+    function converterTextoKgParaNumero(textoKg) {
+      if (!textoKg) {
+        return NaN;
+      }
+      return Number(textoKg.replace(/\./g, '').replace(',', '.'));
+    }
+
+    function formatarMetaKgParaDocumento(textoKg) {
+      const valorNumerico = converterTextoKgParaNumero(textoKg);
+      if (!Number.isFinite(valorNumerico) || valorNumerico <= 0) {
+        return PLACEHOLDERS_DOCUMENTO.metaKg;
+      }
+
+      const numeroFormatado = valorNumerico.toLocaleString('pt-BR', {
+        maximumFractionDigits: 2
+      });
+      return `${numeroFormatado} kg`;
+    }
+
+    function formatarPrazoDiasParaDocumento(textoDias) {
+      const quantidadeDias = Number(textoDias);
+      if (!Number.isInteger(quantidadeDias) || quantidadeDias <= 0) {
+        return PLACEHOLDERS_DOCUMENTO.prazoDias;
+      }
+
+      const rotuloUnidade = quantidadeDias === 1 ? 'dia' : 'dias';
+      return `${quantidadeDias} ${rotuloUnidade}`;
+    }
+
+    /**
+     * MÓDULO 2: VALIDAÇÃO DE DADOS
+     * Garante integridade cadastral antes da geração do PDF.
+     */
+    function validarDigitosVerificadoresCpf(cpfFormatado) {
+      const cpfNumerico = cpfFormatado.replace(/\D/g, '');
+
+      // Rejeita tamanhos incorretos e sequências repetidas (ex.: 111.111.111-11).
+      if (cpfNumerico.length !== 11 || /^(\d)\1{10}$/.test(cpfNumerico)) {
+        return false;
+      }
+
+      const calcularDigito = (base, pesoInicial) => {
+        let soma = 0;
+        for (let indice = 0; indice < base.length; indice += 1) {
+          soma += Number(base[indice]) * (pesoInicial - indice);
+        }
+        const resto = (soma * 10) % 11;
+        return resto === 10 ? 0 : resto;
+      };
+
+      const primeiroDigito = calcularDigito(cpfNumerico.slice(0, 9), 10);
+      const segundoDigito = calcularDigito(cpfNumerico.slice(0, 10), 11);
+
+      return (
+        primeiroDigito === Number(cpfNumerico[9]) &&
+        segundoDigito === Number(cpfNumerico[10])
+      );
+    }
+
+    function validarCamposObrigatorios(campos) {
+      const erros = [];
+
+      if (!campos.nomeCompleto.value.trim()) {
+        erros.push({ campo: campos.nomeCompleto, mensagem: 'Informe o nome completo do responsável.' });
+      }
+
+      if (!validarDigitosVerificadoresCpf(campos.cpf.value)) {
+        erros.push({ campo: campos.cpf, mensagem: 'Informe um CPF válido com 11 dígitos.' });
+      }
+
+      if (!campos.valorVale.value.trim()) {
+        erros.push({ campo: campos.valorVale, mensagem: 'Informe o valor do vale de adiantamento.' });
+      }
+
+      const metaKgNumerica = converterTextoKgParaNumero(campos.metaKg.value);
+      if (!Number.isFinite(metaKgNumerica) || metaKgNumerica <= 0) {
+        erros.push({ campo: campos.metaKg, mensagem: 'Informe uma meta de vendas (kg) maior que zero.' });
+      }
+
+      const prazoDiasNumerico = Number(campos.prazoDias.value);
+      if (!Number.isInteger(prazoDiasNumerico) || prazoDiasNumerico <= 0) {
+        erros.push({ campo: campos.prazoDias, mensagem: 'Informe o prazo da meta em dias (número inteiro maior que zero).' });
+      }
+
+      return erros;
+    }
+
+    /**
+     * MÓDULO 3: MANIPULAÇÃO DE DOM E RENDERIZAÇÃO
+     * Responsável apenas por ler/escrever elementos na interface.
+     */
+    function obterElementoObrigatorio(idElemento) {
+      const elemento = document.getElementById(idElemento);
+      if (!elemento) {
+        throw new Error(`Elemento obrigatório não encontrado no DOM: #${idElemento}`);
+      }
+      return elemento;
+    }
+
+    function preencherTextoEmTodos(seletorCss, conteudoTexto) {
+      document.querySelectorAll(seletorCss).forEach((elemento) => {
+        elemento.textContent = conteudoTexto;
+      });
+    }
+
+    function aplicarDadosContratanteNoDocumento() {
+      preencherTextoEmTodos('.js-razao-social', CONFIGURACAO_CONTRATANTE.razaoSocial);
+      preencherTextoEmTodos('.js-cnpj', CONFIGURACAO_CONTRATANTE.cnpj);
+      preencherTextoEmTodos('.js-nome-fantasia', CONFIGURACAO_CONTRATANTE.nomeFantasia);
+      preencherTextoEmTodos('.js-nome-fantasia-maiusculo', CONFIGURACAO_CONTRATANTE.nomeFantasia.toUpperCase());
+    }
+
+    function limparErrosVisuais(campos, caixaErro) {
+      Object.values(campos).forEach((campo) => campo.classList.remove('campo-invalido'));
+      caixaErro.textContent = '';
+      caixaErro.classList.remove('visivel');
+    }
+
+    function exibirErrosValidacao(erros, caixaErro) {
+      erros.forEach(({ campo }) => campo.classList.add('campo-invalido'));
+      caixaErro.innerHTML = erros.map(({ mensagem }) => `• ${mensagem}`).join('<br>');
+      caixaErro.classList.add('visivel');
+      erros[0].campo.focus();
+    }
+
+    function atualizarPreVisualizacaoDocumento(campos) {
+      const nomeFormatado = campos.nomeCompleto.value.trim() || PLACEHOLDERS_DOCUMENTO.nome;
+      const cpfFormatado = campos.cpf.value.trim() || PLACEHOLDERS_DOCUMENTO.cpf;
+      const valorFormatado = campos.valorVale.value.trim() || PLACEHOLDERS_DOCUMENTO.valor;
+      const cidadeFormatada = campos.cidade.value.trim() || CONFIGURACAO_CONTRATANTE.cidadePadrao;
+      const dataFormatada = formatarDataPorExtenso(campos.dataReferencia.value);
+
+      const metaKgFormatada = formatarMetaKgParaDocumento(campos.metaKg.value);
+      const prazoDiasFormatado = formatarPrazoDiasParaDocumento(campos.prazoDias.value);
+      const periodoInformado = campos.periodoEspecifico.value.trim();
+
+      // Só inclui o complemento de período/dias específicos quando o usuário preencher o campo opcional.
+      const complementoPeriodo = periodoInformado ? ` (${periodoInformado})` : '';
+      const resumoMetaAssinatura = `${metaKgFormatada} em ${prazoDiasFormatado}${complementoPeriodo}`;
+
+      preencherTextoEmTodos('.js-nome', nomeFormatado);
+      preencherTextoEmTodos('.js-cpf', cpfFormatado);
+      preencherTextoEmTodos('.js-valor', valorFormatado);
+      preencherTextoEmTodos('.js-cidade', cidadeFormatada);
+      preencherTextoEmTodos('.js-data', dataFormatada);
+      preencherTextoEmTodos('.js-meta-kg', metaKgFormatada);
+      preencherTextoEmTodos('.js-prazo-dias', prazoDiasFormatado);
+      preencherTextoEmTodos('.js-periodo-especifico', complementoPeriodo);
+      preencherTextoEmTodos('.js-meta-resumo', resumoMetaAssinatura);
+    }
+
+    /**
+     * MÓDULO 4: INICIALIZAÇÃO E EVENTOS
+     * Conecta as interações do usuário aos módulos de formatação, validação e renderização.
+     */
+    function inicializarAplicacao() {
+      try {
+        const campos = {
+          nomeCompleto: obterElementoObrigatorio('campoNomeCompleto'),
+          cpf: obterElementoObrigatorio('campoCpf'),
+          valorVale: obterElementoObrigatorio('campoValorVale'),
+          metaKg: obterElementoObrigatorio('campoMetaKg'),
+          prazoDias: obterElementoObrigatorio('campoPrazoDias'),
+          periodoEspecifico: obterElementoObrigatorio('campoPeriodoEspecifico'),
+          cidade: obterElementoObrigatorio('campoCidade'),
+          dataReferencia: obterElementoObrigatorio('campoDataReferencia')
+        };
+
+        const caixaErro = obterElementoObrigatorio('caixaErroValidacao');
+        const botaoBaixarPdf = obterElementoObrigatorio('botaoBaixarPdf');
+        const botaoLimparFormulario = obterElementoObrigatorio('botaoLimparFormulario');
+
+        const sincronizarTela = () => {
+          limparErrosVisuais(campos, caixaErro);
+          atualizarPreVisualizacaoDocumento(campos);
+        };
+
+        // Configuração inicial da página
+        aplicarDadosContratanteNoDocumento();
+        campos.cidade.value = CONFIGURACAO_CONTRATANTE.cidadePadrao;
+        campos.dataReferencia.value = obterDataAtualFormatoIso();
+        atualizarPreVisualizacaoDocumento(campos);
+
+        // Eventos com formatação em tempo real
+        campos.nomeCompleto.addEventListener('input', sincronizarTela);
+        campos.periodoEspecifico.addEventListener('input', sincronizarTela);
+        campos.cidade.addEventListener('input', sincronizarTela);
+        campos.dataReferencia.addEventListener('change', sincronizarTela);
+
+        campos.cpf.addEventListener('input', () => {
+          campos.cpf.value = aplicarMascaraCpf(campos.cpf.value);
+          sincronizarTela();
+        });
+
+        campos.valorVale.addEventListener('input', () => {
+          campos.valorVale.value = aplicarMascaraMoedaBrl(campos.valorVale.value);
+          sincronizarTela();
+        });
+
+        campos.metaKg.addEventListener('input', () => {
+          campos.metaKg.value = sanitizarEntradaDecimalKg(campos.metaKg.value);
+          sincronizarTela();
+        });
+
+        campos.prazoDias.addEventListener('input', () => {
+          campos.prazoDias.value = campos.prazoDias.value.replace(/\D/g, '');
+          sincronizarTela();
+        });
+
+        // Ação de geração de PDF via impressão do navegador
+        botaoBaixarPdf.addEventListener('click', () => {
+          limparErrosVisuais(campos, caixaErro);
+          const erros = validarCamposObrigatorios(campos);
+
+          if (erros.length > 0) {
+            exibirErrosValidacao(erros, caixaErro);
+            return;
+          }
+
+          atualizarPreVisualizacaoDocumento(campos);
+          document.title = `Termo de Responsabilidade - ${CONFIGURACAO_CONTRATANTE.nomeFantasia} - ${campos.nomeCompleto.value.trim()}`;
+          window.print();
+        });
+
+        // Ação de limpeza do formulário
+        botaoLimparFormulario.addEventListener('click', () => {
+          campos.nomeCompleto.value = '';
+          campos.cpf.value = '';
+          campos.valorVale.value = '';
+          campos.metaKg.value = '';
+          campos.prazoDias.value = '';
+          campos.periodoEspecifico.value = '';
+          campos.cidade.value = CONFIGURACAO_CONTRATANTE.cidadePadrao;
+          campos.dataReferencia.value = obterDataAtualFormatoIso();
+          sincronizarTela();
+          campos.nomeCompleto.focus();
+        });
+      } catch (erro) {
+        console.error('Falha ao inicializar o gerador de termo:', erro);
+      }
+    }
+
+    inicializarAplicacao();
+  </script>
+</body>
+</html>
