@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PROAPEC — Disparo WhatsApp de Boletos</title>
+  <title>coperAgro — Disparo WhatsApp de Boletos</title>
   <style>
     :root {
       --cor-primaria: #0f3d5e;
@@ -380,7 +380,7 @@
   <div class="container">
     <header class="cabecalho">
       <div>
-        <h1>PROAPEC — Envio de Boletos via WhatsApp</h1>
+        <h1>coperAgro — Envio de Boletos via WhatsApp</h1>
         <p>Clique no botão verde para abrir a conversa diretamente com o cliente e a mensagem pronta.</p>
       </div>
       <div class="resumo-contadores">
@@ -436,9 +436,9 @@
 
   <script>
     // Chave de armazenamento local para manter o histórico de clientes já acionados
-    const CHAVE_STORAGE_ENVIADOS = "proapec_whatsapp_enviados_v1";
+    const CHAVE_STORAGE_ENVIADOS = "coperAgro_whatsapp_enviados_v1";
 
-    // Base de clientes fornecida pelo escritório PROAPEC
+    // Base de clientes fornecida pelo escritório coperAgro
     const CLIENTES_BASE = [
   {
     "data_venda": "13/12/2026",
@@ -903,7 +903,7 @@
     }
 
     /**
-     * Monta o texto da mensagem do escritório PROAPEC com o nome do cliente em MAIÚSCULO
+     * Monta o texto da mensagem do escritório coperAgro com o nome do cliente em MAIÚSCULO
      * e formatação nativa do WhatsApp (*negrito*).
      */
     function montarMensagemWhatsApp(clienteProcessado) {
@@ -929,7 +929,7 @@
       return [
         `Olá, ${nomeMaiusculo}! Tudo bem?`,
         "",
-        `Aqui é do escritório da *PROAPEC*. Estamos entrando em contato para confirmar a sua compra realizada com o vendedor *${clienteProcessado.vendedor}* (Ficha nº ${clienteProcessado.numeroFicha}) e informar que ${textoBoletosGerados}.`,
+        `Aqui é do escritório da *coperAgro*. Estamos entrando em contato para confirmar a sua compra realizada com o vendedor *${clienteProcessado.vendedor}* (Ficha nº ${clienteProcessado.numeroFicha}) e informar que ${textoBoletosGerados}.`,
         "",
         "Confira os detalhes do seu parcelamento:",
         `• *Valor total:* ${clienteProcessado.valorFormatado} (${textoParcelamento})`,
