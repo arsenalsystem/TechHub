@@ -1,25 +1,30 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>coperAgro — Disparo WhatsApp de Boletos</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cobranças via WhatsApp</title>
   <style>
+    /* Tokens visuais neutros e claros pensados para leitura rápida no celular */
     :root {
-      --cor-primaria: #0f3d5e;
-      --cor-primaria-clara: #165582;
-      --cor-whatsapp: #16a34a;
-      --cor-whatsapp-hover: #15803d;
-      --cor-fundo: #f1f5f9;
-      --cor-cartao: #ffffff;
-      --cor-borda: #cbd5e1;
-      --cor-texto: #0f172a;
-      --cor-texto-suave: #475569;
-      --cor-alerta-bg: #fef3c7;
-      --cor-alerta-texto: #92400e;
-      --cor-alerta-borda: #f59e0b;
-      --cor-enviado-bg: #ecfdf5;
-      --cor-enviado-borda: #86efac;
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --accent: #15803d;
+      --accent-hover: #166534;
+      --accent-soft: #ecfdf5;
+      --accent-border: #bbf7d0;
+      --sent-bg: #f1f5f9;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --badge-bg: #e2e8f0;
+      --badge-text: #334155;
+      --danger: #b91c1c;
+      --radius: 10px;
     }
 
     * {
@@ -29,1234 +34,1021 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--cor-fundo);
-      color: var(--cor-texto);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.45;
-      padding: 16px;
+      padding: 12px;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1100px;
       margin: 0 auto;
     }
 
-    .cabecalho {
-      background: linear-gradient(135deg, var(--cor-primaria), var(--cor-primaria-clara));
-      color: #ffffff;
-      padding: 20px 24px;
-      border-radius: 14px;
-      margin-bottom: 16px;
+    /* Cabeçalho e filtros */
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-top {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.15);
-    }
-
-    .cabecalho h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-    }
-
-    .cabecalho p {
-      font-size: 0.9rem;
-      opacity: 0.9;
-      margin-top: 4px;
-    }
-
-    .resumo-contadores {
-      display: flex;
-      gap: 10px;
       flex-wrap: wrap;
-    }
-
-    .contador-pill {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 10px;
-      padding: 8px 14px;
-      text-align: center;
-      min-width: 88px;
-    }
-
-    .contador-pill strong {
-      display: block;
-      font-size: 1.2rem;
-      line-height: 1.2;
-    }
-
-    .contador-pill span {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      opacity: 0.9;
-    }
-
-    .painel-controles {
-      background: var(--cor-cartao);
-      border: 1px solid var(--cor-borda);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .linha-filtros {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr auto;
       gap: 10px;
-      align-items: center;
+      margin-bottom: 12px;
     }
 
-    .campo-input,
-    .campo-select {
+    .header h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .controls {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+    }
+
+    input[type="search"],
+    select,
+    textarea {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid var(--cor-borda);
+      border: 1px solid var(--border);
       border-radius: 8px;
+      font-family: inherit;
       font-size: 0.92rem;
-      color: var(--cor-texto);
-      background: #ffffff;
+      background: var(--surface);
+      color: var(--text);
     }
 
-    .campo-input:focus,
-    .campo-select:focus {
-      outline: 2px solid var(--cor-primaria-clara);
-      border-color: var(--cor-primaria-clara);
+    input[type="search"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--accent-border);
+      border-color: var(--accent);
     }
 
-    .linha-opcoes {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-top: 8px;
-      border-top: 1px solid #e2e8f0;
-      font-size: 0.88rem;
-      color: var(--cor-texto-suave);
+    /* Seção retrátil de configurações e importação CSV */
+    details.config-box {
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
     }
 
-    .checkbox-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    details.config-box summary {
       cursor: pointer;
-      user-select: none;
-      font-weight: 500;
-      color: var(--cor-texto);
-    }
-
-    .checkbox-label input {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--cor-primaria);
-      cursor: pointer;
-    }
-
-    .btn-secundario {
-      background: #ffffff;
-      color: var(--cor-texto);
-      border: 1px solid var(--cor-borda);
-      padding: 9px 14px;
-      border-radius: 8px;
       font-size: 0.86rem;
       font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease;
+      color: var(--text-muted);
+      user-select: none;
+      padding: 4px 0;
     }
 
-    .btn-secundario:hover {
-      background: #f8fafc;
-    }
-
-    .lista-clientes {
+    .config-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      grid-template-columns: 1fr;
       gap: 14px;
+      margin-top: 10px;
     }
 
-    .cartao-cliente {
-      background: var(--cor-cartao);
-      border: 1px solid var(--cor-borda);
-      border-radius: 12px;
-      padding: 16px;
+    @media (min-width: 768px) {
+      .config-grid {
+        grid-template-columns: 1.5fr 1fr;
+      }
+    }
+
+    .config-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .config-help {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .config-actions {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
     }
 
-    .cartao-cliente.enviado {
-      background: var(--cor-enviado-bg);
-      border-color: var(--cor-enviado-borda);
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
     }
 
-    .topo-cartao {
-      display: flex;
+    .btn-secondary:hover {
+      background: var(--border);
+    }
+
+    .btn-danger-outline {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .csv-upload-box {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .csv-input {
+      width: 100%;
+      font-size: 0.84rem;
+      margin-top: 6px;
+    }
+
+    /* Mensagem de feedback discreta (substitui alert/confirm) */
+    .feedback-bar {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-bar.visivel {
+      display: flex;
+    }
+
+    .feedback-bar.sucesso {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+    }
+
+    .feedback-bar.aviso {
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      color: var(--warn-text);
+    }
+
+    /* Tabela (Desktop) */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      text-align: left;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 0.9rem;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr.enviado {
+      background: var(--sent-bg);
+    }
+
+    tbody tr.enviado .nome-cliente {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .nome-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .nome-cliente {
-      font-size: 0.98rem;
       font-weight: 700;
-      color: var(--cor-primaria);
-      word-break: break-word;
+      color: var(--text);
     }
 
-    .badge-status {
+    .badge-parcelas {
+      background: var(--badge-bg);
+      color: var(--badge-text);
       font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 3px 8px;
+      font-weight: 600;
+      padding: 2px 7px;
       border-radius: 999px;
       white-space: nowrap;
-      border: 1px solid transparent;
     }
 
-    .badge-pendente {
-      background: #e2e8f0;
-      color: #334155;
+    .descricao {
+      color: var(--text-muted);
+      font-size: 0.85rem;
     }
 
-    .badge-enviado {
-      background: #dcfce7;
-      color: #166534;
-      border-color: #86efac;
+    .vencimento {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
-    .meta-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 10px;
-      font-size: 0.84rem;
-      color: var(--cor-texto-suave);
+    .valor {
+      font-weight: 700;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
-    .meta-grid strong {
-      color: var(--cor-texto);
-    }
-
-    .alerta-telefone {
-      background: var(--cor-alerta-bg);
-      color: var(--cor-alerta-texto);
-      border: 1px solid var(--cor-alerta-borda);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .box-parcelas {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.82rem;
-      color: var(--cor-texto);
-    }
-
-    .cartao-cliente.enviado .box-parcelas {
-      background: rgba(255, 255, 255, 0.75);
-    }
-
-    .acoes-cartao {
+    .acoes {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: auto;
-      padding-top: 4px;
-    }
-
-    .btn-whatsapp {
-      flex: 1;
-      min-width: 170px;
-      display: inline-flex;
-      justify-content: center;
       align-items: center;
       gap: 8px;
-      background: var(--cor-whatsapp);
+      white-space: nowrap;
+    }
+
+    .btn-whats {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--accent);
       color: #ffffff;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
+      font-weight: 600;
+      font-size: 0.86rem;
       padding: 10px 14px;
       border-radius: 8px;
-      transition: background 0.15s ease;
-      text-align: center;
+      min-height: 44px;
+      transition: background-color 0.15s ease;
     }
 
-    .btn-whatsapp:hover {
-      background: var(--cor-whatsapp-hover);
+    .btn-whats:hover {
+      background: var(--accent-hover);
     }
 
-    .btn-acao-menor {
-      background: #ffffff;
-      color: var(--cor-texto);
-      border: 1px solid var(--cor-borda);
-      padding: 10px 11px;
+    .btn-status {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
       border-radius: 8px;
+      padding: 10px 12px;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      min-height: 44px;
     }
 
-    .btn-acao-menor:hover {
-      background: #f1f5f9;
+    .btn-status.marcado {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
     }
 
-    .preview-mensagem {
-      display: none;
-      white-space: pre-wrap;
-      background: #f8fafc;
-      border: 1px dashed var(--cor-borda);
-      border-radius: 8px;
-      padding: 10px;
+    .badge-sem-numero {
+      display: inline-block;
+      background: var(--warn-bg);
+      color: var(--warn-text);
       font-size: 0.8rem;
-      color: #1e293b;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    .preview-mensagem.visivel {
-      display: block;
-    }
-
-    .estado-vazio {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 36px 16px;
-      background: var(--cor-cartao);
-      border: 1px dashed var(--cor-borda);
-      border-radius: 12px;
-      color: var(--cor-texto-suave);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 0.86rem;
       font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 999;
+      padding: 8px 12px;
+      border-radius: 8px;
     }
 
-    .toast.ativo {
-      opacity: 1;
-      transform: translateY(0);
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
     }
 
-    @media (max-width: 820px) {
-      .linha-filtros {
-        grid-template-columns: 1fr;
+    /* Layout Mobile-First em cartões verticais (sem rolagem horizontal) */
+    @media (max-width: 768px) {
+      .table-wrap {
+        background: transparent;
+        border: none;
+        box-shadow: none;
       }
-    }
 
-    @media (max-width: 480px) {
-      body {
-        padding: 10px;
+      table, thead, tbody, tr, td {
+        display: block;
+        width: 100%;
       }
-      .lista-clientes {
-        grid-template-columns: 1fr;
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      }
+
+      tbody td {
+        border: none;
+        padding: 4px 0;
+      }
+
+      tbody td[data-label]::before {
+        content: attr(data-label) ": ";
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      tbody td.col-nome {
+        font-size: 0.98rem;
+        padding-bottom: 8px;
+        margin-bottom: 6px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      tbody td.col-nome::before,
+      tbody td.col-acoes::before {
+        content: none;
+      }
+
+      tbody td.col-acoes {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      .acoes {
+        width: 100%;
+      }
+
+      .btn-whats {
+        flex: 1;
+        font-size: 0.94rem;
+      }
+
+      .badge-sem-numero {
+        width: 100%;
+        text-align: center;
       }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="cabecalho">
-      <div>
-        <h1>coperAgro — Envio de Boletos via WhatsApp</h1>
-        <p>Clique no botão verde para abrir a conversa diretamente com o cliente e a mensagem pronta.</p>
+    <header class="header">
+      <div class="header-top">
+        <h1>Cobranças via WhatsApp</h1>
+        <div class="stats" id="resumoTotais"></div>
       </div>
-      <div class="resumo-contadores">
-        <div class="contador-pill">
-          <strong id="total-clientes">0</strong>
-          <span>Total</span>
-        </div>
-        <div class="contador-pill">
-          <strong id="total-pendentes">0</strong>
-          <span>Pendentes</span>
-        </div>
-        <div class="contador-pill">
-          <strong id="total-enviados">0</strong>
-          <span>Enviados</span>
-        </div>
+
+      <div class="controls">
+        <input type="search" id="campoBusca" placeholder="Buscar por cliente, descrição ou vencimento..." aria-label="Buscar registros">
+        <select id="filtroStatus" aria-label="Filtrar por status">
+          <option value="todos">Todos os registros</option>
+          <option value="pendentes">Pendentes</option>
+          <option value="enviados">Já cobrados</option>
+          <option value="sem_telefone">Sem celular</option>
+        </select>
+        <select id="ordemLista" aria-label="Ordenar lista">
+          <option value="original">Ordem original</option>
+          <option value="vencimento_asc">Vencimento mais antigo</option>
+          <option value="vencimento_desc">Vencimento mais recente</option>
+          <option value="valor_desc">Maior valor</option>
+          <option value="nome_asc">Nome (A-Z)</option>
+        </select>
       </div>
+
+      <details class="config-box">
+        <summary>Personalizar mensagem / Carregar CSV</summary>
+        <div class="config-grid">
+          <div>
+            <label class="config-label" for="modeloMensagem">Modelo da mensagem</label>
+            <p class="config-help">Variáveis disponíveis: {NOME}, {DESCRICAO}, {VENCIMENTO}, {VALOR}</p>
+            <textarea id="modeloMensagem" rows="6"></textarea>
+            <div class="config-actions">
+              <button type="button" class="btn-secondary" id="btnRestaurarModelo">Restaurar padrão</button>
+              <button type="button" class="btn-secondary btn-danger-outline" id="btnLimparEnviados">Zerar marcações de enviados</button>
+            </div>
+          </div>
+
+          <div class="csv-upload-box">
+            <label class="config-label" for="inputCsv">Carregar novo arquivo CSV</label>
+            <p class="config-help">Selecione um arquivo .csv para converter em JSON e atualizar a lista na hora no navegador.</p>
+            <input type="file" id="inputCsv" class="csv-input" accept=".csv,text/csv">
+            <div class="config-actions">
+              <button type="button" class="btn-secondary" id="btnRestaurarListaInicial">Voltar para lista original (68)</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Barra de feedback e confirmação inline sem uso de alert() ou confirm() -->
+      <div class="feedback-bar" id="barraFeedback" role="status" aria-live="polite"></div>
     </header>
 
-    <section class="painel-controles" aria-label="Filtros e configurações">
-      <div class="linha-filtros">
-        <input
-          type="search"
-          id="campo-busca"
-          class="campo-input"
-          placeholder="Buscar por cliente, ficha, telefone ou CPF..."
-        />
-        <select id="filtro-vendedor" class="campo-select" aria-label="Filtrar por vendedor">
-          <option value="TODOS">Todos os vendedores</option>
-        </select>
-        <select id="filtro-envio" class="campo-select" aria-label="Filtrar por status de envio">
-          <option value="TODOS">Todos (pendentes + enviados)</option>
-          <option value="PENDENTES">Somente pendentes</option>
-          <option value="ENVIADOS">Somente enviados</option>
-        </select>
-        <button type="button" id="btn-limpar-enviados" class="btn-secundario">
-          Resetar enviados
-        </button>
-      </div>
-
-      <div class="linha-opcoes">
-        <label class="checkbox-label">
-          <input type="checkbox" id="toggle-nono-digito" checked />
-          Adicionar automaticamente o 9º dígito em telefones cadastrados com 8 dígitos
-        </label>
-        <span id="info-filtrados"></span>
-      </div>
-    </section>
-
-    <main id="lista-clientes" class="lista-clientes" aria-live="polite"></main>
+    <main class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Descrição</th>
+            <th>Vencimento</th>
+            <th>Valor</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody id="corpoTabela"></tbody>
+      </table>
+      <div class="empty-state" id="estadoVazio" hidden>Nenhum registro encontrado para os filtros aplicados.</div>
+    </main>
   </div>
 
-  <div id="toast-aviso" class="toast" role="status"></div>
-
   <script>
-    // Chave de armazenamento local para manter o histórico de clientes já acionados
-    const CHAVE_STORAGE_ENVIADOS = "coperAgro_whatsapp_enviados_v1";
+    // Dados iniciais dos 68 registros de "Cobrança ramom.csv" já convertidos em JSON
+    const DADOS_INICIAIS = [
+      {"id":1,"nome":"ADONISMAR MARQUES GUEDES","celular":"89999252244","vencimento":"14/12/2026","valor":167.0,"descricao":"Parcela 1 de 2. VENDA BRDS-2026 - EDYCLEITON - 48"},
+      {"id":2,"nome":"TIAGO SANTOS DA SILVA","celular":"89981184530","vencimento":"13/12/2026","valor":300.0,"descricao":"Parcela 1 de 3. VENDA BRDS-2026 - EDYCLEITON - 46"},
+      {"id":3,"nome":"JOSE RUFINO FORTALEZA MARTINS","celular":"94992044643","vencimento":"12/12/2026","valor":250.0,"descricao":"Parcela 1 de 4. VENDA BRDS-2026 - EDYCLEITON - 04"},
+      {"id":4,"nome":"VALERIA MOURA DE CASTRO","celular":"62991291627","vencimento":"12/12/2026","valor":525.0,"descricao":"Parcela 1 de 2. VENDA BRDS-2026 - GIL-TO - 03"},
+      {"id":5,"nome":"DOMINGOS ALVES LISBOA","celular":"77998151659","vencimento":"15/12/2026","valor":210.0,"descricao":"Parcela 1 de 3. VENDA BRDS-2026 - GILSON - 35"},
+      {"id":6,"nome":"BENEDITO EUZEBIO DA COSTA","celular":"89988039051","vencimento":"15/12/2026","valor":316.66,"descricao":"Parcela 1 de 3. VENDA BRDS-2026 - GILSON - 27"},
+      {"id":7,"nome":"GEROLINDA MARIA DA SILVA","celular":"89999930852","vencimento":"10/12/2026","valor":350.0,"descricao":"Parcela 1 de 1. VENDA BRDS-2026 - GILSON - 19"},
+      {"id":8,"nome":"MARIA BORGES DOS SANTOS","celular":"89988182413","vencimento":"10/12/2026","valor":240.0,"descricao":"Parcela 1 de 2. VENDA BRDS-2026 - GILSON - 14"},
+      {"id":9,"nome":"ADRIANO RODRIGUES DA SILVA","celular":"89981097691","vencimento":"15/12/2026","valor":200.0,"descricao":"Parcela 1 de 3. VENDA 8001-2026 - RICARDO JUNIOR - 08"},
+      {"id":10,"nome":"WELTON DOS SANTOS REIS","celular":"63991033612","vencimento":"17/12/2026","valor":350.0,"descricao":"Parcela 1 de 4. VENDA 7001-2026 - ELISSON - 03"},
+      {"id":11,"nome":"EFIGENIO DA COSTA LEITE","celular":"63999283884","vencimento":"10/12/2026","valor":350.0,"descricao":"Parcela 1 de 2. VENDA 2002 - 2026 - GILSON - 50"},
+      {"id":12,"nome":"JOSE FERREIRA DE MATOS","celular":"63993020865","vencimento":"10/12/2026","valor":271.42,"descricao":"Parcela 1 de 7. VENDA 2002 - 2026 - GILSON - 47"},
+      {"id":13,"nome":"RILDO PEREIRA DA SILVA","celular":"63984392078","vencimento":"10/12/2026","valor":600.0,"descricao":"Parcela 1 de 2. VENDA 2002 - 2026 - GILSON - 44"},
+      {"id":14,"nome":"GONSALO DA SILVA","celular":"98984440496","vencimento":"06/12/2026","valor":175.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - BONECO - 77"},
+      {"id":15,"nome":"ANGELO COSTA LEITE","celular":"98991223290","vencimento":"10/12/2026","valor":175.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - BONECO - 90"},
+      {"id":16,"nome":"ELESBAO DOS SANTOS DA HORA","celular":"98984845390","vencimento":"10/12/2026","valor":175.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - DANIEL PAULINO - 49"},
+      {"id":17,"nome":"CRISTIANE RIBEIRO VAZ","celular":"98981320677","vencimento":"13/12/2026","valor":175.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - BONECO - 71"},
+      {"id":18,"nome":"SEBASTIAO MARTINS DOS REIS","celular":"","vencimento":"15/12/2026","valor":233.33,"descricao":"Parcela 1 de 6. VENDA 2002 - 2026 - GILSON - 27"},
+      {"id":19,"nome":"GENILSON FRANCA COSTA","celular":"98984143293","vencimento":"15/12/2026","valor":233.33,"descricao":"Parcela 1 de 3. VENDA 5001-2026 - DANIEL PAULINO - 44"},
+      {"id":20,"nome":"JOSENALDO DOS SANTOS PIMENTA","celular":"98999702648","vencimento":"15/12/2026","valor":175.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - BONECO - 64"},
+      {"id":21,"nome":"ROBERVAL RODRIGUES","celular":"98984630766","vencimento":"10/12/2026","valor":175.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - BONECO - 59"},
+      {"id":22,"nome":"RAIMUNDO NONATO SANTOS FERRAZ","celular":"98989107219","vencimento":"10/12/2026","valor":175.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - BONECO - 57"},
+      {"id":23,"nome":"JOSE INALDO PINHEIRO ARAUJO","celular":"98984856711","vencimento":"10/12/2026","valor":250.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - BONECO - 56"},
+      {"id":24,"nome":"OCLENIR DE JESUS MENESES","celular":"98991597217","vencimento":"10/12/2026","valor":175.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - BONECO - 54"},
+      {"id":25,"nome":"SANDRA MARIA SA","celular":"98985327911","vencimento":"10/12/2026","valor":166.66,"descricao":"Parcela 1 de 3. VENDA 5001-2026 - DANIEL PAULINO - 43"},
+      {"id":26,"nome":"ANA LOURDES SOARES PIMENTA","celular":"98984418434","vencimento":"10/12/2026","valor":250.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - BONECO - 53"},
+      {"id":27,"nome":"RAIMUNDO NONATO FILHO","celular":"63999352872","vencimento":"05/12/2026","valor":240.0,"descricao":"Parcela 1 de 5. VENDA 2002 - 2026 - GILSON - 23"},
+      {"id":28,"nome":"GUILHERME BENTO DA GLORIA","celular":"66981177635","vencimento":"05/12/2026","valor":320.0,"descricao":"Parcela 1 de 5. VENDA 6001-2026 - ANDERSON - 12"},
+      {"id":29,"nome":"EDVALDO BEZERRA DA SILVA","celular":"82998353238","vencimento":"05/12/2026","valor":350.0,"descricao":"Parcela 1 de 4. VENDA 5001-2026 - JOAO PAULO - 52"},
+      {"id":30,"nome":"JOSE DO SOCORRO PINHEIRO FERNANDES","celular":"98985215146","vencimento":"05/12/2026","valor":300.0,"descricao":"Parcela 1 de 4. VENDA 5001-2026 - DANIEL PAULINO - 38"},
+      {"id":31,"nome":"NEEMIAS BAYMA DA COSTA","celular":"98981733801","vencimento":"10/12/2026","valor":300.0,"descricao":"Parcela 1 de 4. VENDA 5001-2026 - NIVALDO - 34"},
+      {"id":32,"nome":"JOSE PAVAO MELO","celular":"98987812214","vencimento":"14/12/2026","valor":233.33,"descricao":"Parcela 1 de 3. VENDA 5001-2026 - NIVALDO - 33"},
+      {"id":33,"nome":"JOAQUIM FARIAS FERREIRA","celular":"98981854684","vencimento":"08/12/2026","valor":233.33,"descricao":"Parcela 1 de 3. VENDA 5001-2026 - DANIEL PAULINO - 33"},
+      {"id":34,"nome":"ANTONIO PEDRO AMARAL SILVA","celular":"98970227929","vencimento":"10/12/2026","valor":300.0,"descricao":"Parcela 2 de 4. VENDA 5001-2026 - NIVALDO - 30"},
+      {"id":35,"nome":"FRANCISCO LEITE COSTA","celular":"98984385846","vencimento":"10/12/2026","valor":233.33,"descricao":"Parcela 2 de 3. VENDA 5001-2026 - DANIEL PAULINO - 29"},
+      {"id":36,"nome":"LINDOMAR COSTA SANTOS","celular":"98985632313","vencimento":"20/11/2026","valor":300.0,"descricao":"Parcela 1 de 4. VENDA 5001-2026 - LUCIANO - 04"},
+      {"id":37,"nome":"JOSE AUGUSTO DOS SANTOS DE OLIVEIRA","celular":"98985494457","vencimento":"10/12/2026","valor":233.33,"descricao":"Parcela 2 de 3. VENDA 5001-2026 - DANIEL PAULINO - 27"},
+      {"id":38,"nome":"GILRAN GUIMARAES AZEVEDO","celular":"98985027993","vencimento":"05/12/2026","valor":233.33,"descricao":"Parcela 2 de 3. VENDA 5001-2026 - DANIEL PAULINO - 26"},
+      {"id":39,"nome":"RAIMUNDO NERES SEGUINS PINHEIRO","celular":"98983395195","vencimento":"05/12/2026","valor":1750.0,"descricao":"Parcela 2 de 4. VENDA 5001-2026 - JOAO PAULO - 48"},
+      {"id":40,"nome":"CLEUDENIR DE JESUS AZEVEDO","celular":"98981971161","vencimento":"10/12/2026","valor":340.0,"descricao":"Parcela 2 de 5. VENDA 5001-2026 - NIVALDO - 27"},
+      {"id":41,"nome":"KESSIO SILVA LOPES","celular":"98982414492","vencimento":"05/12/2026","valor":233.33,"descricao":"Parcela 2 de 3. VENDA 5001-2026 - DANIEL PAULINO - 23"},
+      {"id":42,"nome":"MARIA DA CONCEICAO PEREIRA","celular":"98981743950","vencimento":"22/11/2026","valor":175.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - BONECO - 33"},
+      {"id":43,"nome":"ERNESTO MARTINS PEREIRA","celular":"98984068139","vencimento":"17/12/2026","valor":175.0,"descricao":"Parcela 2 de 2. VENDA 5001-2026 - BONECO - 30"},
+      {"id":44,"nome":"ERNESTO MARTINS PEREIRA","celular":"98984068139","vencimento":"17/11/2026","valor":175.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - BONECO - 30"},
+      {"id":45,"nome":"MARCELINO PEDRO PINHEIRO FILHO","celular":"98985357904","vencimento":"15/12/2026","valor":300.0,"descricao":"Parcela 2 de 4. VENDA 5001-2026 - NIVALDO - 23"},
+      {"id":46,"nome":"JOCINEY PINTO GOMES","celular":"98970223744","vencimento":"10/12/2026","valor":166.66,"descricao":"Parcela 1 de 3. VENDA 5001-2026 - DANIEL PAULINO - 20"},
+      {"id":47,"nome":"JOSE DE RIBAMAR DA SILVA","celular":"98984039833","vencimento":"20/11/2026","valor":166.66,"descricao":"Parcela 1 de 3. VENDA 5001-2026 - NIVALDO - 18"},
+      {"id":48,"nome":"FABIO JUNIOR DOS REIS SOUSA","celular":"98984781612","vencimento":"05/12/2026","valor":233.33,"descricao":"Parcela 1 de 3. VENDA 5001-2026 - JOAO PAULO - 31"},
+      {"id":49,"nome":"JOAO LIBORIO DE MELO","celular":"98984676656","vencimento":"15/12/2026","valor":700.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - JOAO PAULO - 30"},
+      {"id":50,"nome":"ISMAEL CARDOSO BOAZ","celular":"98985030853","vencimento":"10/12/2026","valor":300.0,"descricao":"Parcela 1 de 4. VENDA 5001-2026 - DANIEL PAULINO - 19"},
+      {"id":51,"nome":"ANA PINHEIRO DOS SANTOS","celular":"35998696447","vencimento":"30/11/2026","valor":300.0,"descricao":"Parcela 1 de 4. VENDA 5001-2026 - BONECO - 21"},
+      {"id":52,"nome":"IDENILTON SOARES DE OLIVEIRA","celular":"98985961666","vencimento":"10/12/2026","valor":233.33,"descricao":"Parcela 2 de 3. VENDA 5001-2026 - NIVALDO - 15"},
+      {"id":53,"nome":"JOSE LUIS ARAUJO DINIZ","celular":"98985230926","vencimento":"08/12/2026","valor":300.0,"descricao":"Parcela 2 de 4. VENDA 5001-2026 - NIVALDO - 11"},
+      {"id":54,"nome":"MARTINHO COSTA FILHO","celular":"98970010389","vencimento":"08/12/2026","valor":166.66,"descricao":"Parcela 2 de 3. VENDA 5001-2026 - NIVALDO - 09"},
+      {"id":55,"nome":"MARTINHO COSTA FILHO","celular":"98970010389","vencimento":"08/11/2026","valor":166.66,"descricao":"Parcela 1 de 3. VENDA 5001-2026 - NIVALDO - 09"},
+      {"id":56,"nome":"MARIA DOS REIS SINEIRO","celular":"98981065148","vencimento":"05/12/2026","valor":250.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - JOAO PAULO - 29"},
+      {"id":57,"nome":"JOSE RAIMUNDO MONTEIRO","celular":"98981716120","vencimento":"06/12/2026","valor":300.0,"descricao":"Parcela 1 de 4. VENDA 5001-2026 - JOAO PAULO - 19"},
+      {"id":58,"nome":"LOURIVAL DE JESUS ARAUJO","celular":"98984737817","vencimento":"30/11/2026","valor":250.0,"descricao":"Parcela 2 de 2. VENDA 5001-2026 - BONECO - 19"},
+      {"id":59,"nome":"LOURIVAL DE JESUS ARAUJO","celular":"98984737817","vencimento":"30/10/2026","valor":250.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - BONECO - 19"},
+      {"id":60,"nome":"MARIA SIMONE TEIXEIRA","celular":"98988398490","vencimento":"15/12/2026","valor":175.0,"descricao":"Parcela 2 de 2. VENDA 5001-2026 - BONECO - 18"},
+      {"id":61,"nome":"MARIA SIMONE TEIXEIRA","celular":"98988398490","vencimento":"15/11/2026","valor":175.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - BONECO - 18"},
+      {"id":62,"nome":"JOSE ALMEIDA DA SILVA","celular":"98970172293","vencimento":"15/12/2026","valor":250.0,"descricao":"Parcela 2 de 2. VENDA 5001-2026 - BONECO - 15"},
+      {"id":63,"nome":"JOSE ALMEIDA DA SILVA","celular":"98970172293","vencimento":"15/11/2026","valor":250.0,"descricao":"Parcela 1 de 2. VENDA 5001-2026 - BONECO - 15"},
+      {"id":64,"nome":"LUZIA MORAES","celular":"98989112065","vencimento":"15/12/2026","valor":300.0,"descricao":"Parcela 2 de 4. VENDA 5001-2026 - BONECO - 13"},
+      {"id":65,"nome":"ARQUIMEDES ANACLETO DANTAS","celular":"98985465831","vencimento":"05/12/2026","valor":166.66,"descricao":"Parcela 2 de 3. VENDA 5001-2026 - NIVALDO - 05"},
+      {"id":66,"nome":"ADAO HENRIQUE FROES SARAIVA","celular":"98985820095","vencimento":"06/12/2026","valor":300.0,"descricao":"Parcela 1 de 4. VENDA 5001-2026 - JOAO PAULO - 16"},
+      {"id":67,"nome":"CONSTANCIO CARLOS COSTA","celular":"98985775771","vencimento":"10/12/2026","valor":250.0,"descricao":"Parcela 2 de 2. VENDA 5001-2026 - BONECO - 07"},
+      {"id":68,"nome":"DIANA PATRICIA AMAISI BARROS GUTERRES","celular":"98985443215","vencimento":"10/12/2026","valor":300.0,"descricao":"Parcela 2 de 4. VENDA 5001-2026 - JOAO PAULO - 01"}
+    ];
 
-    // Base de clientes fornecida pelo escritório coperAgro
-    const CLIENTES_BASE = [
-  {
-    "data_venda": "13/12/2026",
-    "idade": "53",
-    "nome": "CRISTINO FEREIRA DA COSTA NETO",
-    "cpf": "034.799.803-84",
-    "telefone": "(99) 9116-9285",
-    "vendedor_ficha": "DANIEL PAULINO FICHA - 93",
-    "status": "Gerado",
-    "primeiro_vencimento": "25/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "13/12/2026",
-    "idade": "68",
-    "nome": "IRAMIR RAIMUNDO DOS SANTOS",
-    "cpf": "305.777.723-68",
-    "telefone": "(99) 8519-6637",
-    "vendedor_ficha": "DANIEL PAULINO FICHA - 91",
-    "status": "Gerado",
-    "primeiro_vencimento": "25/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "13/12/2026",
-    "idade": "30",
-    "nome": "FRANCISCO SOUSA OLIVEIRA",
-    "cpf": "614.017.513-50",
-    "telefone": "(99) 8118-7972",
-    "vendedor_ficha": "DANIEL PAULINO FICHA - 92",
-    "status": "Gerado",
-    "primeiro_vencimento": "25/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "13/12/2026",
-    "idade": "68",
-    "nome": "JOSE BENEDITO DOS SANTOS",
-    "cpf": "945.206.743-87",
-    "telefone": "(98) 98751-5183",
-    "vendedor_ficha": "DANIEL PAULINO FICHA - 90",
-    "status": "Gerado",
-    "primeiro_vencimento": "25/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "13/12/2026",
-    "idade": "71",
-    "nome": "ROSENO DE SA",
-    "cpf": "130.874.602-49",
-    "telefone": "(99) 98443-4727",
-    "vendedor_ficha": "BONECO FICHA - 117",
-    "status": "Gerado",
-    "primeiro_vencimento": "15/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "13/12/2026",
-    "idade": "49",
-    "nome": "FRANCISCO DA SILVA ALEXANDRE",
-    "cpf": "007.257.333-30",
-    "telefone": "(99) 98515-8290",
-    "vendedor_ficha": "BONECO FICHA - 116",
-    "status": "Gerado",
-    "primeiro_vencimento": "25/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "13/12/2026",
-    "idade": "40",
-    "nome": "FRANCISCO DA SILVA ALMEIDA",
-    "cpf": "011.314.453-92",
-    "telefone": "(99) 98142-0201",
-    "vendedor_ficha": "BONECO FICHA - 115",
-    "status": "Gerado",
-    "primeiro_vencimento": "15/01/2027",
-    "valor_texto": "R$ 350,00 em 1"
-  },
-  {
-    "data_venda": "13/12/2026",
-    "idade": "61",
-    "nome": "EDMAR MOURA",
-    "cpf": "021.241.393-71",
-    "telefone": "(99) 98108-1306",
-    "vendedor_ficha": "LUCIANO FICHA - 20",
-    "status": "Gerado",
-    "primeiro_vencimento": "20/01/2027",
-    "valor_texto": "R$ 700,00 em 3"
-  },
-  {
-    "data_venda": "12/12/2026",
-    "idade": "72",
-    "nome": "ADRIANO DE OLIVEIRA",
-    "cpf": "008.057.753-90",
-    "telefone": "(11) 96277-3018",
-    "vendedor_ficha": "BONECO FICHA - 114",
-    "status": "Gerado",
-    "primeiro_vencimento": "25/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "12/12/2026",
-    "idade": "57",
-    "nome": "MARIA DELCINA FREITAS DE SOUSA SILVA",
-    "cpf": "557.717.853-34",
-    "telefone": "(99) 98541-6534",
-    "vendedor_ficha": "BONECO FICHA - 113",
-    "status": "Gerado",
-    "primeiro_vencimento": "25/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "15/12/2026",
-    "idade": "78",
-    "nome": "RAIMUNDO DOS SANTOS CARDOSO",
-    "cpf": "470.327.233-49",
-    "telefone": "(99) 98184-3053",
-    "vendedor_ficha": "BONECO FICHA - 120",
-    "status": "Gerado",
-    "primeiro_vencimento": "10/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "15/12/2026",
-    "idade": "60",
-    "nome": "JOSE RAIMUNDO TEIXEIRA",
-    "cpf": "215.504.138-13",
-    "telefone": "(99) 99217-7286",
-    "vendedor_ficha": "BONECO FICHA - 119",
-    "status": "Gerado",
-    "primeiro_vencimento": "20/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "15/12/2026",
-    "idade": "77",
-    "nome": "RAIMUNDO MORAIS DE LIMA",
-    "cpf": "176.897.403-91",
-    "telefone": "(99) 98401-6063",
-    "vendedor_ficha": "LUCIANO FICHA - 23",
-    "status": "Gerado",
-    "primeiro_vencimento": "20/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "14/12/2026",
-    "idade": "43",
-    "nome": "MARCIO PEREIRA DE SOUSA",
-    "cpf": "030.553.793-81",
-    "telefone": "(99) 99125-8534",
-    "vendedor_ficha": "LUCIANO FICHA - 22",
-    "status": "Gerado",
-    "primeiro_vencimento": "20/01/2027",
-    "valor_texto": "R$ 1.200,00 em 4"
-  },
-  {
-    "data_venda": "14/12/2026",
-    "idade": "81",
-    "nome": "JOSE CARLOS RODRIGUES BEZERRA",
-    "cpf": "180.291.593-15",
-    "telefone": "(99) 99127-9636",
-    "vendedor_ficha": "LUCIANO FICHA - 21",
-    "status": "Gerado",
-    "primeiro_vencimento": "20/01/2027",
-    "valor_texto": "R$ 1.200,00 em 4"
-  },
-  {
-    "data_venda": "14/12/2026",
-    "idade": "73",
-    "nome": "RAIMUNDO NONATO FARIAS",
-    "cpf": "236.743.853-68",
-    "telefone": "(99) 98112-1897",
-    "vendedor_ficha": "DANIEL PAULINO FICHA - 97",
-    "status": "Gerado",
-    "primeiro_vencimento": "25/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "14/12/2026",
-    "idade": "36",
-    "nome": "BEATRIZ CRYSTYNA ALENCAR DA SILVA COSTA",
-    "cpf": "054.745.993-90",
-    "telefone": "(99) 8529-7918",
-    "vendedor_ficha": "DANIEL PAULINO FICHA - 96",
-    "status": "Gerado",
-    "primeiro_vencimento": "30/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "14/12/2026",
-    "idade": "?",
-    "nome": "PAULO HENRIQUE F DA SILVA",
-    "cpf": "631.222.423-62",
-    "telefone": "(99) 9193-6022",
-    "vendedor_ficha": "DANIEL PAULINO FICHA - 95",
-    "status": "Gerado",
-    "primeiro_vencimento": "25/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "14/12/2026",
-    "idade": "41",
-    "nome": "ISMAEL FERREIRA DA SILVA",
-    "cpf": "036.862.033-67",
-    "telefone": "(99) 9171-2712",
-    "vendedor_ficha": "DANIEL PAULINO FICHA - 94",
-    "status": "Gerado",
-    "primeiro_vencimento": "30/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "14/12/2026",
-    "idade": "77",
-    "nome": "BENEDITA DE SOUZA ROCHA",
-    "cpf": "714.683.403-44",
-    "telefone": "(99) 98146-0786",
-    "vendedor_ficha": "BONECO FICHA - 118",
-    "status": "Gerado",
-    "primeiro_vencimento": "15/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "17/12/2026",
-    "idade": "64",
-    "nome": "FRANCISCO RAMALHO DA SILVA",
-    "cpf": "639.135.933-49",
-    "telefone": "(99) 98181-6160",
-    "vendedor_ficha": "BONECO FICHA - 124",
-    "status": "Gerado",
-    "primeiro_vencimento": "25/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "17/12/2026",
-    "idade": "72",
-    "nome": "IZAEL BEZERRA GALVAO",
-    "cpf": "184.330.653-00",
-    "telefone": "(99) 8181-6578",
-    "vendedor_ficha": "DANIEL PAULINO FICHA - 101",
-    "status": "Gerado",
-    "primeiro_vencimento": "30/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "17/12/2026",
-    "idade": "76",
-    "nome": "CRISTINO DOS SANTOS",
-    "cpf": "017.078.823-71",
-    "telefone": "(99) 9219-7274",
-    "vendedor_ficha": "DANIEL PAULINO FICHA - 100",
-    "status": "Gerado",
-    "primeiro_vencimento": "30/01/2027",
-    "valor_texto": "R$ 700,00 em 3"
-  },
-  {
-    "data_venda": "16/12/2026",
-    "idade": "44",
-    "nome": "SEBASTIAO SOARES DA SILVA",
-    "cpf": "004.695.263-27",
-    "telefone": "(61) 99575-1698",
-    "vendedor_ficha": "BONECO FICHA - 123",
-    "status": "Gerado",
-    "primeiro_vencimento": "29/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "16/12/2026",
-    "idade": "74",
-    "nome": "JOSE DE SOUSA CHAVES",
-    "cpf": "789.361.283-53",
-    "telefone": "(99) 98483-1190",
-    "vendedor_ficha": "BONECO FICHA - 122",
-    "status": "Gerado",
-    "primeiro_vencimento": "20/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "15/12/2026",
-    "idade": "38",
-    "nome": "DOMINGOS DOS SANTOS",
-    "cpf": "044.438.193-71",
-    "telefone": "(99) 8141-8544",
-    "vendedor_ficha": "DANIEL PAULINO FICHA - 99",
-    "status": "Gerado",
-    "primeiro_vencimento": "30/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "15/12/2026",
-    "idade": "69",
-    "nome": "DALVA GOMES DE SANTANA",
-    "cpf": "030.562.643-40",
-    "telefone": "(99) 8144-6371",
-    "vendedor_ficha": "DANIEL PAULINO FICHA - 98",
-    "status": "Gerado",
-    "primeiro_vencimento": "30/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "15/12/2026",
-    "idade": "80",
-    "nome": "EDMILSON DIAS CARNEIRO",
-    "cpf": "813.749.683-15",
-    "telefone": "(99) 9815-3841",
-    "vendedor_ficha": "LUCIANO FICHA - 25",
-    "status": "Gerado",
-    "primeiro_vencimento": "20/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "15/12/2026",
-    "idade": "39",
-    "nome": "ADRIANA CARVALHO DA SILVA MACHADO",
-    "cpf": "019.304.393-93",
-    "telefone": "(99) 98119-0485",
-    "vendedor_ficha": "LUCIANO FICHA - 24",
-    "status": "Gerado",
-    "primeiro_vencimento": "30/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  },
-  {
-    "data_venda": "15/12/2026",
-    "idade": "62",
-    "nome": "JOSE NERES MOURAO",
-    "cpf": "168.730.092-53",
-    "telefone": "(99) 98204-9783",
-    "vendedor_ficha": "BONECO FICHA - 121",
-    "status": "Gerado",
-    "primeiro_vencimento": "25/01/2027",
-    "valor_texto": "R$ 350,00 em 2"
-  }
-];
+    const CHAVE_ENVIADOS = "cobrancas_wpp_enviados_v1";
+    const CHAVE_MODELO = "cobrancas_wpp_modelo_v1";
 
-    // Estado da aplicação em memória
-    const estadoAplicacao = {
-      idsEnviados: carregarIdsEnviados(),
-      inserirNonoDigito: true,
-      termoBusca: "",
-      vendedorSelecionado: "TODOS",
-      statusEnvioSelecionado: "TODOS"
-    };
+    const MODELO_PADRAO =
+      "Olá, {NOME}! Tudo bem?\n" +
+      "Passando para lembrar que consta uma parcela em aberto:\n\n" +
+      "• Descrição: {DESCRICAO}\n" +
+      "• Vencimento: {VENCIMENTO}\n" +
+      "• Valor: {VALOR}\n\n" +
+      "Caso já tenha realizado o pagamento, por favor desconsidere e envie o comprovante. Se precisar de alguma orientação para quitar, fico à disposição.";
 
-    /**
-     * Recupera a lista de clientes marcados como enviados no localStorage.
-     * Trata explicitamente falhas de leitura ou JSON corrompido.
-     */
-    function carregarIdsEnviados() {
+    let registrosCobranca = [...DADOS_INICIAIS];
+    let enviados = carregarEnviados();
+
+    // Referências de interface
+    const campoBusca = document.getElementById("campoBusca");
+    const filtroStatus = document.getElementById("filtroStatus");
+    const ordemLista = document.getElementById("ordemLista");
+    const modeloMensagemInput = document.getElementById("modeloMensagem");
+    const inputCsv = document.getElementById("inputCsv");
+    const corpoTabela = document.getElementById("corpoTabela");
+    const estadoVazio = document.getElementById("estadoVazio");
+    const resumoTotais = document.getElementById("resumoTotais");
+    const barraFeedback = document.getElementById("barraFeedback");
+
+    /* ---------------- Persistência segura no localStorage ---------------- */
+
+    function carregarEnviados() {
       try {
-        const conteudoSalvo = localStorage.getItem(CHAVE_STORAGE_ENVIADOS);
-        if (!conteudoSalvo) {
-          return new Set();
-        }
-        const listaConvertida = JSON.parse(conteudoSalvo);
-        return Array.isArray(listaConvertida) ? new Set(listaConvertida) : new Set();
+        const salvo = localStorage.getItem(CHAVE_ENVIADOS);
+        return new Set(salvo ? JSON.parse(salvo) : []);
       } catch (erro) {
-        console.error("Erro ao carregar histórico de envios:", erro);
+        console.error("Erro ao carregar marcações salvas:", erro);
         return new Set();
       }
     }
 
-    /**
-     * Persiste no localStorage os identificadores dos clientes já enviados.
-     */
-    function salvarIdsEnviados() {
+    function salvarEnviados(conjunto) {
       try {
-        const listaParaSalvar = Array.from(estadoAplicacao.idsEnviados);
-        localStorage.setItem(CHAVE_STORAGE_ENVIADOS, JSON.stringify(listaParaSalvar));
+        localStorage.setItem(CHAVE_ENVIADOS, JSON.stringify([...conjunto]));
       } catch (erro) {
-        console.error("Erro ao salvar histórico de envios:", erro);
+        console.error("Erro ao salvar marcações:", erro);
       }
     }
 
-    /**
-     * Separa o campo composto (ex: "DANIEL PAULINO FICHA - 93") em nome do vendedor e número da ficha.
-     */
-    function extrairVendedorEFicha(textoVendedorFicha) {
-      const correspondencia = textoVendedorFicha.match(/^(.+?)\s+FICHA\s*-\s*(\d+)$/i);
-      if (!correspondencia) {
-        return {
-          vendedor: textoVendedorFicha.trim().toUpperCase(),
-          numeroFicha: "S/N"
-        };
+    function carregarModelo() {
+      try {
+        return localStorage.getItem(CHAVE_MODELO) || MODELO_PADRAO;
+      } catch (erro) {
+        return MODELO_PADRAO;
       }
-      return {
-        vendedor: correspondencia[1].trim().toUpperCase(),
-        numeroFicha: correspondencia[2].trim()
-      };
     }
 
-    /**
-     * Extrai o valor formatado e a quantidade de parcelas do texto (ex: "R$ 350,00 em 2").
-     */
-    function extrairValorEParcelas(textoValor) {
-      const correspondencia = textoValor.match(/^(R\$\s*[\d.,]+)\s+em\s+(\d+)$/i);
-      if (!correspondencia) {
-        throw new Error(`Formato de valor inválido: "${textoValor}"`);
-      }
-      return {
-        valorFormatado: correspondencia[1].trim(),
-        quantidadeParcelas: Number.parseInt(correspondencia[2], 10)
-      };
+    /* ---------------- Formatação e montagem do link WhatsApp ---------------- */
+
+    function formatarMoedaBr(valor) {
+      const numero = Number(valor) || 0;
+      return numero.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
-    /**
-     * Calcula todas as datas de vencimento a partir da 1ª parcela (DD/MM/AAAA).
-     * Ajusta automaticamente meses com menos dias (ex: 30/01/2027 -> 28/02/2027 -> 30/03/2027)
-     * para evitar o estouro padrão do objeto Date no JavaScript.
-     */
-    function calcularDatasParcelas(dataInicialTexto, quantidadeParcelas) {
-      const partes = dataInicialTexto.split("/").map(Number);
-      if (partes.length !== 3 || partes.some(Number.isNaN)) {
-        throw new Error(`Data de vencimento inválida: "${dataInicialTexto}"`);
-      }
-
-      const [diaOriginal, mesInicial, anoInicial] = partes;
-      const listaDatas = [];
-
-      for (let indice = 0; indice < quantidadeParcelas; indice++) {
-        const mesZeroBased = (mesInicial - 1) + indice;
-        const anoCalculado = anoInicial + Math.floor(mesZeroBased / 12);
-        const mesCalculado = (mesZeroBased % 12) + 1;
-
-        // Obtém o último dia válido do mês de destino (dia 0 do mês seguinte)
-        const ultimoDiaDoMes = new Date(anoCalculado, mesCalculado, 0).getDate();
-        const diaAjustado = Math.min(diaOriginal, ultimoDiaDoMes);
-
-        const diaStr = String(diaAjustado).padStart(2, "0");
-        const mesStr = String(mesCalculado).padStart(2, "0");
-        listaDatas.push(`${diaStr}/${mesStr}/${anoCalculado}`);
-      }
-
-      return listaDatas;
+    // Remove caracteres não numéricos e garante o DDI 55 para a API oficial do WhatsApp
+    function normalizarTelefoneBrasil(telefoneBruto) {
+      const digitos = String(telefoneBruto || "").replace(/\D/g, "");
+      if (digitos.length < 10) return "";
+      return digitos.startsWith("55") ? digitos : "55" + digitos;
     }
 
-    /**
-     * Normaliza o telefone para a API do WhatsApp (DDI 55 + DDD + número).
-     * Identifica quando o cadastro possui apenas 8 dígitos após o DDD.
-     */
-    function prepararTelefoneWhatsApp(telefoneOriginal, inserirNonoDigito) {
-      const somenteDigitos = telefoneOriginal.replace(/\D/g, "");
-      const faltandoNonoDigito = somenteDigitos.length === 10;
+    function montarTextoCobranca(registro, modelo) {
+      return modelo
+        .replaceAll("{NOME}", registro.nome)
+        .replaceAll("{DESCRICAO}", registro.descricao)
+        .replaceAll("{VENCIMENTO}", registro.vencimento)
+        .replaceAll("{VALOR}", formatarMoedaBr(registro.valor));
+    }
 
-      if (somenteDigitos.length !== 10 && somenteDigitos.length !== 11) {
-        return {
-          numeroApi: "",
-          faltandoNonoDigito: false,
-          invalido: true
-        };
+    function montarLinkWhatsapp(registro, modelo) {
+      const telefone = normalizarTelefoneBrasil(registro.celular);
+      if (!telefone) return "";
+      const textoCodificado = encodeURIComponent(montarTextoCobranca(registro, modelo));
+      return "https://api.whatsapp.com/send?phone=" + telefone + "&text=" + textoCodificado;
+    }
+
+    function converterDataBrParaTimestamp(dataBr) {
+      const partes = String(dataBr || "").split("/");
+      if (partes.length !== 3) return 0;
+      return new Date(Number(partes[2]), Number(partes[1]) - 1, Number(partes[0])).getTime();
+    }
+
+    /* ---------------- Conversão de CSV para JSON no navegador ---------------- */
+
+    // Divide uma linha CSV respeitando campos entre aspas
+    function dividirLinhaCsv(linha, separador) {
+      const colunas = [];
+      let atual = "";
+      let dentroAspas = false;
+
+      for (let i = 0; i < linha.length; i++) {
+        const char = linha[i];
+        if (char === '"') {
+          if (dentroAspas && linha[i + 1] === '"') {
+            atual += '"';
+            i++;
+          } else {
+            dentroAspas = !dentroAspas;
+          }
+        } else if (char === separador && !dentroAspas) {
+          colunas.push(atual.trim());
+          atual = "";
+        } else {
+          atual += char;
+        }
+      }
+      colunas.push(atual.trim());
+      return colunas;
+    }
+
+    function normalizarTextoCabecalho(texto) {
+      return String(texto || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function converterValorCsv(valorBruto) {
+      const limpo = String(valorBruto || "")
+        .replace(/R\$/gi, "")
+        .replace(/\s/g, "");
+      if (!limpo) return 0;
+      // Trata formato brasileiro (1.234,56) ou ponto decimal (1234.56)
+      const normalizado = limpo.includes(",")
+        ? limpo.replace(/\./g, "").replace(",", ".")
+        : limpo;
+      const numero = parseFloat(normalizado);
+      return Number.isNaN(numero) ? 0 : numero;
+    }
+
+    // Converte texto CSV em array JSON compatível com a interface
+    function parsearCsvParaJson(conteudoCsv) {
+      const linhas = String(conteudoCsv || "")
+        .replace(/^\uFEFF/, "")
+        .split(/\r?\n/)
+        .filter((l) => l.trim().length > 0);
+
+      if (linhas.length < 2) {
+        throw new Error("O arquivo CSV precisa ter cabeçalho e ao menos uma linha de dados.");
       }
 
-      let numeroNacional = somenteDigitos;
-      if (faltandoNonoDigito && inserirNonoDigito) {
-        // Insere o dígito 9 logo após o DDD de 2 dígitos
-        numeroNacional = `${somenteDigitos.slice(0, 2)}9${somenteDigitos.slice(2)}`;
+      const primeiraLinha = linhas[0];
+      const separador = (primeiraLinha.match(/;/g) || []).length > (primeiraLinha.match(/,/g) || []).length ? ";" : ",";
+      const cabecalhos = dividirLinhaCsv(primeiraLinha, separador).map(normalizarTextoCabecalho);
+
+      const acharIndice = (termos) =>
+        cabecalhos.findIndex((col) => termos.some((t) => col.includes(t)));
+
+      const idxNome = acharIndice(["nome", "cliente"]);
+      const idxCelular = acharIndice(["celular", "telefone", "whatsapp", "fone"]);
+      const idxVencimento = acharIndice(["vencimento", "data"]);
+      const idxValor = acharIndice(["valor", "preco", "total"]);
+      const idxDescricao = acharIndice(["descricao", "desc", "parcela", "historico"]);
+
+      if (idxNome === -1 || idxValor === -1) {
+        throw new Error("Colunas obrigatórias não encontradas (esperado ao menos Nome/Cliente e Valor).");
       }
 
-      return {
-        numeroApi: `55${numeroNacional}`,
-        faltandoNonoDigito,
-        invalido: false
-      };
+      const resultado = [];
+      for (let i = 1; i < linhas.length; i++) {
+        const cols = dividirLinhaCsv(linhas[i], separador);
+        const nome = (cols[idxNome] || "").trim();
+        if (!nome) continue;
+
+        resultado.push({
+          id: i,
+          nome: nome,
+          celular: idxCelular >= 0 ? (cols[idxCelular] || "").trim() : "",
+          vencimento: idxVencimento >= 0 ? (cols[idxVencimento] || "").trim() : "",
+          valor: converterValorCsv(cols[idxValor]),
+          descricao: idxDescricao >= 0 ? (cols[idxDescricao] || "").trim() : ""
+        });
+      }
+
+      if (resultado.length === 0) {
+        throw new Error("Nenhum registro válido foi encontrado no CSV.");
+      }
+      return resultado;
     }
 
-    /**
-     * Monta o texto da mensagem do escritório coperAgro com o nome do cliente em MAIÚSCULO
-     * e formatação nativa do WhatsApp (*negrito*).
-     */
-    function montarMensagemWhatsApp(clienteProcessado) {
-      const nomeMaiusculo = clienteProcessado.nome.trim().toUpperCase();
-      const unicaParcela = clienteProcessado.quantidadeParcelas === 1;
+    /* ---------------- Renderização e filtros ---------------- */
 
-      const textoBoletosGerados = unicaParcela
-        ? "o seu boleto já foi gerado"
-        : "os seus boletos já foram gerados";
-
-      const textoParcelamento = unicaParcela
-        ? "em 1 parcela"
-        : `em ${clienteProcessado.quantidadeParcelas} parcelas`;
-
-      const textoAnexo = unicaParcela
-        ? "O boleto segue em anexo."
-        : "Os boletos seguem em anexo.";
-
-      const linhasParcelas = clienteProcessado.datasParcelas
-        .map((dataVencimento, indice) => `• *${indice + 1}ª parcela:* ${dataVencimento}`)
-        .join("\n");
-
-      return [
-        `Olá, ${nomeMaiusculo}! Tudo bem?`,
-        "",
-        `Aqui é do escritório da *coperAgro*. Estamos entrando em contato para confirmar a sua compra realizada com o vendedor *${clienteProcessado.vendedor}* (Ficha nº ${clienteProcessado.numeroFicha}) e informar que ${textoBoletosGerados}.`,
-        "",
-        "Confira os detalhes do seu parcelamento:",
-        `• *Valor total:* ${clienteProcessado.valorFormatado} (${textoParcelamento})`,
-        linhasParcelas,
-        "",
-        `${textoAnexo} Por favor, confirme o recebimento e, caso tenha qualquer dúvida, estamos à disposição!`
-      ].join("\n");
+    function contarParcelasPorCliente(lista) {
+      const contagem = new Map();
+      lista.forEach((item) => {
+        const chave = item.nome.trim().toUpperCase();
+        contagem.set(chave, (contagem.get(chave) || 0) + 1);
+      });
+      return contagem;
     }
 
-    /**
-     * Gera a URL direta da API oficial do WhatsApp com número e mensagem codificados.
-     */
-    function gerarUrlApiWhatsApp(numeroApi, mensagem) {
-      // Usa encodeURIComponent (%20) em vez de URLSearchParams (+) para compatibilidade total no WhatsApp Web/App
-      return `https://api.whatsapp.com/send?phone=${encodeURIComponent(numeroApi)}&text=${encodeURIComponent(mensagem)}`;
-    }
+    function filtrarEOrdenarRegistros() {
+      const termo = campoBusca.value.trim().toLowerCase();
+      const status = filtroStatus.value;
+      const ordem = ordemLista.value;
 
-    /**
-     * Pré-processa a base bruta para estruturar vendedor, ficha, parcelas e identificador único.
-     */
-    function processarListaClientes(listaBruta) {
-      return listaBruta.map((registro, indice) => {
-        const { vendedor, numeroFicha } = extrairVendedorEFicha(registro.vendedor_ficha);
-        const { valorFormatado, quantidadeParcelas } = extrairValorEParcelas(registro.valor_texto);
-        const datasParcelas = calcularDatasParcelas(registro.primeiro_vencimento, quantidadeParcelas);
+      const filtrados = registrosCobranca.filter((item) => {
+        const temTelefone = Boolean(normalizarTelefoneBrasil(item.celular));
+        const foiEnviado = enviados.has(item.id);
 
-        return {
-          id: `${vendedor}_${numeroFicha}_${indice}`,
-          nome: registro.nome.trim().toUpperCase(),
-          cpf: registro.cpf,
-          telefoneOriginal: registro.telefone,
-          dataVenda: registro.data_venda,
-          vendedor,
-          numeroFicha,
-          valorFormatado,
-          quantidadeParcelas,
-          datasParcelas
-        };
+        if (status === "pendentes" && (foiEnviado || !temTelefone)) return false;
+        if (status === "enviados" && !foiEnviado) return false;
+        if (status === "sem_telefone" && temTelefone) return false;
+
+        if (!termo) return true;
+        const texto = (item.nome + " " + item.descricao + " " + item.vencimento).toLowerCase();
+        return texto.includes(termo);
+      });
+
+      return filtrados.sort((a, b) => {
+        if (ordem === "vencimento_asc") return converterDataBrParaTimestamp(a.vencimento) - converterDataBrParaTimestamp(b.vencimento);
+        if (ordem === "vencimento_desc") return converterDataBrParaTimestamp(b.vencimento) - converterDataBrParaTimestamp(a.vencimento);
+        if (ordem === "valor_desc") return b.valor - a.valor;
+        if (ordem === "nome_asc") return a.nome.localeCompare(b.nome, "pt-BR");
+        return a.id - b.id;
       });
     }
 
-    /**
-     * Preenche o seletor de vendedores dinamicamente com base nos dados carregados.
-     */
-    function popularFiltroVendedores(clientesProcessados) {
-      const seletorVendedor = document.getElementById("filtro-vendedor");
-      const vendedoresUnicos = Array.from(
-        new Set(clientesProcessados.map((cliente) => cliente.vendedor))
-      ).sort();
+    function atualizarResumo(listaVisivel) {
+      const somaVisivel = listaVisivel.reduce((acc, item) => acc + (Number(item.valor) || 0), 0);
+      const totalComTelefone = registrosCobranca.filter((item) => normalizarTelefoneBrasil(item.celular)).length;
+      const cobradosValidos = registrosCobranca.filter((item) => enviados.has(item.id)).length;
 
-      vendedoresUnicos.forEach((vendedor) => {
-        const opcao = document.createElement("option");
-        opcao.value = vendedor;
-        opcao.textContent = vendedor;
-        seletorVendedor.appendChild(opcao);
-      });
+      resumoTotais.innerHTML =
+        '<span class="pill">Exibindo ' + listaVisivel.length + ' de ' + registrosCobranca.length + '</span>' +
+        '<span class="pill">Cobrados ' + cobradosValidos + '/' + totalComTelefone + '</span>' +
+        '<span class="pill">Total ' + formatarMoedaBr(somaVisivel) + '</span>';
     }
 
-    /**
-     * Aplica os filtros de busca textual, vendedor e status de envio.
-     */
-    function filtrarClientes(clientesProcessados) {
-      const termoNormalizado = estadoAplicacao.termoBusca.trim().toLowerCase();
+    function criarLinhaTabela(registro, modeloAtual, mapaParcelas) {
+      const tr = document.createElement("tr");
+      const jaEnviado = enviados.has(registro.id);
+      if (jaEnviado) tr.classList.add("enviado");
 
-      return clientesProcessados.filter((cliente) => {
-        const foiEnviado = estadoAplicacao.idsEnviados.has(cliente.id);
+      // Coluna Cliente + selo discreto se houver mais de 1 parcela
+      const tdNome = document.createElement("td");
+      tdNome.className = "col-nome";
+      const nomeWrap = document.createElement("div");
+      nomeWrap.className = "nome-wrap";
 
-        if (estadoAplicacao.vendedorSelecionado !== "TODOS" && cliente.vendedor !== estadoAplicacao.vendedorSelecionado) {
-          return false;
-        }
-        if (estadoAplicacao.statusEnvioSelecionado === "PENDENTES" && foiEnviado) {
-          return false;
-        }
-        if (estadoAplicacao.statusEnvioSelecionado === "ENVIADOS" && !foiEnviado) {
-          return false;
-        }
+      const spanNome = document.createElement("span");
+      spanNome.className = "nome-cliente";
+      spanNome.textContent = registro.nome;
+      nomeWrap.appendChild(spanNome);
 
-        if (!termoNormalizado) {
-          return true;
-        }
-
-        const textoPesquisavel = [
-          cliente.nome,
-          cliente.cpf,
-          cliente.telefoneOriginal,
-          cliente.vendedor,
-          `ficha ${cliente.numeroFicha}`,
-          cliente.numeroFicha
-        ].join(" ").toLowerCase();
-
-        return textoPesquisavel.includes(termoNormalizado);
-      });
-    }
-
-    /**
-     * Exibe notificação temporária no canto inferior direito.
-     */
-    function exibirAvisoTemporario(texto) {
-      const elementoToast = document.getElementById("toast-aviso");
-      elementoToast.textContent = texto;
-      elementoToast.classList.add("ativo");
-      window.clearTimeout(exibirAvisoTemporario.temporizador);
-      exibirAvisoTemporario.temporizador = window.setTimeout(() => {
-        elementoToast.classList.remove("ativo");
-      }, 2400);
-    }
-
-    /**
-     * Atualiza os contadores do cabeçalho e o resumo de itens visíveis.
-     */
-    function atualizarContadores(clientesProcessados, quantidadeVisivel) {
-      const totalClientes = clientesProcessados.length;
-      const totalEnviados = clientesProcessados.filter((c) => estadoAplicacao.idsEnviados.has(c.id)).length;
-      const totalPendentes = totalClientes - totalEnviados;
-
-      document.getElementById("total-clientes").textContent = String(totalClientes);
-      document.getElementById("total-pendentes").textContent = String(totalPendentes);
-      document.getElementById("total-enviados").textContent = String(totalEnviados);
-      document.getElementById("info-filtrados").textContent =
-        `Exibindo ${quantidadeVisivel} de ${totalClientes} clientes`;
-    }
-
-    /**
-     * Escapa caracteres especiais para evitar problemas ao montar HTML seguro.
-     */
-    function escaparHtml(texto) {
-      const elementoTemporario = document.createElement("div");
-      elementoTemporario.textContent = texto;
-      return elementoTemporario.innerHTML;
-    }
-
-    /**
-     * Renderiza os cartões dos clientes na tela conforme os filtros ativos.
-     */
-    function renderizarLista(clientesProcessados) {
-      const containerLista = document.getElementById("lista-clientes");
-      const clientesFiltrados = filtrarClientes(clientesProcessados);
-
-      atualizarContadores(clientesProcessados, clientesFiltrados.length);
-      containerLista.innerHTML = "";
-
-      if (clientesFiltrados.length === 0) {
-        containerLista.innerHTML = `<div class="estado-vazio">Nenhum cliente encontrado com os filtros atuais.</div>`;
-        return;
+      const qtdParcelas = mapaParcelas.get(registro.nome.trim().toUpperCase()) || 1;
+      if (qtdParcelas > 1) {
+        const selo = document.createElement("span");
+        selo.className = "badge-parcelas";
+        selo.textContent = qtdParcelas + " parcelas na lista";
+        nomeWrap.appendChild(selo);
       }
+      tdNome.appendChild(nomeWrap);
+
+      // Coluna Descrição
+      const tdDescricao = document.createElement("td");
+      tdDescricao.dataset.label = "Descrição";
+      tdDescricao.className = "descricao";
+      tdDescricao.textContent = registro.descricao || "—";
+
+      // Coluna Vencimento
+      const tdVencimento = document.createElement("td");
+      tdVencimento.dataset.label = "Vencimento";
+      tdVencimento.className = "vencimento";
+      tdVencimento.textContent = registro.vencimento || "—";
+
+      // Coluna Valor
+      const tdValor = document.createElement("td");
+      tdValor.dataset.label = "Valor";
+      tdValor.className = "valor";
+      tdValor.textContent = formatarMoedaBr(registro.valor);
+
+      // Coluna Ação
+      const tdAcoes = document.createElement("td");
+      tdAcoes.className = "col-acoes";
+      const grupoAcoes = document.createElement("div");
+      grupoAcoes.className = "acoes";
+
+      const linkWhatsapp = montarLinkWhatsapp(registro, modeloAtual);
+      if (linkWhatsapp) {
+        const btnWhats = document.createElement("a");
+        btnWhats.className = "btn-whats";
+        btnWhats.href = linkWhatsapp;
+        btnWhats.target = "_blank";
+        btnWhats.rel = "noopener noreferrer";
+        btnWhats.textContent = jaEnviado ? "Cobrar novamente" : "Cobrar no WhatsApp";
+
+        // Pequeno atraso na re-renderização para não interromper a abertura do app no celular
+        btnWhats.addEventListener("click", () => {
+          enviados.add(registro.id);
+          salvarEnviados(enviados);
+          setTimeout(renderizarTabela, 150);
+        });
+
+        const btnStatus = document.createElement("button");
+        btnStatus.type = "button";
+        btnStatus.className = "btn-status" + (jaEnviado ? " marcado" : "");
+        btnStatus.textContent = jaEnviado ? "Enviado ✓" : "Marcar";
+        btnStatus.addEventListener("click", () => {
+          if (enviados.has(registro.id)) {
+            enviados.delete(registro.id);
+          } else {
+            enviados.add(registro.id);
+          }
+          salvarEnviados(enviados);
+          renderizarTabela();
+        });
+
+        grupoAcoes.append(btnWhats, btnStatus);
+      } else {
+        const aviso = document.createElement("span");
+        aviso.className = "badge-sem-numero";
+        aviso.textContent = "Sem celular cadastrado";
+        grupoAcoes.appendChild(aviso);
+      }
+
+      tdAcoes.appendChild(grupoAcoes);
+      tr.append(tdNome, tdDescricao, tdVencimento, tdValor, tdAcoes);
+      return tr;
+    }
+
+    function renderizarTabela() {
+      const modeloAtual = modeloMensagemInput.value || MODELO_PADRAO;
+      const lista = filtrarEOrdenarRegistros();
+      const mapaParcelas = contarParcelasPorCliente(registrosCobranca);
+
+      atualizarResumo(lista);
+      corpoTabela.innerHTML = "";
+      estadoVazio.hidden = lista.length > 0;
 
       const fragmento = document.createDocumentFragment();
-
-      clientesFiltrados.forEach((cliente) => {
-        const foiEnviado = estadoAplicacao.idsEnviados.has(cliente.id);
-        const telefoneInfo = prepararTelefoneWhatsApp(
-          cliente.telefoneOriginal,
-          estadoAplicacao.inserirNonoDigito
-        );
-        const mensagemPronta = montarMensagemWhatsApp(cliente);
-        const linkWhatsApp = telefoneInfo.invalido
-          ? "#"
-          : gerarUrlApiWhatsApp(telefoneInfo.numeroApi, mensagemPronta);
-
-        const cartao = document.createElement("article");
-        cartao.className = `cartao-cliente${foiEnviado ? " enviado" : ""}`;
-
-        const resumoParcelasHtml = cliente.datasParcelas
-          .map((data, idx) => `<strong>${idx + 1}ª:</strong> ${data}`)
-          .join(" &nbsp;|&nbsp; ");
-
-        const avisoTelefoneHtml = telefoneInfo.faltandoNonoDigito
-          ? `<div class="alerta-telefone">Cadastro com 8 dígitos (${escaparHtml(cliente.telefoneOriginal)}). Enviando para: +${telefoneInfo.numeroApi}</div>`
-          : "";
-
-        cartao.innerHTML = `
-          <div class="topo-cartao">
-            <h2 class="nome-cliente">${escaparHtml(cliente.nome)}</h2>
-            <span class="badge-status ${foiEnviado ? "badge-enviado" : "badge-pendente"}">
-              ${foiEnviado ? "Enviado" : "Pendente"}
-            </span>
-          </div>
-
-          <div class="meta-grid">
-            <div><strong>Vendedor:</strong> ${escaparHtml(cliente.vendedor)}</div>
-            <div><strong>Ficha:</strong> nº ${escaparHtml(cliente.numeroFicha)}</div>
-            <div><strong>Telefone:</strong> ${escaparHtml(cliente.telefoneOriginal)}</div>
-            <div><strong>Valor:</strong> ${escaparHtml(cliente.valorFormatado)} (${cliente.quantidadeParcelas}x)</div>
-          </div>
-
-          ${avisoTelefoneHtml}
-
-          <div class="box-parcelas">
-            ${resumoParcelasHtml}
-          </div>
-
-          <div class="acoes-cartao">
-            <a
-              href="${linkWhatsApp}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-whatsapp"
-              data-acao="abrir-whatsapp"
-              data-id="${escaparHtml(cliente.id)}"
-            >
-              Enviar no WhatsApp
-            </a>
-            <button
-              type="button"
-              class="btn-acao-menor"
-              data-acao="copiar"
-              data-id="${escaparHtml(cliente.id)}"
-              title="Copiar texto da mensagem"
-            >
-              Copiar
-            </button>
-            <button
-              type="button"
-              class="btn-acao-menor"
-              data-acao="alternar-preview"
-              title="Visualizar mensagem completa"
-            >
-              Ver texto
-            </button>
-            <button
-              type="button"
-              class="btn-acao-menor"
-              data-acao="alternar-enviado"
-              data-id="${escaparHtml(cliente.id)}"
-              title="Marcar ou desmarcar como enviado"
-            >
-              ${foiEnviado ? "Desmarcar" : "Marcar"}
-            </button>
-          </div>
-
-          <div class="preview-mensagem">${escaparHtml(mensagemPronta)}</div>
-        `;
-
-        // Liga os eventos de ação do cartão individual
-        const linkBotao = cartao.querySelector('[data-acao="abrir-whatsapp"]');
-        linkBotao.addEventListener("click", () => {
-          estadoAplicacao.idsEnviados.add(cliente.id);
-          salvarIdsEnviados();
-          // Atualiza a interface após abrir a nova aba do WhatsApp
-          window.setTimeout(() => renderizarLista(clientesProcessados), 150);
-        });
-
-        const btnCopiar = cartao.querySelector('[data-acao="copiar"]');
-        btnCopiar.addEventListener("click", async () => {
-          try {
-            await navigator.clipboard.writeText(mensagemPronta);
-            exibirAvisoTemporario(`Mensagem de ${cliente.nome} copiada!`);
-          } catch (erro) {
-            console.error("Falha ao copiar para a área de transferência:", erro);
-            exibirAvisoTemporario("Não foi possível copiar automaticamente. Use 'Ver texto'.");
-          }
-        });
-
-        const btnPreview = cartao.querySelector('[data-acao="alternar-preview"]');
-        const caixaPreview = cartao.querySelector(".preview-mensagem");
-        btnPreview.addEventListener("click", () => {
-          const estaVisivel = caixaPreview.classList.toggle("visivel");
-          btnPreview.textContent = estaVisivel ? "Ocultar" : "Ver texto";
-        });
-
-        const btnAlternarEnviado = cartao.querySelector('[data-acao="alternar-enviado"]');
-        btnAlternarEnviado.addEventListener("click", () => {
-          if (estadoAplicacao.idsEnviados.has(cliente.id)) {
-            estadoAplicacao.idsEnviados.delete(cliente.id);
-          } else {
-            estadoAplicacao.idsEnviados.add(cliente.id);
-          }
-          salvarIdsEnviados();
-          renderizarLista(clientesProcessados);
-        });
-
-        fragmento.appendChild(cartao);
+      lista.forEach((registro) => {
+        fragmento.appendChild(criarLinhaTabela(registro, modeloAtual, mapaParcelas));
       });
-
-      containerLista.appendChild(fragmento);
+      corpoTabela.appendChild(fragmento);
     }
 
-    /**
-     * Inicializa a aplicação e conecta os controles de filtro e configuração.
-     */
-    function inicializarAplicacao() {
-      try {
-        const clientesProcessados = processarListaClientes(CLIENTES_BASE);
-        popularFiltroVendedores(clientesProcessados);
+    /* ---------------- Feedback inline (sem alert/confirm) ---------------- */
 
-        document.getElementById("campo-busca").addEventListener("input", (evento) => {
-          estadoAplicacao.termoBusca = evento.target.value;
-          renderizarLista(clientesProcessados);
+    function mostrarFeedback(mensagem, tipo = "sucesso", acaoConfirmacao = null) {
+      barraFeedback.className = "feedback-bar visivel " + tipo;
+      barraFeedback.innerHTML = "";
+
+      const texto = document.createElement("span");
+      texto.textContent = mensagem;
+      barraFeedback.appendChild(texto);
+
+      if (acaoConfirmacao) {
+        const grupo = document.createElement("div");
+        grupo.style.display = "flex";
+        grupo.style.gap = "6px";
+
+        const btnConfirmar = document.createElement("button");
+        btnConfirmar.type = "button";
+        btnConfirmar.className = "btn-secondary btn-danger-outline";
+        btnConfirmar.textContent = "Confirmar";
+        btnConfirmar.addEventListener("click", () => {
+          acaoConfirmacao();
+          barraFeedback.className = "feedback-bar";
         });
 
-        document.getElementById("filtro-vendedor").addEventListener("change", (evento) => {
-          estadoAplicacao.vendedorSelecionado = evento.target.value;
-          renderizarLista(clientesProcessados);
+        const btnCancelar = document.createElement("button");
+        btnCancelar.type = "button";
+        btnCancelar.className = "btn-secondary";
+        btnCancelar.textContent = "Cancelar";
+        btnCancelar.addEventListener("click", () => {
+          barraFeedback.className = "feedback-bar";
         });
 
-        document.getElementById("filtro-envio").addEventListener("change", (evento) => {
-          estadoAplicacao.statusEnvioSelecionado = evento.target.value;
-          renderizarLista(clientesProcessados);
-        });
-
-        document.getElementById("toggle-nono-digito").addEventListener("change", (evento) => {
-          estadoAplicacao.inserirNonoDigito = evento.target.checked;
-          renderizarLista(clientesProcessados);
-        });
-
-        document.getElementById("btn-limpar-enviados").addEventListener("click", () => {
-          if (estadoAplicacao.idsEnviados.size === 0) {
-            exibirAvisoTemporario("Nenhum envio marcado para limpar.");
-            return;
-          }
-          if (window.confirm("Deseja desmarcar todos os envios já registrados?")) {
-            estadoAplicacao.idsEnviados.clear();
-            salvarIdsEnviados();
-            renderizarLista(clientesProcessados);
-            exibirAvisoTemporario("Histórico de enviados limpo.");
-          }
-        });
-
-        renderizarLista(clientesProcessados);
-      } catch (erro) {
-        console.error("Erro crítico na inicialização:", erro);
-        document.getElementById("lista-clientes").innerHTML =
-          `<div class="estado-vazio">Erro ao carregar a lista de clientes: ${escaparHtml(erro.message)}</div>`;
+        grupo.append(btnConfirmar, btnCancelar);
+        barraFeedback.appendChild(grupo);
+      } else {
+        setTimeout(() => {
+          barraFeedback.className = "feedback-bar";
+        }, 4000);
       }
     }
 
-    document.addEventListener("DOMContentLoaded", inicializarAplicacao);
+    /* ---------------- Eventos ---------------- */
+
+    modeloMensagemInput.value = carregarModelo();
+
+    campoBusca.addEventListener("input", renderizarTabela);
+    filtroStatus.addEventListener("change", renderizarTabela);
+    ordemLista.addEventListener("change", renderizarTabela);
+
+    modeloMensagemInput.addEventListener("input", () => {
+      try {
+        localStorage.setItem(CHAVE_MODELO, modeloMensagemInput.value);
+      } catch (erro) {
+        console.error("Erro ao salvar modelo:", erro);
+      }
+      renderizarTabela();
+    });
+
+    document.getElementById("btnRestaurarModelo").addEventListener("click", () => {
+      modeloMensagemInput.value = MODELO_PADRAO;
+      try {
+        localStorage.removeItem(CHAVE_MODELO);
+      } catch (erro) {
+        console.error(erro);
+      }
+      renderizarTabela();
+      mostrarFeedback("Modelo de mensagem restaurado para o padrão.");
+    });
+
+    document.getElementById("btnLimparEnviados").addEventListener("click", () => {
+      mostrarFeedback("Deseja zerar todas as marcações de enviados?", "aviso", () => {
+        enviados.clear();
+        salvarEnviados(enviados);
+        renderizarTabela();
+        mostrarFeedback("Marcações de enviados zeradas.");
+      });
+    });
+
+    document.getElementById("btnRestaurarListaInicial").addEventListener("click", () => {
+      registrosCobranca = [...DADOS_INICIAIS];
+      inputCsv.value = "";
+      renderizarTabela();
+      mostrarFeedback("Lista original com 68 registros restaurada.");
+    });
+
+    inputCsv.addEventListener("change", (evento) => {
+      const arquivo = evento.target.files && evento.target.files[0];
+      if (!arquivo) return;
+
+      const leitor = new FileReader();
+      leitor.onload = (e) => {
+        try {
+          const novosRegistros = parsearCsvParaJson(e.target.result);
+          registrosCobranca = novosRegistros;
+          enviados.clear();
+          salvarEnviados(enviados);
+          renderizarTabela();
+          mostrarFeedback("CSV convertido em JSON com sucesso: " + novosRegistros.length + " registros carregados.");
+        } catch (erro) {
+          mostrarFeedback("Erro ao ler CSV: " + erro.message, "aviso");
+        }
+      };
+      leitor.onerror = () => {
+        mostrarFeedback("Não foi possível ler o arquivo selecionado.", "aviso");
+      };
+      leitor.readAsText(arquivo, "UTF-8");
+    });
+
+    // Renderização inicial imediata
+    renderizarTabela();
   </script>
 </body>
 </html>
